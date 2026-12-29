@@ -31,7 +31,7 @@ tr.hd{cursor:pointer}tr.hd:hover td{background:#faf9fc}tr.hd.o td{background:#f8
 tr.ex td{background:#f8f6fb;border-top:0;padding-top:0;font-size:13.5px;line-height:1.5}.ex p{margin:6px 0}.orig span{color:#8a839a}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tg{background:#fff;border:1px solid #e2dee9;border-radius:12px;padding:2px 10px;font-size:12px;color:#6b6480}.tg.tc{border-color:#b9dcd9;color:#0f6e63}.tg.dm{border-color:#c9d6e8;color:#17324D;font-weight:600}
 .pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;font-family:"Segoe UI",Arial;vertical-align:middle;white-space:nowrap}
-.red{background:#ffe8ee;color:#c2124f}.amber{background:#fff4d6;color:#8a6100}.green{background:#e2f6e8;color:#1a7f37}.unv{background:#c2124f;color:#fff}
+.red{background:#ffe8ee;color:#c2124f}.amber{background:#fff4d6;color:#8a6100}.green{background:#e2f6e8;color:#1a7f37}.unv{background:#c2124f;color:#fff}.auto{background:#e8edf4;color:#17324D}
 .fact{background:#17324D;color:#fff}.ana{background:#147D83;color:#fff}.est{background:#7a4fd0;color:#fff}
 .empty{text-align:center;color:#8a839a;padding:30px}
 footer{text-align:center;color:#8a839a;font-size:12px;padding:6px 0 20px}
@@ -76,7 +76,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
 .stg{display:inline-block;border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:600}.stg.b{background:#e3efff;color:#1f5fc4}.stg.g{background:#e2f6e8;color:#1a7f37}.stg.p{background:#f3e8f7;color:#7a1e6c}
 </style></head><body>
 <div class="top"><div class="tl"><div class="logo">GESP</div><h1>Global Energy Supply Pulse — News &amp; Signal Monitor</h1></div>
-<div class="tr"><span class="upd"><b>Updated · 01 Dec 2026</b> <span>Next refresh in <span id="nr">30 min</span></span></span><button class="hb" id="srcBtn">Sources</button><button class="hb nl" id="nlBtn">Newsletter</button></div></div>
+<div class="tr"><span class="upd"><b id="updt">Updated · loading…</b> <span>Next check in <span id="nr">30 min</span></span></span><button class="hb" id="srcBtn">Sources</button><button class="hb nl" id="nlBtn">Newsletter</button></div></div>
 <div class="wrap">
  <div class="box fb">
   <div class="srow"><label class="srch">⌕<input id="q" placeholder='Search — e.g. FPSO outage · "Tanjung Langsat" · LNG terminal · Equinor'></label><button class="btn" id="resetAll">Reset all filters</button></div>
@@ -98,7 +98,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
  <div class="box"><div class="tabs"><button class="tab on" data-tab="news">News Feed <span class="cnt" id="cN"></span></button><button class="tab" data-tab="sig">Signal Monitor <span class="cnt" id="cS"></span></button><button class="tab" data-tab="ms">Project Milestones <span class="cnt" id="cM"></span></button></div></div>
  <div class="box" id="panel"></div>
  <div id="srcShade"></div><div id="srcModal"><div class="smh2"><h2>Source registry · 60 sources</h2><button class="hb2" id="srcClose">✕</button></div><div id="srcList"></div></div>
- <footer>FACT = reported by source · ESTIMATE = calculated · UNVERIFIED = not yet confirmed by the operator or a primary source. One signal per news article; project milestones cover development stages only (FID, construction, contract award, discovery, commissioning, first production, investment).</footer>
+ <footer>FACT = reported by source · ESTIMATE = calculated · UNVERIFIED = not yet confirmed by the operator or a primary source. One signal per news article; project milestones cover development stages only (announcement, approval, contract award, FID, construction, discovery, commissioning, first production, investment). AUTO-CAPTURED = added automatically from the sources and not yet reviewed by an analyst.</footer>
 </div>
 <script>const REGISTRY = [
 ["SRC-001","Royal Vopak","Terminal operator","Official","Global","https://www.vopak.com/newsroom/press-and-news-releases?language_content_entity=en","Every 30 min","A"],
@@ -288,14 +288,15 @@ const ctry=s=>s.split(/\s*\/\s*/);
 const FEEDBY=Object.fromEntries(FEED.map(f=>[f.id,f]));
 const DOM={A:"Upstream",B:"Storage",X:"Cross-domain"};
 
-SIGNALS.forEach(s=>{
+function prepSig(s){
   let c=s.tier==="Official"?40:25;c+=Math.min(Math.max(s.corr-1,0),2)*15;if(s.q)c+=15;c+=s.days<=7?15:s.days<=14?10:s.days<=30?5:0;if(unv(s))c-=15;s.conf=Math.max(0,Math.min(100,c));
   let m=0;for(const k in IW)m+=IW[k]*(LV[s.impact[k]]||0);s.mat=Math.round(m/IWS*100);
   s.matL=s.mat>=45?"High":s.mat>=25?"Medium":"Low";s.confL=s.conf>=75?"High":s.conf>=50?"Medium":"Low";
   s.date=FEEDBY[s.feed[0]].pub;s.cos=splitCo(s.co);s.geo=ctry(s.country);s.kind=s.type.replace(" SIGNAL","");
   s.dom=DOM[s.id.charAt(4)];
-});
-const GROUP=k=>/OUTAGE|INCIDENT|CONSTRAINT/.test(k)?"Supply Disruptions":/FID|FIRST PRODUCTION|EXECUTION|DISCOVERY/.test(k)?"Upstream Project Pipeline":/COMMISSIONING|EXPANSION/.test(k)?"Storage Build-Out":"Ownership & Market";
+}
+SIGNALS.forEach(prepSig);
+const GROUP=k=>/OUTAGE|INCIDENT|CONSTRAINT/.test(k)?"Supply Disruptions":/FID|FIRST PRODUCTION|EXECUTION|DISCOVERY|ANNOUNCEMENT|APPROVAL/.test(k)?"Upstream Project Pipeline":/COMMISSIONING|EXPANSION/.test(k)?"Storage Build-Out":"Ownership & Market";
 const GC={"Supply Disruptions":"g1","Upstream Project Pipeline":"g2","Storage Build-Out":"g3","Ownership & Market":"g4"};
 const title=t=>t.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace("Fid","FID");
 SIGNALS.forEach(s=>{s.group=GROUP(s.kind);s.sub=title(s.kind)});
@@ -313,11 +314,14 @@ FEED.forEach(f=>{const sg=SIGNALS.filter(s=>s.feed.includes(f.id));f.sigs=sg;f.t
 const MSKIND={FID:"FID",Discovery:"DISCOVERY","First production":"FIRST PRODUCTION",Commissioning:"COMMISSIONING","Contract award":"EXPANSION",Investment:"EXPANSION"};
 PROJECTS.forEach(p=>{p.ms.sort((a,b)=>b.d.localeCompare(a.d));p.latest=p.ms[0];p.cos=splitCo(p.owner.replace(/→.*/,""))});
 const MS=PROJECTS.flatMap(p=>p.ms.map(m=>{const sg=SIGNALS.find(s=>s.feed.includes(m.src));return {p,...m,pub:FEEDBY[m.src].pub,dom:sg.dom,mat:sg.mat,kind:MSKIND[m.st]||sg.kind}}));
-const STC={FID:"b",Discovery:"b","First production":"g",Commissioning:"g",Construction:"p","Contract award":"p",Investment:"p"};
+const STC={Announced:"p",Approval:"b",FID:"b",Discovery:"b","First production":"g",Commissioning:"g",Construction:"p","Contract award":"p",Investment:"p"};
 let PM={find:"",proj:"",tech:"",from:"",to:"",sort:"new"};
 const ALL={co:[...new Set(SIGNALS.flatMap(s=>s.cos).concat(FEED.flatMap(f=>f.cos)))].sort(),asset:[...new Set(SIGNALS.flatMap(s=>s.assets))].sort(),geo:[...new Set(SIGNALS.flatMap(s=>s.geo).concat(FEED.flatMap(f=>f.geo)))].filter(g=>g!=="Global").sort(),tech:TECHS.filter(t=>SIGNALS.some(s=>s.techs.includes(t))),
   kind:[...new Set(SIGNALS.map(s=>s.kind).concat(MS.map(m=>m.kind)))].sort()};
-const DEF={stype:"",q:"",co:"",asset:"",geo:"",tech:"",from:"2026-11-01",to:"2026-12-01",dom:"all",kind:"",sort:"newest"};
+// Date window moves with today's date (last 45 days) so new stories are always visible
+const ISO=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const TODAY=ISO(new Date()),FROM45=ISO(new Date(Date.now()-45*864e5));
+const DEF={stype:"",q:"",co:"",asset:"",geo:"",tech:"",from:FROM45,to:TODAY,dom:"all",kind:"",sort:"newest"};
 let F={...DEF},TAB="news",OPEN=new Set();
 function match(cos,assets,geo,techs,date,text,dom,kind){
   if(F.dom!=="all"&&dom!==F.dom)return false;if(F.kind&&kind!==F.kind)return false;
@@ -330,14 +334,15 @@ const byDateImpact=(dk)=>(a,b)=>F.sort==="impact"?(b.mat-a.mat)||b[dk].localeCom
 const news=()=>FEED.filter(f=>(!F.stype||f.sigs.some(s=>s.group===F.stype))&&match(f.cos,f.assets,f.geo,f.tech,f.pub,JSON.stringify([f.head,f.title,f.sum,f.co,f.assets,f.country,f.tech,f.pubr,f.ev]),f.dom,f.kind)).sort(byDateImpact("pub"));
 const sigs=()=>SIGNALS.filter(s=>(!F.stype||s.group===F.stype)&&(SM.excl||stat(s.id)!==ST[3])&&match(s.cos,s.assets,s.geo,s.techs,s.date,JSON.stringify([s.title,s.co,s.assets,s.country,s.techs,s.blocks,s.type]),s.dom,s.kind)).sort(byDateImpact("date"));
 // Milestones follow the same top filters; date filter = publication date of the source article
-const mss=()=>MS.filter(m=>(!F.stype||GROUP(m.kind)===F.stype)&&match(m.p.cos,[m.p.asset],[m.p.geo],m.p.techs,m.pub,JSON.stringify([m.p,m.t,m.x]),m.dom,m.kind));
+// When one project is selected, its whole timeline is shown regardless of the news date window
+const mss=()=>MS.filter(m=>(!F.stype||GROUP(m.kind)===F.stype)&&match(m.p.cos,[m.p.asset],[m.p.geo],m.p.techs,PM.proj?(F.from||m.pub):m.pub,JSON.stringify([m.p,m.t,m.x]),m.dom,m.kind));
 const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;const lvc=l=>({High:"red",Medium:"amber",Low:"green"}[l]);const cfc=l=>({High:"green",Medium:"amber",Low:"red"}[l]);
 const tagc={FACT:"fact",ANALYSIS:"ana",ESTIMATE:"est",UNVERIFIED:"unv"};
 function newsTable(L){
   return `<p class="note">Click a headline to read a short summary, the original publisher headline and the source link. Headlines are rephrased for clarity; the original source remains authoritative.</p>
   <table><thead><tr><th style="width:130px">Date</th><th>Headline</th><th style="width:220px">Source</th></tr></thead><tbody>${L.map(f=>{const o=OPEN.has(f.id);return `
-  <tr class="hd ${o?"o":""}" data-t="${f.id}"><td class="dt">${dfmt(f.pub)}</td><td class="h"><span class="car">${o?"▼":"▶"}</span> ${esc(f.title)} ${f.sigs[0]&&unv(f.sigs[0])?pill("Unverified","unv"):""}</td><td class="sr">${esc(f.pubr)}</td></tr>
-  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum)}</p><p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>
+  <tr class="hd ${o?"o":""}" data-t="${f.id}"><td class="dt">${dfmt(f.pub)}</td><td class="h"><span class="car">${o?"▼":"▶"}</span> ${esc(f.title)} ${f.sigs[0]&&unv(f.sigs[0])&&!f.auto?pill("Unverified","unv"):""}${f.auto?pill("Auto-captured","auto"):""}</td><td class="sr">${esc(f.pubr)}</td></tr>
+  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum||(f.auto?"Headline captured automatically from the source; open the article for full details. Not yet reviewed by an analyst.":""))}</p>${f.auto?"":`<p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>`}
   <p><a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">Read at ${esc(f.pubr)} ↗</a>${f.rel.map(r=>` · <a href="${safe(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</p>
   <p class="tags"><span class="tg dm">${esc(f.dom)}</span><span class="tg">${esc(f.kind)}</span>${f.cos.slice(0,4).map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.geo.map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.tech.map(c=>`<span class="tg tc">${esc(c)}</span>`).join("")}</p></td></tr>`:""}`}).join("")||`<tr><td colspan="3" class="empty">No news matches these filters.</td></tr>`}</tbody></table>`;
 }
@@ -358,7 +363,7 @@ function sigCard(s){
   const facts=s.blocks.filter(b=>b[0]!=="ANALYSIS");
   const fn=`<sup>[1]</sup>`;
   return `<div class="box sc ${GC[s.group]} ${st===ST[3]?"exd":""}" id="sc-${s.id}">
-   <div class="sct"><div><span class="tg1 ${GC[s.group]}">${esc(s.group)}</span> <span class="tg2">${esc(s.sub)}</span> <span class="tg2 dm">${esc(s.dom)}</span></div><span class="mut">${dfmt(s.date)}</span></div>
+   <div class="sct"><div><span class="tg1 ${GC[s.group]}">${esc(s.group)}</span> <span class="tg2">${esc(s.sub)}</span> <span class="tg2 dm">${esc(s.dom)}</span>${s.auto?` ${pill("Auto-captured","auto")}`:""}</div><span class="mut">${dfmt(s.date)}</span></div>
    <h3>${esc(s.title)}</h3>
    <table class="kv">
     <tr><th>Event</th><td><b>${esc(s.sub)} · ${esc(s.stage)}</b> ${fn}</td></tr>
@@ -394,8 +399,8 @@ function msTable(L0){
   const card=P?`<div class="smh pc"><div class="pch"><h2 class="pmt">${esc(P.name)}</h2><button class="sb" data-pmall>All projects</button></div>
    <div class="pcg"><div><label>Owner</label>${esc(P.owner)}</div><div><label>Commodity</label>${esc(P.techs.join(", "))}<br><span class="mut">${esc(P.seg)}</span></div><div><label>Location</label>${esc(P.loc)}</div><div><label>Capacity</label>${esc(P.cap)}</div>
    <div><label>Latest milestone</label><b>${P.latest.approx?MON[+P.latest.d.slice(5,7)-1]+" "+P.latest.d.slice(0,4):dfmt(P.latest.d)} · ${esc(P.latest.st)} — ${esc(P.latest.t)}</b></div></div></div>`:"";
-  const tl=L.map(m=>{const f=FEEDBY[m.src];return `<div class="tli"><div class="tld"><i></i><b>${m.approx?MON[+m.d.slice(5,7)-1]+" "+m.d.slice(0,4):dfmt(m.d)}</b><small>${m.approx?"Event month (reported later)":"Publication date"}</small></div>
-   <div class="tlc"><span class="stg ${STC[m.st]||"p"}">${esc(m.st)}</span> <span class="tg2 dm">${esc(m.dom)}</span>${m.unv?` <span class="pill unv">Unverified</span>`:""}${!P?` <a href="#" class="pjl" data-pjl="${m.p.id}">${esc(m.p.name)}</a>`:""}
+  const tl=L.map(m=>{const f=m.srcf||FEEDBY[m.src];return `<div class="tli"><div class="tld"><i></i><b>${m.approx?MON[+m.d.slice(5,7)-1]+" "+m.d.slice(0,4):dfmt(m.d)}</b><small>${m.approx?"Event month (reported later)":"Publication date"}</small></div>
+   <div class="tlc"><span class="stg ${STC[m.st]||"p"}">${esc(m.st)}</span> <span class="tg2 dm">${esc(m.dom)}</span>${m.unv?` <span class="pill unv">Unverified</span>`:""}${m.auto?` ${pill("Auto-captured","auto")}`:""}${!P?` <a href="#" class="pjl" data-pjl="${m.p.id}">${esc(m.p.name)}</a>`:""}
    <h4>${esc(m.t)}</h4><p>${esc(m.x)}</p><div class="mut">Sources: <a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(f.pubr)}</b> ↗</a>${f.rel.slice(0,2).map(r=>`, <a href="${safe(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</div></div></div>`}).join("");
   return head+card+`<h3 class="msh">Milestones <span class="mut">${L.length}</span></h3><div class="mtl">${tl||'<div class="box empty">No milestones match these filters.</div>'}</div>`;
 }
@@ -424,7 +429,7 @@ function dl(n,t,ty){const a=document.createElement("a");a.href=URL.createObjectU
 function newsletter(){
   const L=SIGNALS.filter(s=>stat(s.id)!==ST[3]).sort((a,b)=>b.mat-a.mat);const g=[...new Set(L.map(s=>s.group))];
   const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Global Energy Supply Pulse – Newsletter</title><style>body{font-family:Georgia,serif;max-width:760px;margin:30px auto;color:#222;padding:0 20px}h1{color:#17324D;margin-bottom:0}h2{color:#7a1e48;border-bottom:2px solid #eee;padding-bottom:4px;margin-top:28px}.s{margin:14px 0}.s b{font-size:16px}.m{font-family:Arial;font-size:12px;color:#777}a{color:#17324D}</style></head><body>
-  <h1>Global Energy Supply Pulse</h1><p class="m">Weekly newsletter · ${dfmt("2026-12-01")} · Upstream production &amp; storage infrastructure</p>
+  <h1>Global Energy Supply Pulse</h1><p class="m">Weekly newsletter · ${dfmt(TODAY)} · Upstream production &amp; storage infrastructure</p>
   ${g.map(x=>`<h2>${esc(x)}</h2>`+L.filter(s=>s.group===x).map(s=>{const f=FEEDBY[s.feed[0]];return `<div class="s"><b>${esc(s.title)}</b><p>${esc(s.blocks.filter(b=>b[0]==="FACT").map(b=>b[1]).join(" "))}</p><div class="m">${dfmt(s.date)} · <a href="${safe(f.url)}">${esc(f.pubr)}</a>${unv(s)?" · Unverified":""}</div></div>`}).join("")).join("")}</body></html>`;
   dl("Supply_Pulse_Newsletter.html",h,"text/html");
 }
@@ -450,8 +455,58 @@ document.addEventListener("click",e=>{
 // deep link: #project=<project id> opens it in Project Milestones; otherwise filters by asset
 function hash(){const mm=decodeURIComponent(location.hash).match(/project=(.+)/);if(!mm)return;if(PROJECTS.find(p=>p.id===mm[1])){TAB="ms";PM.proj=mm[1];render();return}const a=ALL.asset.find(x=>x.toLowerCase().replace(/[^a-z0-9]+/g,"-")===mm[1]);if(a){F.asset=a;render()}}
 window.addEventListener("hashchange",hash);
-$("#srcList").innerHTML=`<table><thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Tier</th><th>Priority</th><th>Check</th></tr></thead><tbody>${REGISTRY.map(r=>`<tr><td>${r.id}</td><td><a href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></td><td>${esc(r.type)}</td><td>${esc(r.tier)}</td><td>${r.pri}</td><td>${esc(r.freq)}</td></tr>`).join("")}</tbody></table>`;
-let NX=Date.now()+30*60e3;const tick=()=>{let l=NX-Date.now();if(l<=0){NX=Date.now()+30*60e3;l=30*60e3}$("#nr").textContent=Math.ceil(l/6e4)+" min"};tick();setInterval(tick,15000);
-render();hash();
+let SRCST={};function srcTable(){$("#srcList").innerHTML=`<table><thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Tier</th><th>Priority</th><th>Check</th><th>Last automatic check</th></tr></thead><tbody>${REGISTRY.map(r=>{const st=SRCST[r.id];return `<tr><td>${r.id}</td><td><a href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></td><td>${esc(r.type)}</td><td>${esc(r.tier)}</td><td>${r.pri}</td><td>${esc(r.freq)}</td><td>${!st?'<span class="mut">Not checked</span>':st.ok?`<span class="pill green">Reached</span> <span class="mut">${st.added} new</span>`:`<span class="pill red">Blocked / failed</span>`}</td></tr>`}).join("")}</tbody></table>`;}
+// ---------- Live news: loaded from data/live_news.json, which GitHub Actions refreshes every 30 minutes ----------
+const LIVE_URLS=["https://raw.githubusercontent.com/Parthmutreja/Global-energy-supply-pulse-dashboard/main/data/live_news.json","data/live_news.json"];
+let LIVE_UPD="";
+const KIMP={OUTAGE:"High","PIPELINE CONSTRAINT":"High",INCIDENT:"Medium",FID:"Medium","FIRST PRODUCTION":"Medium",COMMISSIONING:"Medium"};
+const MSK2={Announced:"ANNOUNCEMENT",Approval:"APPROVAL",FID:"FID",Discovery:"DISCOVERY","First production":"FIRST PRODUCTION",Commissioning:"COMMISSIONING",
+  "Contract award":"EXPANSION",Investment:"EXPANSION",Construction:"PROJECT EXECUTION"};
+function addLive(d){
+  (d.items||[]).forEach(i=>{if(FEEDBY[i.id]||!/^https:\/\//i.test(i.url))return;
+    const f={id:i.id,pub:i.pub,head:i.head,pubr:i.pubr,url:i.url,reg:i.reg,co:(i.cos||[]).join("; "),country:(i.geo||[]).join(" / "),ev:i.kind,rel:[],
+      sigs:[],title:i.head,sum:i.sum||"",cos:i.cos||[],assets:[],geo:i.geo||[],tech:i.techs||[],dom:i.dom,kind:i.kind,mat:0,auto:true};
+    FEED.push(f);FEEDBY[f.id]=f;
+    // automatic signal: one per new article
+    const reg=REGISTRY.find(r=>r.id===i.reg),lvl=KIMP[i.kind]||"Low";
+    const sg={id:"SIG-"+i.id,type:i.kind+" SIGNAL",title:i.head,feed:[i.id],co:f.co,assets:i.project?[i.project]:[],country:f.country,techs:f.tech,
+      stage:i.stage||title(i.kind),tier:reg&&reg.tier==="Official"?"Official":"Secondary",corr:1,q:false,days:Math.max(0,Math.round((Date.now()-new Date(i.pub))/864e5)),
+      blocks:[i.sum?["FACT",i.sum]:null,["UNVERIFIED","Captured automatically from "+i.pubr+"; details not yet reviewed by an analyst."]].filter(Boolean),
+      prev:"—",now:i.stage||title(i.kind),next:"Analyst review",auto:true,
+      impact:{Local:lvl,Regional:lvl==="High"?"Medium":"Low",National:"Low",Global:"Low",Product:"Low",Infrastructure:lvl,Storage:i.dom==="Storage"?lvl:"Low",SupplyChain:lvl==="High"?"Medium":"Low",Market:"Low"}};
+    prepSig(sg);sg.dom=i.dom;sg.group=GROUP(sg.kind);sg.sub=title(sg.kind);
+    SIGNALS.push(sg);f.sigs=[sg];f.assets=sg.assets;f.mat=sg.mat;});
+  // project timelines: each phase (announced → FID → construction → …) becomes a milestone
+  const nm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  (d.projects||[]).forEach(ap=>{
+    const k=nm(ap.name);let P=PROJECTS.find(c=>nm(c.name)===k||nm(c.asset)===k||nm(c.name).includes(k)||k.includes(nm(c.asset)));
+    if(!P){P={id:"auto-"+ap.id,name:ap.name,asset:ap.name,owner:(ap.cos||[]).join(", ")||"Not stated",techs:ap.techs||[],seg:ap.dom+" – auto-tracked",
+      loc:(ap.geo||[]).join(", ")||"Not stated",geo:(ap.geo||[])[0]||"",cap:"Not yet captured",ms:[],cos:ap.cos||[],auto:true};PROJECTS.push(P);}
+    let added=false;
+    ap.ms.forEach(m=>{if(P.ms.some(x=>x.st===m.st))return;   // one milestone per phase; curated entries take priority
+      const ms={d:m.d,st:m.st,t:m.t,x:m.x||"Phase captured automatically from the headline; open the source for details.",src:m.item,srcf:{pubr:m.pubr,url:m.url,rel:[]},auto:true};
+      P.ms.push(ms);added=true;
+      MS.push({p:P,...ms,pub:m.d,dom:ap.dom,mat:(FEEDBY[m.item]&&FEEDBY[m.item].mat)||20,kind:MSK2[m.st]||"EXPANSION"});});
+    if(added){P.ms.sort((a,b)=>b.d.localeCompare(a.d));P.latest=P.ms[0];}
+  });
+  ALL.asset=[...new Set(ALL.asset.concat(SIGNALS.flatMap(s=>s.assets)))].sort();opts("asset",ALL.asset,"All assets");
+  ALL.co=[...new Set(ALL.co.concat(FEED.flatMap(f=>f.cos)))].sort();
+  ALL.geo=[...new Set(ALL.geo.concat(FEED.flatMap(f=>f.geo)))].filter(g=>g&&g!=="Global").sort();
+  ALL.tech=TECHS.filter(t=>SIGNALS.some(s=>s.techs.includes(t))||FEED.some(f=>f.tech.includes(t)));
+  ALL.kind=[...new Set(ALL.kind.concat(FEED.map(f=>f.kind).filter(Boolean),MS.map(m=>m.kind)))].sort();
+  opts("co",ALL.co,"All companies");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
+  SRCST=Object.fromEntries((d.sources||[]).map(x=>[x.id,x]));srcTable();
+}
+const fmtUpd=iso=>new Date(iso).toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+async function loadLive(){
+  for(const u of LIVE_URLS){
+    try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)continue;const d=await r.json();
+      if(d.updated!==LIVE_UPD){LIVE_UPD=d.updated;addLive(d);render();}
+      $("#updt").textContent="Updated · "+fmtUpd(d.updated);return;}catch(e){}
+  }
+  if(!LIVE_UPD)$("#updt").textContent="Updated · 01 Dec 2026 (live feed not available yet)";
+}
+let NX=Date.now()+30*60e3;const tick=()=>{let l=NX-Date.now();if(l<=0){NX=Date.now()+30*60e3;l=30*60e3;loadLive()}$("#nr").textContent=Math.ceil(l/6e4)+" min"};tick();setInterval(tick,15000);
+srcTable();render();hash();loadLive();
 </script>
 </body></html>
