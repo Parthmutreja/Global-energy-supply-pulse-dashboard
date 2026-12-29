@@ -85,7 +85,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
    <div class="fl"><div class="lb">Signal Type <span class="rs" data-rs="stype">✕ Reset</span></div><select id="stype"></select></div>
    <div class="fl"><div class="lb">Asset <span class="rs" data-rs="asset">✕ Reset</span></div><select id="asset"></select></div>
    <div class="fl"><div class="lb">Geography <span class="rs" data-rs="geo">✕ Reset</span></div><select id="geo"></select></div>
-   <div class="fl"><div class="lb">Technology <span class="rs" data-rs="tech">✕ Reset</span></div><select id="tech"></select></div>
+   <div class="fl"><div class="lb">Commodities <span class="rs" data-rs="tech">✕ Reset</span></div><select id="tech"></select></div>
    <div class="fl"><div class="lb">News Publication Date <span class="rs" data-rs="date">✕ Reset</span></div><div class="dr"><span>From</span><input type="date" id="from"><span>To</span><input type="date" id="to"></div></div>
   </div>
  </div>
@@ -162,7 +162,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
 ["UPS-024","Australia NOPSEMA News and Media","Government offshore regulator","Official","Australia","https://www.nopsema.gov.au/news-and-media","Every 60 min","B"],
 ["UPS-025","India Press Information Bureau - Petroleum and Natural Gas","Government press service","Official","India","https://pib.gov.in/PressReleasePage.aspx?PRID=2216841&reg=6&lang=1","Every 60 min","B"]
 ].map(r=>({id:r[0],name:r[1],type:r[2],tier:r[3],region:r[4],url:r[5],freq:r[6],pri:r[7],domain:r[0].startsWith("UPS")?"Upstream":"Storage"}));
-// Technology (commodity) taxonomy used by every filter
+// Commodity taxonomy used by every filter
 const TECHS=["Crude oil","Refined products","Natural gas","LNG","Chemicals, ammonia & biofuels"];
 const FEED = [
 {id:"F01",pub:"2026-11-25",head:"Equinor updates 2026 production guidance following temporary shut-ins",pubr:"Equinor",url:"https://www.equinor.com/news/20261125-equinor-updates-2026-production-guidance",reg:"UPS-007",co:"Equinor",country:"Brazil / Norway",ev:"Outage / Guidance revision",rel:[["World Oil","https://www.worldoil.com/news/2026/11/26/equinor-cuts-2026-growth-guidance-to-3-after-bacalhau-visund-shut-ins/"],["OilPrice.com","https://oilprice.com/Company-News/Brazils-220000-Bpd-Bacalhau-Oil-Field-Hit-by-Major-Production-Outage.html"],["Yahoo Finance / Offshore Technology","https://finance.yahoo.com/news/equinor-cuts-2026-production-guidance-090217745.html"]]},
@@ -364,10 +364,10 @@ function sigCard(s){
     <tr><th>Event</th><td><b>${esc(s.sub)} · ${esc(s.stage)}</b> ${fn}</td></tr>
     <tr><th>What changed / specifics</th><td>${facts.map(b=>`<div class="wc">${b[0]!=="FACT"?`<span class="pill ${tagc[b[0]]}">${b[0]}</span> `:""}<b>${esc(b[1])}</b> ${fn}</div>`).join("")}
       <div class="bnr"><span>Before:</span> ${esc(s.prev)} <span>→ Now:</span> ${esc(s.now)} <span>→ Next:</span> ${esc(s.next)}</div></td></tr>
-    <tr><th>Affected entities</th><td class="ae"><span>Company</span> <b>${esc(s.cos.join(", ")||"Not stated")}</b> ${fn} <span>Asset</span> <b>${esc(s.assets.join(", "))}</b> ${fn} <span>Technology</span> <b>${esc(s.techs.join(", "))}</b> ${fn} <span>Region</span> <b>${esc(s.geo.join(", "))}</b> ${fn}</td></tr>
+    <tr><th>Affected entities</th><td class="ae"><span>Company</span> <b>${esc(s.cos.join(", ")||"Not stated")}</b> ${fn} <span>Asset</span> <b>${esc(s.assets.join(", "))}</b> ${fn} <span>Commodity</span> <b>${esc(s.techs.join(", "))}</b> ${fn} <span>Region</span> <b>${esc(s.geo.join(", "))}</b> ${fn}</td></tr>
     <tr><th>Impact & confidence</th><td>${pill("Impact "+s.matL,lvc(s.matL))} ${pill("Confidence "+s.confL+" ("+s.conf+")",cfc(s.confL))} ${unv(s)?pill("Unverified element","unv"):""}</td></tr>
     <tr><th>Evidence & sources</th><td>${fs.map((f,i)=>`<div class="ev"><b>[${i+1}]</b> <span class="et">${OFFICIAL.includes(f.pubr)?"OFFICIAL RELEASE":"PRESS REPORT"}</span> <a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(f.pubr)}</b> ↗</a>${f.reg?` <span class="mut">· ${f.reg}</span>`:""}
-      <div class="mut">“${esc(f.head)}” · ${dfmt(f.pub)}</div><div class="mut">Supports: Event · What changed / Specifics · Company · Asset · Technology · Region</div>
+      <div class="mut">“${esc(f.head)}” · ${dfmt(f.pub)}</div><div class="mut">Supports: Event · What changed / Specifics · Company · Asset · Commodity · Region</div>
       ${f.rel.map(x=>`<div class="mut">Also reported: <a href="${safe(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])} ↗</a></div>`).join("")}</div>`).join("")}
       <span class="stp s${ST.indexOf(st)}">${esc(st)}</span>${r.note?` <span class="mut">Note: ${esc(r.note)}</span>`:""}</td></tr>
    </table>
@@ -388,11 +388,11 @@ function msTable(L0){
   const head=`<div class="smh"><h2 class="pmt">Project Milestones</h2><div class="pmf">
    <label>Find project<input id="pmFind" placeholder="e.g. Bacalhau, Gate, Langsat" value="${esc(PM.find)}"></label>
    <label>Project<select id="pmProj"><option value="">All projects</option>${plist.map(p=>`<option value="${p.id}" ${PM.proj===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
-   <label>Technology<select id="pmTech"><option value="">All technologies</option>${techs.map(t=>`<option value="${esc(t)}" ${PM.tech===t?"selected":""}>${esc(t)} (${PROJECTS.filter(p=>p.techs.includes(t)).length})</option>`).join("")}</select></label>
+   <label>Commodities<select id="pmTech"><option value="">All commodities</option>${techs.map(t=>`<option value="${esc(t)}" ${PM.tech===t?"selected":""}>${esc(t)} (${PROJECTS.filter(p=>p.techs.includes(t)).length})</option>`).join("")}</select></label>
    <label>From<input type="date" id="pmFrom" value="${PM.from}"></label><label>To<input type="date" id="pmTo" value="${PM.to}"></label>
    <div class="pmb"><button class="sb ${F.sort!=="impact"&&PM.sort==="new"?"on":""}" data-pms="new">Newest first</button><button class="sb ${F.sort!=="impact"&&PM.sort==="old"?"on":""}" data-pms="old">Oldest first</button></div></div></div>`;
   const card=P?`<div class="smh pc"><div class="pch"><h2 class="pmt">${esc(P.name)}</h2><button class="sb" data-pmall>All projects</button></div>
-   <div class="pcg"><div><label>Owner</label>${esc(P.owner)}</div><div><label>Technology</label>${esc(P.techs.join(", "))}<br><span class="mut">${esc(P.seg)}</span></div><div><label>Location</label>${esc(P.loc)}</div><div><label>Capacity</label>${esc(P.cap)}</div>
+   <div class="pcg"><div><label>Owner</label>${esc(P.owner)}</div><div><label>Commodity</label>${esc(P.techs.join(", "))}<br><span class="mut">${esc(P.seg)}</span></div><div><label>Location</label>${esc(P.loc)}</div><div><label>Capacity</label>${esc(P.cap)}</div>
    <div><label>Latest milestone</label><b>${P.latest.approx?MON[+P.latest.d.slice(5,7)-1]+" "+P.latest.d.slice(0,4):dfmt(P.latest.d)} · ${esc(P.latest.st)} — ${esc(P.latest.t)}</b></div></div></div>`:"";
   const tl=L.map(m=>{const f=FEEDBY[m.src];return `<div class="tli"><div class="tld"><i></i><b>${m.approx?MON[+m.d.slice(5,7)-1]+" "+m.d.slice(0,4):dfmt(m.d)}</b><small>${m.approx?"Event month (reported later)":"Publication date"}</small></div>
    <div class="tlc"><span class="stg ${STC[m.st]||"p"}">${esc(m.st)}</span> <span class="tg2 dm">${esc(m.dom)}</span>${m.unv?` <span class="pill unv">Unverified</span>`:""}${!P?` <a href="#" class="pjl" data-pjl="${m.p.id}">${esc(m.p.name)}</a>`:""}
@@ -411,7 +411,7 @@ function render(){
   for(const k of ["co","stype","asset","geo","tech","kind","sort"])$("#"+k).value=F[k];$("#from").value=F.from;$("#to").value=F.to;
   document.querySelectorAll("[data-rs]").forEach(r=>{const k=r.dataset.rs;r.classList.toggle("act",k==="date"?(F.from!==DEF.from||F.to!==DEF.to):!!F[k])});
 }
-opts("co",ALL.co,"All companies");opts("stype",[...new Set(SIGNALS.map(s=>s.group))],"All signal types");opts("asset",ALL.asset,"All assets");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All technologies");opts("kind",ALL.kind,"All event types");
+opts("co",ALL.co,"All companies");opts("stype",[...new Set(SIGNALS.map(s=>s.group))],"All signal types");opts("asset",ALL.asset,"All assets");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
 for(const k of ["co","stype","asset","geo","tech","from","to","kind","sort"])$("#"+k).onchange=e=>{F[k]=e.target.value;render()};
 document.addEventListener("input",e=>{if(e.target.id==="pmFind"){PM.find=e.target.value;const p=e.target.selectionStart;render();const el=$("#pmFind");el.focus();el.setSelectionRange(p,p)}});
 $("#q").oninput=e=>{F.q=e.target.value.trim();render()};
