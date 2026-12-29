@@ -1,6 +1,65 @@
 {
- "updated": "2026-12-29T13:58+00:00",
+ "updated": "2026-12-29T21:00+00:00",
  "items": [
+  {
+   "id": "Afd34b2f94d",
+   "pub": "2026-12-29",
+   "dated": true,
+   "head": "Australian junior’s shares surge after US attacks Cuba",
+   "sum": "Melbana Energy, which operates Caribbean nation’s Block 9, sees 167% rise following strikes",
+   "url": "https://www.upstreamonline.com/finance/australian-junior-s-shares-surge-after-us-attacks-cuba/2-1-2094034",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T21:00+00:00"
+  },
+  {
+   "id": "A6266ba05ea",
+   "pub": "2026-12-29",
+   "dated": true,
+   "head": "P-82 FPSO arrives in Brazil as Buzios hits record oil production",
+   "sum": "Floater will be 10th of 12 planned FPSOs to produce from Buzios field",
+   "url": "https://www.upstreamonline.com/rigs-and-vessels/p-82-fpso-arrives-in-brazil-as-buzios-hits-record-oil-production/2-1-2094002",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Crude oil"
+   ],
+   "geo": [
+    "Brazil"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T21:00+00:00"
+  },
+  {
+   "id": "A3ec7824b51",
+   "pub": "2026-12-29",
+   "dated": true,
+   "head": "Offshore Asia activity advances with Vietnam oil discovery, Oman production and Indonesia asset sale",
+   "sum": "New oil production offshore Oman and a discovery in Vietnam accompany an Indonesian asset transaction and revised exploration licensing terms in Sri Lanka.",
+   "url": "https://www.offshore-mag.com/regional-reports/asia/news/55427485/offshore-asia-activity-advances-with-vietnam-oil-discovery-oman-production-and-indonesia-asset-sale",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "DISCOVERY",
+   "techs": [],
+   "geo": [
+    "Indonesia",
+    "Oman",
+    "Sri Lanka",
+    "Vietnam"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T21:00+00:00"
+  },
   {
    "id": "Aaff7169687",
    "pub": "2026-12-29",
@@ -1387,14 +1446,14 @@
    "name": "Royal Vopak",
    "ok": true,
    "links": 12,
-   "added": 3
+   "added": 0
   },
   {
    "id": "SRC-002",
    "name": "VTTI",
    "ok": true,
    "links": 6,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-003",
@@ -1422,7 +1481,7 @@
    "name": "Stolthaven Terminals / Stolt-Nielsen",
    "ok": true,
    "links": 13,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-007",
@@ -1455,14 +1514,14 @@
    "name": "DIALOG Group Berhad",
    "ok": true,
    "links": 8,
-   "added": 2
+   "added": 0
   },
   {
    "id": "SRC-012",
    "name": "Tank Storage Magazine",
    "ok": true,
    "links": 18,
-   "added": 4
+   "added": 0
   },
   {
    "id": "SRC-013",
@@ -1476,14 +1535,14 @@
    "name": "Hydrocarbon Engineering",
    "ok": true,
    "links": 11,
-   "added": 3
+   "added": 0
   },
   {
    "id": "SRC-015",
    "name": "Tanks and Terminals",
    "ok": true,
    "links": 11,
-   "added": 2
+   "added": 0
   },
   {
    "id": "SRC-016",
@@ -1503,7 +1562,7 @@
    "name": "Engineering News",
    "ok": true,
    "links": 18,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-019",
@@ -1522,7 +1581,7 @@
    "name": "Port of Rotterdam Authority",
    "ok": true,
    "links": 10,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-022",
@@ -1586,8 +1645,9 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": false,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-032",
@@ -1601,7 +1661,7 @@
    "name": "Oil & Gas Journal",
    "ok": true,
    "links": 33,
-   "added": 12
+   "added": 0
   },
   {
    "id": "SRC-034",
@@ -1614,8 +1674,8 @@
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 43,
-   "added": 9
+   "links": 37,
+   "added": 2
   },
   {
    "id": "UPS-002",
@@ -1629,35 +1689,35 @@
    "name": "Offshore Magazine",
    "ok": true,
    "links": 34,
-   "added": 13
+   "added": 0
   },
   {
    "id": "UPS-004",
    "name": "Offshore Magazine",
    "ok": true,
    "links": 87,
-   "added": 10
+   "added": 1
   },
   {
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
    "links": 84,
-   "added": 3
+   "added": 0
   },
   {
    "id": "UPS-006",
    "name": "Offshore Source",
    "ok": true,
    "links": 24,
-   "added": 2
+   "added": 0
   },
   {
    "id": "UPS-007",
    "name": "Equinor",
    "ok": true,
    "links": 52,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-008",
@@ -1704,7 +1764,7 @@
    "name": "PETRONAS",
    "ok": true,
    "links": 17,
-   "added": 2
+   "added": 0
   },
   {
    "id": "UPS-015",
@@ -1723,7 +1783,7 @@
    "id": "UPS-017",
    "name": "Petrobras",
    "ok": true,
-   "links": 4,
+   "links": 5,
    "added": 0
   },
   {
