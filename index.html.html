@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Energy Supply Pulse – News & Signal Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2f7;font-family:"Segoe UI",Poppins,Carlito,Arial,sans-serif;color:#2b2540;font-size:14px}
+a{color:#17324D}a:hover{color:#147D83}
+.wrap{max-width:1500px;margin:auto;padding:12px 32px 30px}
+.box{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(40,30,70,.08);margin-bottom:16px}
+.fb{padding:18px 20px}
+.srow{display:flex;gap:12px}.srch{flex:1;display:flex;align-items:center;gap:10px;background:#f1eff5;border:1px solid #e6e2ee;border-radius:10px;padding:0 16px}
+.srch input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;padding:14px 0;outline:none;color:#2b2540}
+.btn{background:#f1eff5;border:1px solid #e6e2ee;border-radius:10px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer;color:#2b2540}.btn:hover{background:#e8e4f0}
+.flt{display:grid;grid-template-columns:repeat(5,1fr) 1.7fr;gap:14px;margin-top:16px}
+.fl .lb{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;margin-bottom:6px}
+.rs{font-size:12px;color:#b7b0c4;cursor:pointer;font-weight:400}.rs.act{color:#d6105a}
+select,input[type=date]{width:100%;padding:11px 12px;border:1px solid #e2dee9;border-radius:8px;font:inherit;background:#fff;color:#2b2540}
+.dr{display:flex;align-items:center;gap:8px}.dr span{color:#8a839a;font-weight:600}
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.seg{display:inline-flex}.seg button{border:1px solid #e2dee9;background:#fff;padding:9px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:#2b2540;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}.seg button:last-child{border-radius:0 8px 8px 0}.seg button.on{background:#17324D;color:#fff;border-color:#17324D}
+.qbar select{width:auto;min-width:200px;padding:9px 12px;font-size:13.5px}#qcount{margin-left:auto;color:#8a839a;font-size:12.5px}
+.tabs{display:inline-flex;background:#f1eff5;border-radius:12px;padding:5px;margin:16px 18px}
+.tab{border:0;background:transparent;padding:10px 22px;border-radius:9px;font:inherit;font-size:17px;font-weight:600;color:#6b6480;cursor:pointer;display:flex;align-items:center;gap:10px}
+.tab+.tab{border-left:1px solid #e2dee9;border-radius:0 9px 9px 0}.tab.on{background:#fff;color:#3b2a55;box-shadow:0 1px 3px rgba(40,30,70,.12);border-radius:9px}
+.cnt{background:#e8e4f0;color:#3b2a55;border-radius:12px;padding:2px 10px;font-size:13px}.tab.on .cnt{background:#d6105a;color:#fff}
+.note{margin:0;padding:14px 18px;color:#8a839a;font-size:13px;border-bottom:1px solid #eee}
+table{width:100%;border-collapse:collapse}th{background:#f4f2f7;text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a839a;padding:16px 18px;font-weight:700}
+td{padding:14px 18px;border-top:1px solid #eee;vertical-align:top}
+tr.hd{cursor:pointer}tr.hd:hover td{background:#faf9fc}tr.hd.o td{background:#f8f6fb}
+.dt{color:#6b6480;white-space:nowrap}.h{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:16.5px;color:#1f1a2e}
+.car{font-size:11px;color:#3b2a55;margin-right:4px}.sr{color:#2b2540;font-size:13.5px}
+tr.ex td{background:#f8f6fb;border-top:0;padding-top:0;font-size:13.5px;line-height:1.5}.ex p{margin:6px 0}.orig span{color:#8a839a}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tg{background:#fff;border:1px solid #e2dee9;border-radius:12px;padding:2px 10px;font-size:12px;color:#6b6480}.tg.tc{border-color:#b9dcd9;color:#0f6e63}.tg.dm{border-color:#c9d6e8;color:#17324D;font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600;font-family:"Segoe UI",Arial;vertical-align:middle;white-space:nowrap}
+.red{background:#ffe8ee;color:#c2124f}.amber{background:#fff4d6;color:#8a6100}.green{background:#e2f6e8;color:#1a7f37}.unv{background:#c2124f;color:#fff}
+.fact{background:#17324D;color:#fff}.ana{background:#147D83;color:#fff}.est{background:#7a4fd0;color:#fff}
+.empty{text-align:center;color:#8a839a;padding:30px}
+footer{text-align:center;color:#8a839a;font-size:12px;padding:6px 0 20px}
+@media(max-width:1000px){.flt{grid-template-columns:1fr 1fr}.srow{flex-direction:column}.btn{padding:12px}}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#17324D,#3b2a55 60%,#5a1f4d);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 28px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tl{display:flex;align-items:center;gap:16px}.logo{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.05em}.top h1{margin:0;font-size:21px;color:#fff}
+.tr{display:flex;gap:12px;align-items:center}.upd{border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font-size:12px}.upd span{opacity:.75;margin-left:8px}
+.hb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.hb.nl{background:#d6105a;border-color:#d6105a}
+.smh{background:#fff;border-radius:12px;border-left:4px solid #d6105a;box-shadow:0 1px 3px rgba(40,30,70,.08);margin-bottom:16px;padding:16px 20px}
+.smt{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px}.smt h2{margin:0;font-family:Georgia,serif;font-size:24px;color:#3b2a55}
+.sms{display:flex;gap:8px;align-items:center}.sms select{width:210px}.mut{color:#8a839a;font-size:12.5px}
+.sb{border:1px solid #e2dee9;background:#fff;border-radius:7px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#3b2a55}.sb.on{background:#3b2a55;color:#fff;border-color:#3b2a55}
+.smr{display:flex;gap:10px;align-items:center;padding-top:12px;flex-wrap:wrap}.smr select{width:240px;padding:7px 10px}
+.sb2{border:1px solid #e2dee9;background:#fff;border-radius:7px;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:#3b2a55}
+.sc{padding:16px 20px;border-left:4px solid #147D83}.sc.g1{border-left-color:#d6105a}.sc.g2{border-left-color:#1f6feb}.sc.g3{border-left-color:#147D83}.sc.g4{border-left-color:#7a4fd0}.sc.exd{opacity:.55}
+.sct{display:flex;justify-content:space-between;align-items:center}.sc h3{font-family:Georgia,serif;font-size:19px;margin:10px 0 12px;color:#1f1a2e}
+.tg1,.tg2{display:inline-block;border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:600}.tg1.g1{background:#ffe3ec;color:#c2124f}.tg1.g2{background:#e3efff;color:#1f5fc4}.tg1.g3{background:#dff3f2;color:#0f6e63}.tg1.g4{background:#efe7fb;color:#6a3fc0}.tg2{background:#e3f1f6;color:#21607a}.tg2.dm{background:#e8edf4;color:#17324D}
+table.kv{border:1px solid #e9e5ef;border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}table.kv th{width:190px;background:#f8f6fb;font-size:10.5px;letter-spacing:.12em;padding:12px 14px;vertical-align:top;border-top:1px solid #eee}
+table.kv tr:first-child th,table.kv tr:first-child td{border-top:0}table.kv td{font-size:13.5px;padding:12px 14px}table.kv sup{color:#3b2a55;font-weight:700}
+.wc{margin-bottom:6px}.bnr{font-size:12.5px;color:#57606a;margin-top:6px}.bnr span{color:#8a839a;font-weight:600}.ae span{color:#8a839a;margin-left:12px}.ae span:first-child{margin-left:0}
+.ev{margin-bottom:8px}.et{font-size:10px;letter-spacing:.1em;font-weight:700;color:#57606a;margin:0 4px}.ev a{color:#2b2540}
+.stp{display:inline-block;margin-top:4px;border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:600;background:#eeecf2;color:#57606a}.stp.s1{background:#e2f6e8;color:#1a7f37}.stp.s2{background:#fff4d6;color:#8a6100}.stp.s3{background:#ffe3ec;color:#c2124f}
+.ar{border:1px solid #e9e5ef;border-radius:8px;margin-top:12px}.arh{padding:10px 14px;font-weight:600;font-size:13px;cursor:pointer;background:#faf9fc}
+.arb{padding:12px 14px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;border-top:1px solid #eee}.arb label{font-size:12px;color:#57606a;display:flex;flex-direction:column;gap:4px}.arb select{width:240px}.arb input{width:340px;padding:10px;border:1px solid #e2dee9;border-radius:8px;font:inherit}
+#srcShade{display:none;position:fixed;inset:0;background:rgba(23,20,40,.45);z-index:30}#srcModal{display:none;position:fixed;top:5vh;left:50%;transform:translateX(-50%);width:min(1100px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:12px;z-index:31;padding:18px 22px}
+body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;justify-content:space-between;align-items:center}.smh2 h2{margin:0;color:#3b2a55;font-family:Georgia,serif}.hb2{border:0;background:#f1eff5;border-radius:6px;width:32px;height:32px;cursor:pointer}
+#srcModal th{padding:10px}#srcModal td{padding:8px 10px;font-size:13px}
+.pmt{margin:0;font-family:Georgia,serif;font-size:24px;color:#3b2a55}
+.pmf{display:grid;grid-template-columns:1.3fr 1.5fr 1.2fr .9fr .9fr auto;gap:10px;align-items:end;margin-top:14px}
+.pmf label,.pcg label{display:flex;flex-direction:column;gap:5px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a839a;font-weight:700}
+.pmf input{padding:10px 12px;border:1px solid #e2dee9;border-radius:8px;font:inherit;font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;color:#2b2540}
+.pmf select{font-size:13px;letter-spacing:0;text-transform:none;font-weight:400}.pmb{display:flex;gap:4px}
+.pc{border-left-color:#3b2a55}.pch{display:flex;justify-content:space-between;align-items:center}
+.pcg{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.3fr;gap:16px;margin-top:12px;font-size:13.5px}.pcg label{margin-bottom:4px}
+.msh{font-family:Georgia,serif;font-size:21px;color:#3b2a55;margin:20px 0 10px}
+.mtl{position:relative;padding-left:4px}.mtl:before{content:"";position:absolute;left:10px;top:8px;bottom:0;width:2px;background:#e2dee9}
+.tli{display:grid;grid-template-columns:120px 1fr;gap:12px;margin-bottom:14px;position:relative}
+.tld{padding-left:26px;position:relative;font-size:13px}.tld i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#d6105a;border:3px solid #fff;box-shadow:0 0 0 2px #d6105a}
+.tld b{display:block}.tld small{color:#8a839a;font-size:11px}
+.tlc{background:#fff;border:1px solid #e9e5ef;border-radius:10px;padding:12px 16px;box-shadow:0 1px 2px rgba(40,30,70,.05)}.tlc h4{margin:8px 0 6px;font-size:15px;color:#1f1a2e}.tlc p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#3b3550}
+.tlc a{color:#2b2540}.pjl{font-size:12.5px;font-weight:600;margin-left:6px;color:#3b2a55!important}
+.stg{display:inline-block;border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:600}.stg.b{background:#e3efff;color:#1f5fc4}.stg.g{background:#e2f6e8;color:#1a7f37}.stg.p{background:#f3e8f7;color:#7a1e6c}
+</style></head><body>
+<div class="top"><div class="tl"><div class="logo">GESP</div><h1>Global Energy Supply Pulse — News &amp; Signal Monitor</h1></div>
+<div class="tr"><span class="upd"><b>Updated · 01 Dec 2026</b> <span>Next refresh in <span id="nr">30 min</span></span></span><button class="hb" id="srcBtn">Sources</button><button class="hb nl" id="nlBtn">Newsletter</button></div></div>
+<div class="wrap">
+ <div class="box fb">
+  <div class="srow"><label class="srch">⌕<input id="q" placeholder='Search — e.g. FPSO outage · "Tanjung Langsat" · LNG terminal · Equinor'></label><button class="btn" id="resetAll">Reset all filters</button></div>
+  <div class="flt">
+   <div class="fl"><div class="lb">Company <span class="rs" data-rs="co">✕ Reset</span></div><select id="co"></select></div>
+   <div class="fl"><div class="lb">Signal Type <span class="rs" data-rs="stype">✕ Reset</span></div><select id="stype"></select></div>
+   <div class="fl"><div class="lb">Asset <span class="rs" data-rs="asset">✕ Reset</span></div><select id="asset"></select></div>
+   <div class="fl"><div class="lb">Geography <span class="rs" data-rs="geo">✕ Reset</span></div><select id="geo"></select></div>
+   <div class="fl"><div class="lb">Technology <span class="rs" data-rs="tech">✕ Reset</span></div><select id="tech"></select></div>
+   <div class="fl"><div class="lb">News Publication Date <span class="rs" data-rs="date">✕ Reset</span></div><div class="dr"><span>From</span><input type="date" id="from"><span>To</span><input type="date" id="to"></div></div>
+  </div>
+ </div>
+ <div class="box qbar">
+  <div class="seg"><button data-dom="all" class="on">All</button><button data-dom="Upstream">Upstream</button><button data-dom="Storage">Storage</button><button data-dom="Cross-domain">Cross-domain</button></div>
+  <select id="kind"></select>
+  <select id="sort"><option value="newest">Newest first</option><option value="impact">Highest impact</option></select>
+  <span id="qcount"></span>
+ </div>
+ <div class="box"><div class="tabs"><button class="tab on" data-tab="news">News Feed <span class="cnt" id="cN"></span></button><button class="tab" data-tab="sig">Signal Monitor <span class="cnt" id="cS"></span></button><button class="tab" data-tab="ms">Project Milestones <span class="cnt" id="cM"></span></button></div></div>
+ <div class="box" id="panel"></div>
+ <div id="srcShade"></div><div id="srcModal"><div class="smh2"><h2>Source registry · 60 sources</h2><button class="hb2" id="srcClose">✕</button></div><div id="srcList"></div></div>
+ <footer>FACT = reported by source · ESTIMATE = calculated · UNVERIFIED = not yet confirmed by the operator or a primary source. One signal per news article; project milestones cover development stages only (FID, construction, contract award, discovery, commissioning, first production, investment).</footer>
+</div>
+<script>const REGISTRY = [
+["SRC-001","Royal Vopak","Terminal operator","Official","Global","https://www.vopak.com/newsroom/press-and-news-releases?language_content_entity=en","Every 30 min","A"],
+["SRC-002","VTTI","Terminal operator","Official","Global","https://www.vtti.com/news/","Every 30 min","A"],
+["SRC-003","Advario","Terminal operator","Official","Global","https://advario.com/our-stories/","Every 30 min","A"],
+["SRC-004","Advario RSS feed","Terminal operator feed","Official","Global","https://advario.com/category/news/feed/","Every 30 min","A"],
+["SRC-005","Exolum","Terminal and pipeline operator","Official","Europe / Americas","https://exolum.com/en/latest-news/news/","Every 30 min","A"],
+["SRC-006","Stolthaven Terminals / Stolt-Nielsen","Terminal operator","Official","Global","https://www.stolt-nielsen.com/news-insights/?business=stolthaven-terminals","Every 30 min","A"],
+["SRC-007","LBC Tank Terminals","Terminal operator","Official","Europe / North America","https://www.lbctt.com/news/","Every 30 min","A"],
+["SRC-008","Chane","Terminal operator","Official","Europe","https://chane.eu/news/","Every 30 min","A"],
+["SRC-009","Chane Newsroom","Terminal operator newsroom","Official","Europe","https://newsroom.chane.eu/en/","Every 30 min","A"],
+["SRC-010","HES International","Terminal operator","Official","Europe","https://www.hesinternational.eu/en/newsroom","Every 30 min","A"],
+["SRC-011","DIALOG Group Berhad","Terminal owner / operator","Official","Southeast Asia","https://www.dialogasia.com/news/","Every 30 min","A"],
+["SRC-012","Tank Storage Magazine - News Feed","Specialist media","Secondary","Global","https://tankstorage.com/news_feed/","Every 30 min","A"],
+["SRC-013","Tank Storage Magazine - Search","Specialist media","Secondary","Global","https://tankstorage.com/news_search/","Every 60 min","B"],
+["SRC-014","Hydrocarbon Engineering - Tanks & Terminals","Specialist media","Secondary","Global","https://www.hydrocarbonengineering.com/tanks-terminals/","Every 30 min","A"],
+["SRC-015","Tanks and Terminals - Latest News","Specialist media","Secondary","Global","https://www.tanksterminals.com/news/","Every 30 min","A"],
+["SRC-016","Tanks and Terminals - Oil Storage","Specialist media","Secondary","Global","https://www.tanksterminals.com/tag/oil-storage-news/","Every 30 min","A"],
+["SRC-017","Port Technology International","Specialist port media","Secondary","Global","https://www.porttechnology.org/news/ports-and-terminals/","Every 60 min","B"],
+["SRC-018","Engineering News - Liquid Bulk","Regional specialist media","Secondary","Africa","https://www.engineeringnews.co.za/topic/liquid-bulk","Every 60 min","B"],
+["SRC-019","Port of Montreal","Port authority","Official","North America","https://www.port-montreal.com/en/the-port-of-montreal/news/news","Every 30 min","A"],
+["SRC-020","Port of Los Angeles","Port authority","Official","North America","https://portoflosangeles.org/news/news-release-archive","Every 30 min","A"],
+["SRC-021","Port of Rotterdam Authority","Port authority","Official","Europe / ARA","https://www.portofrotterdam.com/en/news-and-press-releases","Every 30 min","A"],
+["SRC-022","Port of Antwerp-Bruges","Port authority","Official","Europe / ARA","https://newsroom.portofantwerpbruges.com/","Every 30 min","A"],
+["SRC-023","JTC Singapore","Government industrial-land agency","Official","Singapore","https://www.jtc.gov.sg/about-jtc/news-and-stories","Every 60 min","B"],
+["SRC-024","Maritime and Port Authority of Singapore","Port authority / regulator","Official","Singapore","https://www.mpa.gov.sg/media-centre/details","Every 30 min","A"],
+["SRC-025","Fujairah Oil Industry Zone","Free-zone / industry authority","Official","Middle East","https://foiz.gov.ae/media-center/","Every 30 min","A"],
+["SRC-026","Transnet National Ports Authority","Port authority","Official","Africa","https://www.transnetnationalportsauthority.net/Media/Pages/Media-Releases.aspx","Every 30 min","A"],
+["SRC-027","US Energy Information Administration","Government statistics","Official","United States","https://www.eia.gov/petroleum/","Daily / release schedule","B"],
+["SRC-028","US EPA ECHO","Environmental regulator database","Official","United States","https://echo.epa.gov/","Daily for watchlist facilities","B"],
+["SRC-029","European Commission - Press Corner","Government / regulator","Official","European Union","https://ec.europa.eu/commission/presscorner/home/en","Every 60 min","B"],
+["SRC-030","Euronext company press releases - Vopak","Stock exchange","Official filing channel","Europe","https://live.euronext.com/en/listview/company-press-release/NL0009432491","Every 30 min","A"],
+["SRC-031","Bursa Malaysia - Company Announcements","Stock exchange","Official filing channel","Malaysia","https://www.bursamalaysia.com/market_information/announcements/company_announcement","Every 30 min","A"],
+["SRC-032","Port of Fujairah","Port authority","Official","Middle East","https://fujairahport.ae/media-center/","Every 30 min","A"],
+["SRC-033","Oil & Gas Journal - Transportation","Specialist media","Secondary","Global","https://www.ogj.com/pipelines-transportation","Every 60 min","B"],
+["SRC-034","ICIS News","Specialist chemicals intelligence","Secondary","Global","https://www.icis.com/explore/resources/news/","Every 60 min","B"],
+["SRC-035","Google Alerts / web alerts query set","Discovery tool","Secondary / discovery","Global","https://www.google.com/alerts","Every 30 min via email ingestion","B"],
+["UPS-001","Upstream Online RSS","Specialist upstream media / RSS","Secondary","Global","https://services.upstreamonline.com/api/feed/rss","Every 30 min","A"],
+["UPS-002","Upstream Online - Latest","Specialist upstream media","Secondary","Global","https://www.upstreamonline.com/latest","Every 30 min","A"],
+["UPS-003","Offshore Magazine - Field Development","Specialist upstream media","Secondary","Global offshore","https://www.offshore-mag.com/field-development","Every 30 min","A"],
+["UPS-004","Offshore Magazine - Regional Reports","Specialist upstream media","Secondary","Global offshore","https://www.offshore-mag.com/regional-reports","Every 30 min","A"],
+["UPS-005","Journal of Petroleum Technology","Professional technical publication","Secondary","Global","https://jpt.spe.org/","Every 60 min","B"],
+["UPS-006","Offshore Source - Oil & Gas","Specialist offshore media","Secondary","Global offshore","https://www.offshoresource.com/news/oil-gas","Every 30 min","A"],
+["UPS-007","Equinor News","Upstream operator newsroom","Official","Global / Norway","https://www.equinor.com/news","Every 30 min","A"],
+["UPS-008","Shell Media Releases","Integrated upstream operator newsroom","Official","Global","https://www.shell.com/news-and-insights/newsroom/news-and-media-releases.html","Every 30 min","A"],
+["UPS-009","bp Press Releases","Integrated upstream operator newsroom","Official","Global","https://www.bp.com/en/global/corporate/news-and-insights/press-releases.html","Every 30 min","A"],
+["UPS-010","TotalEnergies Media","Integrated upstream operator newsroom","Official","Global","https://totalenergies.com/media/news/press-releases","Every 30 min","A"],
+["UPS-011","Chevron Newsroom","Integrated upstream operator newsroom","Official","Global","https://www.chevron.com/newsroom","Every 30 min","A"],
+["UPS-012","ExxonMobil News Releases","Integrated upstream operator newsroom","Official","Global","https://corporate.exxonmobil.com/news/news-releases","Every 30 min","A"],
+["UPS-013","Eni Press Releases","Integrated upstream operator newsroom","Official","Global","https://www.eni.com/en-IT/media/press-release.html","Every 30 min","A"],
+["UPS-014","PETRONAS Media Releases","National oil company newsroom","Official","Malaysia / Global","https://www.petronas.com/media/media-releases","Every 30 min","A"],
+["UPS-015","ADNOC News","National oil company newsroom","Official","UAE / Global","https://www.adnoc.ae/en/news-and-media/press-releases","Every 30 min","A"],
+["UPS-016","Saudi Aramco News","National oil company newsroom","Official","Saudi Arabia","https://www.aramco.com/en/news-media/news","Every 30 min","A"],
+["UPS-017","Petrobras News Agency","National oil company newsroom","Official","Brazil / Global","https://agenciapetrobras.com.br/en/","Every 30 min","A"],
+["UPS-018","CNOOC Limited Press Releases","Upstream operator newsroom","Official","China / Global","https://www.cnoocltd.com/english/presscenter/pressreleases/","Every 30 min","A"],
+["UPS-019","Woodside News and Media","Upstream operator newsroom","Official","Australia / Global","https://www.woodside.com/media-centre/news-stories","Every 30 min","A"],
+["UPS-020","Aker BP Newsroom","Upstream operator newsroom","Official","Norway","https://akerbp.com/en/newsroom/","Every 30 min","A"],
+["UPS-021","Norwegian Offshore Directorate - News","Government upstream regulator","Official","Norway","https://www.sodir.no/en/whats-new/news/","Every 30 min","A"],
+["UPS-022","UK North Sea Transition Authority - News","Government upstream regulator","Official","United Kingdom","https://www.nstauthority.co.uk/news-publications/news/","Every 30 min","A"],
+["UPS-023","Canada-Newfoundland and Labrador Offshore Energy Regulator - News","Government offshore regulator","Official","Canada Atlantic","https://www.cnlopb.ca/news/","Every 60 min","B"],
+["UPS-024","Australia NOPSEMA News and Media","Government offshore regulator","Official","Australia","https://www.nopsema.gov.au/news-and-media","Every 60 min","B"],
+["UPS-025","India Press Information Bureau - Petroleum and Natural Gas","Government press service","Official","India","https://pib.gov.in/PressReleasePage.aspx?PRID=2216841&reg=6&lang=1","Every 60 min","B"]
+].map(r=>({id:r[0],name:r[1],type:r[2],tier:r[3],region:r[4],url:r[5],freq:r[6],pri:r[7],domain:r[0].startsWith("UPS")?"Upstream":"Storage"}));
+// Technology (commodity) taxonomy used by every filter
+const TECHS=["Crude oil","Refined products","Natural gas","LNG","Chemicals, ammonia & biofuels"];
+const FEED = [
+{id:"F01",pub:"2026-11-25",head:"Equinor updates 2026 production guidance following temporary shut-ins",pubr:"Equinor",url:"https://www.equinor.com/news/20261125-equinor-updates-2026-production-guidance",reg:"UPS-007",co:"Equinor",country:"Brazil / Norway",ev:"Outage / Guidance revision",rel:[["World Oil","https://www.worldoil.com/news/2026/11/26/equinor-cuts-2026-growth-guidance-to-3-after-bacalhau-visund-shut-ins/"],["OilPrice.com","https://oilprice.com/Company-News/Brazils-220000-Bpd-Bacalhau-Oil-Field-Hit-by-Major-Production-Outage.html"],["Yahoo Finance / Offshore Technology","https://finance.yahoo.com/news/equinor-cuts-2026-production-guidance-090217745.html"]]},
+{id:"F02",pub:"2026-11-26",head:"PETRONAS and Staatsolie Reach FID for Suriname’s First Offshore Gas Development",pubr:"PETRONAS",url:"https://www.petronas.com/media/media-releases/petronas-and-staatsolie-reach-fid-surinames-first-offshore-gas-development",reg:"UPS-014",co:"PETRONAS; Staatsolie",country:"Suriname",ev:"FID",rel:[["Rigzone","https://www.rigzone.com/news/petronas_greenlights_surinames_1st_offshore_gas_project-27-nov-2026-185181-article/"],["Yahoo Finance / Offshore Technology","https://finance.yahoo.com/energy/articles/petronas-staatsolie-approve-1-6bn-104549685.html"]]},
+{id:"F03",pub:"2026-11-24",head:"ExxonMobil signs off on $4 billion FID as new discovery signals more oil potential at Angolan offshore block",pubr:"Offshore Energy",url:"https://www.offshore-energy.biz/2026/11/24/exxonmobil-signs-off-on-dollar4-billion-fid-as-new-discovery-signals-more-oil-potential-at-angolan-offshore-block",reg:null,co:"ExxonMobil; Azule Energy; Equinor; Sonangol",country:"Angola",ev:"FID / Late-life extension / Discovery",rel:[["The Rio Times","https://www.riotimesonline.com/exxon-backs-4-billion-angola-kizomba-oil-revamp/"]]},
+{id:"F04",pub:"2026-11-30",head:"Exxonmobil Starts Production at Uaru, Raising Guyana’s Installed Capacity to 1.1 Million Barrels Per Day",pubr:"TankTerminals",url:"https://tankterminals.com/news/exxonmobil-starts-production-at-uaru-raising-guyanas-installed-capacity-to-1-1-million-barrels-per-day/",reg:null,co:"ExxonMobil Guyana",country:"Guyana",ev:"First production",rel:[["ExxonMobil news release (16 Nov)","https://corporate.exxonmobil.com/news/news-releases/2026/1116-exxonmobil-starts-production-at-uaru"],["S&P Global","https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/111626-exxonmobil-starts-production-at-uaru-field-offshore-guyana"],["World Oil","https://www.worldoil.com/news/2026/11/16/exxonmobil-starts-uaru-production-lifting-guyana-capacity-to-1-1-mmbpd/"]]},
+{id:"F05",pub:"2026-11-21",head:"Kenya begins crude oil drilling as Gulf targets December 1 first oil",pubr:"The Star (Kenya)",url:"https://www.the-star.co.ke/business/kenya/2026-11-21-kenya-begins-crude-oil-drilling-as-gulf-targets-december-1-first-oil",reg:null,co:"Gulf Energy E&P BV SEZ",country:"Kenya",ev:"Project execution / First-production target",rel:[["The Rio Times","https://www.riotimesonline.com/kenya-targets-first-oil-export-1-december/"]]},
+{id:"F06",pub:"2026-11-30",head:"Argentina Signs US$51B Gas Export Plan",pubr:"The Rio Times",url:"https://www.riotimesonline.com/argentina-lng-ypf-eni-xrg-sign-us50-75-billion-fid/",reg:null,co:"YPF; Eni; XRG",country:"Argentina",ev:"FID (scheduled signing)",rel:[["Oil & Gas Journal (02 Oct)","https://www.ogj.com/general-interest/news/55409275/ypf-eni-xrg-target-november-fid-for-argentina-lng"]]},
+{id:"F07",pub:"2026-11-20",head:"North Dakota Drillers Tap Trucks as Pipe Outage Disrupts Flows",pubr:"Insurance Journal (Bloomberg)",url:"https://www.insurancejournal.com/news/midwest/2026/11/20/893327.htm",reg:null,co:"Enbridge; Bakken producers",country:"United States",ev:"Pipeline constraint",rel:[]},
+{id:"F08",pub:"2026-11-12",head:"CNOOC Limited Announces Major Breakthrough in Ultra-Deep Oil and Gas Exploration in Central Bohai",pubr:"CNOOC Limited",url:"https://www.cnoocltd.com/english/presscenter/pressreleases/2026/202611/t20261111_123326.html",reg:"UPS-018",co:"CNOOC Limited",country:"China",ev:"Discovery",rel:[["Offshore Energy","https://www.offshore-energy.biz/2026/11/12/new-ultra-deep-oil-and-gas-discovery-marks-major-breakthrough-in-bohai-sea"],["Reuters","https://www.reuters.com/business/energy/chinas-cnooc-reports-major-ultra-deep-gas-discovery-bohai-sea-2026-11-12/"]]},
+{id:"F09",pub:"2026-11-01",head:"Global Exploration and Production Roundup: FIDs, Discoveries, and New Frontiers—November 2026",pubr:"Journal of Petroleum Technology",url:"https://jpt.spe.org/global-exploration-and-production-roundup-fids-discoveries-and-new-frontiers-november-2026",reg:"UPS-005",co:"Valeura Energy; PTTEP",country:"Thailand",ev:"FID",rel:[]},
+{id:"F11",pub:"2026-11-30",head:"Noord Natie Odfjell and Agidens Sign Contract for New Antwerp Tank Pit",pubr:"TankTerminals",url:"https://tankterminals.com/news/noord-natie-odfjell-and-agidens-sign-contract-for-new-antwerp-tank-pit/",reg:null,co:"Noord Natie Odfjell Antwerp Terminal; Agidens",country:"Belgium",ev:"Expansion – contract award",rel:[]},
+{id:"F12",pub:"2026-11-25",head:"POSCO Completes $700m LNG Terminal Expansion at Gwangyang",pubr:"TankTerminals",url:"https://tankterminals.com/news/posco-completes-700m-lng-terminal-expansion-at-gwangyang/",reg:null,co:"POSCO International",country:"South Korea",ev:"Commissioning",rel:[]},
+{id:"F13",pub:"2026-11-04",head:"Dialog announces next phase of petroleum storage expansion",pubr:"Hydrocarbon Engineering",url:"https://www.hydrocarbonengineering.com/tanks-terminals/04112026/dialog-announces-next-phase-of-petroleum-storage-expansion/",reg:"SRC-014",co:"DIALOG Group Berhad",country:"Malaysia",ev:"Expansion – construction start",rel:[["New Straits Times","https://www.nst.com.my/business/corporate/2026/11/1569267/dialog-expand-tanjung-langsat-storage-capacity-100000-cubic"],["The Star","https://www.thestar.com.my/business/business-news/2026/11/02/dialog-expands-tanjung-langsat-terminal-capacity-by-100000-cu-m"]]},
+{id:"F14",pub:"2026-11-06",head:"Vopak Raises 2026 Outlook as Global Storage Investments Gather Momentum",pubr:"TankTerminals",url:"https://tankterminals.com/news/vopak-raises-2026-outlook-as-global-storage-investments-gather-momentum/",reg:null,co:"Royal Vopak; Aegis Vopak Terminals",country:"Netherlands / India",ev:"Commissioning / FID",rel:[]},
+{id:"F15",pub:"2026-11-05",head:"Adani Ports To Buy European Tank Storage Operator Evos In Deal Valued At $2.9 Billion",pubr:"Forbes",url:"https://www.forbes.com/sites/yessarrosendar/2026/11/05/adani-ports-to-buy-european-tank-storage-operator-evos-in-deal-valued-at-29-billion/",reg:null,co:"Adani Ports & SEZ; Evos; Igneo Infrastructure Partners",country:"Netherlands / Germany / Spain / Belgium / Malta",ev:"Ownership change",rel:[]},
+{id:"F16",pub:"2026-11-26",head:"Cyprus government inaugurates new oil storage terminal",pubr:"Tank Storage Magazine",url:"https://tankstorage.com/news/cyprus-government-inaugurates-new-oil-storage-terminal/",reg:"SRC-012",co:"Kodap",country:"Cyprus",ev:"Commissioning (Phase 1)",rel:[["TankTerminals","https://tankterminals.com/news/cyprus-government-inaugurates-new-oil-storage-terminal/"],["Cyprus Mail (inauguration)","https://cyprus-mail.com/2026/11/24/new-oil-storage-terminal-inaugurated-at-vasiliko-plans-for-expansion-underway"],["Cyprus Mail (capacity & cost)","https://cyprus-mail.com/2026/11/24/president-to-inaugurate-e60m-strategic-fuel-storage-terminal-at-vasiliko"]]},
+{id:"F17",pub:"2026-11-26",head:"Exolum to Invest Over €20 Million in Aviation Fuel Infrastructure at Shannon Airport (Ireland)",pubr:"TankTerminals",url:"https://tankterminals.com/news/exolum-to-invest-over-e20-million-in-aviation-fuel-infrastructure-at-shannon-airport-ireland/",reg:null,co:"Exolum",country:"Ireland",ev:"Investment / Expansion",rel:[["Shannon Airport Group","https://snnairportgroup.ie/exolum-to-invest-over-20-million-in-aviation-fuel-infrastructure-under-new-shannon-airport-fuel-operations-agreement/"],["Clare FM","https://www.clare.fm/news/e20-million-investment-announced-for-shannon-airport-fuel-infrastructure/"]]},
+{id:"F18",pub:"2026-11-24",head:"Sri Lankan coastline contaminated as oil tank leaks",pubr:"Tank Storage Magazine",url:"https://tankstorage.com/news/sri-lankan-coastline-contaminated-as-oil-tank-leaks/",reg:"SRC-012",co:"Not stated",country:"Sri Lanka",ev:"Incident",rel:[["Newswire","https://www.newswire.lk/2026/11/23/oil-leak-at-colombo-port-contaminates-over-3-km-of-coastline/"],["Marine Insight","https://www.marineinsight.com/colombo-port-oil-leak-pollutes-coastline-mepa-compensation/"]]},
+{id:"F19",pub:"2026-11-13",head:"Oil Market Report - November 2026",pubr:"IEA",url:"https://www.iea.org/reports/oil-market-report-november-2026",reg:null,co:"IEA",country:"Global",ev:"Market context",rel:[]}
+];
+// One signal per news article (multi-asset articles are covered by a single signal)
+const SIGNALS = [
+{id:"SIG-A01",type:"OUTAGE SIGNAL",title:"Equinor shuts in Bacalhau and Visund and curtails Johan Castberg, cutting 2026 output by 15–20 mboe/d",feed:["F01"],co:"Equinor; ExxonMobil; Galp",assets:["Bacalhau FPSO","Visund platform","Johan Castberg FPSO"],country:"Brazil / Norway",techs:["Crude oil","Natural gas"],stage:"Operational → Shut in / curtailed",tier:"Official",corr:4,q:true,days:6,
+ blocks:[["FACT","Bacalhau FPSO (Brazil, 220,000 b/d nameplate; started Oct 2025) shut down after a dropped-object incident on 18 Nov 2026; no injuries. Equinor expects 5–8 weeks offline."],["FACT","Visund (Norway) shut for around two months after a fire in the emergency power switchboard room on 4 Nov 2026."],["FACT","Johan Castberg (Norway) output temporarily reduced to a minimum because oil offloading is currently not possible."],["FACT","Bacalhau and Visund shut-ins cut Equinor’s 2026 average production by 15–20 mboe/d; growth guidance lowered to ~3%."],["ESTIMATE","Restart windows: Bacalhau ≈ 23 Dec 2026 – 13 Jan 2027; Visund ≈ early January 2027."],["UNVERIFIED","No restart timeline or volume impact published for Johan Castberg."]],
+ prev:"All three assets producing",now:"Bacalhau and Visund shut in; Johan Castberg curtailed",next:"Restart notices; Castberg offloading restored",impact:{Local:"High",Regional:"Medium",National:"Medium",Global:"Low",Product:"Medium",Infrastructure:"High",Storage:"Medium",SupplyChain:"Medium",Market:"Low"}},
+{id:"SIG-A04",type:"FID SIGNAL",title:"PETRONAS takes FID on Suriname’s first offshore gas project (Sloanea)",feed:["F02"],co:"PETRONAS; Staatsolie",assets:["Sloanea gas field"],country:"Suriname",techs:["Natural gas","LNG"],stage:"Pre-FID → FID",tier:"Official",corr:3,q:true,days:5,
+ blocks:[["FACT","FID announced 26 Nov 2026. Capex ~US$1.6bn; ~97 bcm recoverable gas; FLNG ~1.5 Mtpa; first production targeted mid-2030."]],
+ prev:"Development plan approved (24 Nov)",now:"FID taken (26 Nov)",next:"FLNG and subsea contract awards",impact:{Local:"Medium",Regional:"Medium",National:"High",Global:"Low",Product:"Medium",Infrastructure:"Medium",Storage:"Low",SupplyChain:"Low",Market:"Low"}},
+{id:"SIG-A05",type:"FID SIGNAL",title:"ExxonMobil approves ~US$4bn Block 15 life extension off Angola",feed:["F03"],co:"ExxonMobil; Azule Energy; Equinor; Sonangol",assets:["Kizomba A & B / Likembe"],country:"Angola",techs:["Crude oil"],stage:"Late-life → Extension FID",tier:"Secondary",corr:2,q:true,days:7,
+ blocks:[["FACT","FID approved 19 Nov, announced by ANPG 20 Nov 2026; licence extended from 2032 to 2037."],["FACT","Tchihumba West-01ST1 discovery: 65.4 m of hydrocarbon-bearing sandstone."]],
+ prev:"Licence to 2032",now:"Life-extension FID; licence to 2037",next:"Drilling campaign; appraisal",impact:{Local:"Medium",Regional:"Low",National:"Medium",Global:"Low",Product:"Low",Infrastructure:"Medium",Storage:"None",SupplyChain:"Low",Market:"Low"}},
+{id:"SIG-A06",type:"FIRST PRODUCTION SIGNAL",title:"Uaru start-up lifts Guyana’s installed capacity to about 1.1 mb/d",feed:["F04"],co:"ExxonMobil Guyana",assets:["Uaru"],country:"Guyana",techs:["Crude oil"],stage:"Construction → First production",tier:"Official",corr:4,q:true,days:1,
+ blocks:[["FACT","ExxonMobil Guyana announced on 16 Nov 2026 the start-up of Uaru, the fifth Stabroek block development, raising Guyana’s installed capacity to 1.1 million b/d."],["FACT","The Errea Wittu FPSO is expected to reach its initial capacity of 250,000 b/d in Q1 2027; storage capacity 2 million barrels."]],
+ prev:"Under construction",now:"Production started",next:"Ramp-up to 250,000 b/d (Q1 2027)",impact:{Local:"High",Regional:"Medium",National:"High",Global:"Medium",Product:"Medium",Infrastructure:"Medium",Storage:"Low",SupplyChain:"Medium",Market:"Medium"}},
+{id:"SIG-A07",type:"PROJECT EXECUTION SIGNAL",title:"Kenya starts drilling at NEAT fields ahead of 1 Dec first-oil target",feed:["F05"],co:"Gulf Energy E&P",assets:["Kenya NEAT fields"],country:"Kenya",techs:["Crude oil"],stage:"Execution → First oil (target)",tier:"Secondary",corr:2,q:true,days:10,
+ blocks:[["FACT","Amosing 1 spudded 20 Nov 2026; first oil targeted 1 Dec 2026; phase-1 target >20,000 b/d; crude to move by road to Mombasa."],["UNVERIFIED","First oil on 1 Dec not yet confirmed."]],
+ prev:"Pre-production",now:"Drilling underway",next:"First-oil confirmation; first export cargo",impact:{Local:"High",Regional:"Medium",National:"High",Global:"Low",Product:"Low",Infrastructure:"Medium",Storage:"Medium",SupplyChain:"Medium",Market:"Low"}},
+{id:"SIG-A08",type:"FID SIGNAL",title:"YPF, Eni and XRG set to sign US$50.75bn Argentina LNG FID",feed:["F06"],co:"YPF; Eni; XRG",assets:["Argentina LNG"],country:"Argentina",techs:["Natural gas","LNG"],stage:"Pre-FID → FID (pending)",tier:"Secondary",corr:2,q:true,days:1,
+ blocks:[["FACT","Signing scheduled for 30 Nov 2026; project planned at 12 Mtpa via two FLNG units, start-up targeted 2031."],["UNVERIFIED","Executed FID not yet confirmed by the operators."]],
+ prev:"FID targeted",now:"Signing scheduled 30 Nov",next:"Operator confirmation",impact:{Local:"Medium",Regional:"Medium",National:"High",Global:"Medium",Product:"Medium",Infrastructure:"High",Storage:"Low",SupplyChain:"Medium",Market:"Medium"}},
+{id:"SIG-A09",type:"PIPELINE CONSTRAINT SIGNAL",title:"Enbridge North Dakota pipeline cutback forces Bakken crude onto trucks",feed:["F07"],co:"Enbridge; Bakken producers",assets:["North Dakota Pipeline"],country:"United States",techs:["Crude oil"],stage:"Operating → Reduced rates",tier:"Secondary",corr:1,q:false,days:11,
+ blocks:[["FACT","Pipeline at lower rates since mid-Nov after contamination reports; producers trucking crude; at least two Midwest refiners declared force majeure."],["UNVERIFIED","Production shut-ins described as possible, not confirmed."]],
+ prev:"Normal operations",now:"Reduced rates",next:"Return-to-service notice",impact:{Local:"High",Regional:"Medium",National:"Low",Global:"Low",Product:"Medium",Infrastructure:"High",Storage:"High",SupplyChain:"High",Market:"Low"}},
+{id:"SIG-A10",type:"DISCOVERY SIGNAL",title:"CNOOC makes ultra-deep gas discovery in central Bohai",feed:["F08"],co:"CNOOC Limited",assets:["Central Bohai ultra-deep"],country:"China",techs:["Natural gas"],stage:"Exploration → Discovery",tier:"Official",corr:3,q:true,days:19,
+ blocks:[["FACT","High-yield volcanic well in formations deeper than 5,000 m near the Bozhong Sag; >120 m of gas pay; completed at 5,770 m; tested ~800,000 m³/d of natural gas (CNOOC, 12 Nov 2026)."]],
+ prev:"Exploration",now:"Discovery",next:"Appraisal results",impact:{Local:"Low",Regional:"Low",National:"Low",Global:"None",Product:"None",Infrastructure:"None",Storage:"None",SupplyChain:"None",Market:"None"}},
+{id:"SIG-A11",type:"FID SIGNAL",title:"Valeura and PTTEP take FID on Bussabong gas tie-back in Gulf of Thailand",feed:["F09"],co:"Valeura Energy; PTTEP",assets:["Bussabong"],country:"Thailand",techs:["Natural gas"],stage:"Pre-FID → FID",tier:"Secondary",corr:1,q:true,days:30,
+ blocks:[["FACT","Two wellhead platforms and a 9 km tie-back to Bongkot; first production targeted end-2028."]],
+ prev:"Pre-FID",now:"FID",next:"Platform fabrication award",impact:{Local:"Medium",Regional:"Low",National:"Low",Global:"None",Product:"Low",Infrastructure:"Low",Storage:"None",SupplyChain:"Low",Market:"None"}},
+{id:"SIG-B01",type:"COMMISSIONING SIGNAL",title:"POSCO completes US$700m Gwangyang LNG terminal expansion, adding 400,000 m³",feed:["F12"],co:"POSCO International",assets:["Gwangyang LNG Terminal"],country:"South Korea",techs:["LNG"],stage:"Construction → Operational",tier:"Secondary",corr:1,q:true,days:6,
+ blocks:[["FACT","Two 200,000 m³ tanks added; total storage up 43% to 1.33 million m³; includes LNG bunkering."]],
+ prev:"≈0.93 million m³",now:"1.33 million m³",next:"Bunkering vessel delivery 2027",impact:{Local:"High",Regional:"Medium",National:"Medium",Global:"Low",Product:"Medium",Infrastructure:"High",Storage:"High",SupplyChain:"Medium",Market:"Low"}},
+{id:"SIG-B02",type:"COMMISSIONING SIGNAL",title:"Vopak commissions fourth Gate LNG tank (+180,000 m³); Aegis Vopak commissions Pipavav ammonia storage",feed:["F14"],co:"Royal Vopak; Aegis Vopak Terminals",assets:["Gate terminal","Pipavav ammonia terminal"],country:"Netherlands / India",techs:["LNG","Chemicals, ammonia & biofuels"],stage:"Construction → Commissioned",tier:"Secondary",corr:1,q:true,days:25,
+ blocks:[["FACT","Gate terminal (Rotterdam): fourth tank commissioned, adding 180,000 m³ under a long-term take-or-pay agreement."],["FACT","Aegis Vopak: Pipavav ammonia storage commissioned; expansion FIDs taken at JNPA and Kochi."],["FACT","Vopak Q3 2026 terminal occupancy 91%."],["UNVERIFIED","Pipavav, JNPA and Kochi capacities not disclosed in the captured source."]],
+ prev:"Under construction",now:"Commissioned",next:"Capacity disclosure for Indian terminals",impact:{Local:"Medium",Regional:"Medium",National:"Medium",Global:"Low",Product:"Medium",Infrastructure:"Medium",Storage:"High",SupplyChain:"Medium",Market:"Low"}},
+{id:"SIG-B03",type:"EXPANSION SIGNAL",title:"DIALOG to add 100,000 m³ of petroleum storage at Tanjung Langsat by mid-2029",feed:["F13"],co:"DIALOG Group Berhad",assets:["Dialog Terminals Langsat"],country:"Malaysia",techs:["Refined products"],stage:"Announced → Construction",tier:"Secondary",corr:3,q:true,days:29,
+ blocks:[["FACT","Expansion of 100,000 m³; completion mid-2029; Tanjung Langsat total to exceed 1.1 million m³. DIALOG operates 5.5 million m³ regionally."]],
+ prev:"Existing terminal",now:"+100,000 m³ under construction",next:"Construction milestones",impact:{Local:"Medium",Regional:"Medium",National:"Low",Global:"None",Product:"Low",Infrastructure:"Medium",Storage:"Medium",SupplyChain:"Low",Market:"None"}},
+{id:"SIG-B04",type:"EXPANSION SIGNAL",title:"Noord Natie Odfjell signs Agidens for new 36,000 m³ Antwerp tank pit",feed:["F11"],co:"Noord Natie Odfjell; Agidens",assets:["Tankpit-S Antwerp"],country:"Belgium",techs:["Chemicals, ammonia & biofuels"],stage:"Construction → Contract award",tier:"Secondary",corr:1,q:true,days:1,
+ blocks:[["FACT","Agidens to deliver E&I scope for an 18-tank pit of 36,000 m³, operational Q1 2027."]],
+ prev:"Planned",now:"Contract signed",next:"Commissioning Q1 2027",impact:{Local:"Medium",Regional:"Low",National:"Low",Global:"None",Product:"Low",Infrastructure:"Low",Storage:"Low",SupplyChain:"Low",Market:"None"}},
+{id:"SIG-B05",type:"OWNERSHIP CHANGE SIGNAL",title:"Adani Ports agrees to buy European tank operator Evos for €2.6bn",feed:["F15"],co:"Adani Ports & SEZ; Evos; Igneo",assets:["Evos terminals"],country:"Netherlands / Germany / Spain / Belgium / Malta",techs:["Refined products","Chemicals, ammonia & biofuels"],stage:"Agreement → Pending approvals",tier:"Secondary",corr:1,q:true,days:26,
+ blocks:[["FACT","Evos has 6.3 million m³ across 8 terminals, handling fuels such as gasoline, diesel and jet fuel plus SAF, biofuels, methanol and bioethanol; deal subject to regulatory approvals."]],
+ prev:"Owned by Igneo",now:"Sale agreed",next:"Regulatory approvals; closing",impact:{Local:"Low",Regional:"Medium",National:"Low",Global:"Low",Product:"None",Infrastructure:"Low",Storage:"Low",SupplyChain:"Low",Market:"Low"}},
+{id:"SIG-B07",type:"COMMISSIONING SIGNAL",title:"Cyprus opens first phase of Vasiliko strategic oil storage terminal",feed:["F16"],co:"Kodap",assets:["Vasiliko terminal"],country:"Cyprus",techs:["Refined products"],stage:"Construction → Operational (Phase 1)",tier:"Secondary",corr:3,q:true,days:5,
+ blocks:[["FACT","Phase 1 inaugurated on 24 Nov 2026 by the President, Defence and Energy Ministers; it holds 30% of Cyprus’s reserves."],["FACT","Phase 1 comprises seven tanks with a combined capacity of 173,000 t; investment of more than €60m (Cyprus Mail). Phase 2 to start as soon as possible."]],
+ prev:"Under construction",now:"Phase 1 operational",next:"Phase 2 construction start",impact:{Local:"Medium",Regional:"Low",National:"Medium",Global:"None",Product:"Low",Infrastructure:"Medium",Storage:"Medium",SupplyChain:"Low",Market:"None"}},
+{id:"SIG-B08",type:"INCIDENT SIGNAL",title:"Colombo Port storage tank leak contaminates Sri Lankan coastline",feed:["F18"],co:"Not stated",assets:["Colombo Port oil tank"],country:"Sri Lanka",techs:["Refined products"],stage:"Operational → Incident",tier:"Secondary",corr:3,q:true,days:7,
+ blocks:[["FACT","Over 3 km of coastline near Muthuwella Beach contaminated by marine gas oil leaking from JCT Oil Tank No 108 (~1,000 t capacity, reported full) on 21 Nov 2026; leak stopped within about an hour."],["UNVERIFIED","Volume leaked not disclosed; cause reported as a damaged drain valve (MEPA) or a pipeline rupture (Marine Insight)."]],
+ prev:"Operational",now:"Incident",next:"MEPA damage assessment; compensation claim",impact:{Local:"High",Regional:"Low",National:"Low",Global:"None",Product:"Low",Infrastructure:"Medium",Storage:"Low",SupplyChain:"Low",Market:"None"}},
+{id:"SIG-B09",type:"EXPANSION SIGNAL",title:"Exolum to invest over €20m in Shannon Airport fuel infrastructure",feed:["F17"],co:"Exolum",assets:["Shannon Airport fuel facility"],country:"Ireland",techs:["Refined products"],stage:"Announced",tier:"Secondary",corr:3,q:true,days:5,
+ blocks:[["FACT","25-year concession; over €20m investment in a new hydrant network, refurbishment of the fuel storage facility and nine new tanker unloading points."],["UNVERIFIED","Storage capacity and construction schedule not disclosed."]],
+ prev:"—",now:"Investment announced",next:"Construction start",impact:{Local:"Medium",Regional:"Low",National:"Low",Global:"None",Product:"Low",Infrastructure:"Low",Storage:"Low",SupplyChain:"Low",Market:"None"}},
+{id:"SIG-X04",type:"MARKET SIGNAL",title:"On-land oil stocks hit lowest since 2016 as storage demand stays high",feed:["F19"],co:"IEA",assets:["Global inventories"],country:"Global",techs:["Crude oil","Refined products"],stage:"Market context",tier:"Official",corr:3,q:true,days:18,
+ blocks:[["FACT","Observed stocks rose 52 mb in October as oil on water surged 86 mb; on-land stocks fell to the lowest since at least 2016."]],
+ prev:"—",now:"Context",next:"December report",impact:{Local:"None",Regional:"Medium",National:"Low",Global:"Medium",Product:"Medium",Infrastructure:"Low",Storage:"High",SupplyChain:"Medium",Market:"Medium"}}
+];
+// Project register: development milestones only (outages, incidents, ownership changes stay in Signal Monitor)
+const PROJECTS=[
+{id:"bacalhau-fpso",name:"Bacalhau FPSO",asset:"Bacalhau FPSO",owner:"Equinor (operator), ExxonMobil, Galp",techs:["Crude oil"],seg:"Upstream – offshore",loc:"Santos Basin, Brazil",geo:"Brazil",cap:"220,000 b/d (nameplate)",
+ ms:[{d:"2025-10-15",st:"First production",t:"Bacalhau starts production",x:"The FPSO started production in October 2025 with nameplate capacity of 220,000 b/d (reported alongside the November 2026 outage coverage).",src:"F01",approx:true}]},
+{id:"sloanea-gas-field",name:"Sloanea gas field (Block 52)",asset:"Sloanea gas field",owner:"PETRONAS (operator), Staatsolie",techs:["Natural gas","LNG"],seg:"Upstream – offshore",loc:"Offshore Suriname",geo:"Suriname",cap:"~1.5 Mtpa FLNG (planned)",
+ ms:[{d:"2026-11-26",st:"FID",t:"FID taken for Suriname’s first offshore gas development",x:"Capex of about US$1.6bn; ~97 bcm recoverable gas; FLNG of ~1.5 Mtpa; first production targeted mid-2030. The development plan was approved by Staatsolie on 24 Nov 2026.",src:"F02"}]},
+{id:"angola-block-15",name:"Angola Block 15 (Kizomba A/B, Likembe)",asset:"Kizomba A & B / Likembe",owner:"ExxonMobil (operator), Azule Energy, Equinor, Sonangol",techs:["Crude oil"],seg:"Upstream – offshore",loc:"Offshore Angola",geo:"Angola",cap:"~US$4bn investment",
+ ms:[{d:"2026-11-24",st:"FID",t:"~US$4bn life-extension FID and Tchihumba West discovery",x:"FID approved 19 Nov and announced 20 Nov 2026; licence extended from 2032 to 2037. Tchihumba West-01ST1 found 65.4 m of hydrocarbon-bearing sandstone.",src:"F03"}]},
+{id:"uaru",name:"Uaru (Stabroek block)",asset:"Uaru",owner:"ExxonMobil Guyana (operator, 45%), Hess (30%), CNOOC (25%)",techs:["Crude oil"],seg:"Upstream – offshore",loc:"Offshore Guyana",geo:"Guyana",cap:"250,000 b/d initial (Errea Wittu FPSO)",
+ ms:[{d:"2026-11-30",st:"First production",t:"Production starts, lifting Guyana’s capacity to 1.1 mb/d",x:"ExxonMobil announced Uaru start-up on 16 Nov 2026. The Errea Wittu FPSO is expected to reach 250,000 b/d in Q1 2027, raising Guyana’s installed capacity to about 1.1 million b/d.",src:"F04"}]},
+{id:"kenya-neat",name:"Kenya NEAT fields (Blocks T6/T7)",asset:"Kenya NEAT fields",owner:"Gulf Energy E&P",techs:["Crude oil"],seg:"Upstream – onshore",loc:"South Lokichar, Kenya",geo:"Kenya",cap:">20,000 b/d phase 1 (planned)",
+ ms:[{d:"2026-11-21",st:"Construction",t:"Drilling starts ahead of 1 Dec first-oil target",x:"The Amosing 1 pad was spudded on 20 Nov 2026. First oil was targeted for 1 Dec 2026, with crude moved by road to Mombasa.",src:"F05",unv:true}]},
+{id:"argentina-lng",name:"Argentina LNG (Vaca Muerta)",asset:"Argentina LNG",owner:"YPF, Eni, XRG",techs:["Natural gas","LNG"],seg:"Gas / LNG export",loc:"Vaca Muerta / Río Negro, Argentina",geo:"Argentina",cap:"12 Mtpa (planned)",
+ ms:[{d:"2026-11-30",st:"FID",t:"US$50.75bn FID signing scheduled",x:"Signing was scheduled for 30 Nov 2026 in Buenos Aires. The project plans 12 Mtpa from two FLNG units with start-up targeted for 2031. Executed FID not yet confirmed by the operators.",src:"F06",unv:true}]},
+{id:"bohai-ultra-deep",name:"Central Bohai ultra-deep",asset:"Central Bohai ultra-deep",owner:"CNOOC Limited",techs:["Natural gas"],seg:"Upstream – offshore",loc:"Bohai Bay, China",geo:"China",cap:"Well test ~800,000 m³/d gas",
+ ms:[{d:"2026-11-12",st:"Discovery",t:"Ultra-deep volcanic gas discovery",x:"Well near the Bozhong Sag found over 120 m of gas pay in volcanic formations, was completed at 5,770 m and tested about 800,000 m³/d of natural gas.",src:"F08"}]},
+{id:"bussabong",name:"Bussabong gas development",asset:"Bussabong",owner:"Valeura Energy, PTTEP",techs:["Natural gas"],seg:"Upstream – offshore",loc:"Gulf of Thailand",geo:"Thailand",cap:"~US$35m facilities capex",
+ ms:[{d:"2026-11-01",st:"FID",t:"FID on gas tie-back to Bongkot",x:"Two wellhead platforms and a 9 km pipeline tie-back to Bongkot; first production targeted for end-2028.",src:"F09"}]},
+{id:"gwangyang-lng-terminal",name:"Gwangyang LNG Terminal",asset:"Gwangyang LNG Terminal",owner:"POSCO International",techs:["LNG"],seg:"Storage – LNG terminal",loc:"Gwangyang, South Korea",geo:"South Korea",cap:"1.33 million m³",
+ ms:[{d:"2026-11-25",st:"Commissioning",t:"US$700m expansion completed (+400,000 m³)",x:"Two 200,000 m³ tanks inaugurated, lifting storage 43% to 1.33 million m³ and adding LNG bunkering.",src:"F12"}]},
+{id:"gate-terminal",name:"Gate terminal (Rotterdam)",asset:"Gate terminal",owner:"Vopak",techs:["LNG"],seg:"Storage – LNG terminal",loc:"Rotterdam, Netherlands",geo:"Netherlands",cap:"+180,000 m³ (4th tank)",
+ ms:[{d:"2026-11-06",st:"Commissioning",t:"Fourth LNG tank commissioned",x:"The fourth tank was commissioned, adding 180,000 m³ under a long-term take-or-pay agreement (Vopak Q3 2026 update).",src:"F14"}]},
+{id:"dialog-terminals-langsat",name:"Dialog Terminals Langsat (Tanjung Langsat)",asset:"Dialog Terminals Langsat",owner:"DIALOG Group Berhad",techs:["Refined products"],seg:"Storage – tank terminal",loc:"Johor, Malaysia",geo:"Malaysia",cap:">1.1 million m³ combined (after expansion)",
+ ms:[{d:"2026-11-04",st:"Construction",t:"Next phase of 100,000 m³ petroleum storage launched",x:"Works start immediately with completion targeted for mid-2029, taking combined Tanjung Langsat capacity above 1.1 million m³.",src:"F13"},
+     {d:"2026-09-15",st:"Commissioning",t:"150,000 m³ renewable and petroleum storage commissioned",x:"DTL3 started commercial operation of 150,000 m³ for renewable and petroleum products including SAF and HVO, fully contracted (100,000 m³ to EcoCeres). Reported in the November announcement.",src:"F13",approx:true}]},
+{id:"tankpit-s-antwerp",name:"Tankpit-S (Antwerp)",asset:"Tankpit-S Antwerp",owner:"Noord Natie Odfjell Antwerp Terminal",techs:["Chemicals, ammonia & biofuels"],seg:"Storage – tank terminal",loc:"Antwerp, Belgium",geo:"Belgium",cap:"36,000 m³ (planned)",
+ ms:[{d:"2026-11-30",st:"Contract award",t:"Agidens signed for electrical and instrumentation work",x:"Agidens will deliver the full E&I scope for the 18-tank pit of 36,000 m³, due to be operational in Q1 2027.",src:"F11"}]},
+{id:"pipavav-ammonia",name:"Pipavav ammonia terminal",asset:"Pipavav ammonia terminal",owner:"Aegis Vopak Terminals",techs:["Chemicals, ammonia & biofuels"],seg:"Storage – tank terminal",loc:"Gujarat, India",geo:"India",cap:"Not disclosed",
+ ms:[{d:"2026-11-06",st:"Commissioning",t:"Ammonia storage commissioned; FIDs at JNPA and Kochi",x:"Pipavav ammonia storage commissioned on time and budget; expansion FIDs taken at JNPA and Kochi.",src:"F14",unv:true}]},
+{id:"vasiliko-terminal",name:"Vasiliko oil storage terminal",asset:"Vasiliko terminal",owner:"Kodap",techs:["Refined products"],seg:"Storage – strategic stocks",loc:"Vasiliko, Cyprus",geo:"Cyprus",cap:"173,000 t (Phase 1, 7 tanks)",
+ ms:[{d:"2026-11-26",st:"Commissioning",t:"Phase 1 inaugurated",x:"Phase 1 (seven tanks, 173,000 t, over €60m) was opened on 24 Nov 2026 and holds 30% of Cyprus’s reserves; Phase 2 is to start as soon as possible.",src:"F16"}]},
+{id:"shannon-fuel-facility",name:"Shannon Airport fuel facility",asset:"Shannon Airport fuel facility",owner:"Exolum",techs:["Refined products"],seg:"Storage – aviation fuel",loc:"Shannon, Ireland",geo:"Ireland",cap:">€20m investment",
+ ms:[{d:"2026-11-26",st:"Investment",t:"25-year concession and over €20m investment",x:"Exolum will build a new hydrant network, refurbish the fuel storage facility and add nine tanker unloading points. Capacity and schedule not disclosed.",src:"F17"}]}
+];
+</script><script>const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//i.test(u)?u:"#";
+const unv=s=>s.blocks.some(b=>b[0]==="UNVERIFIED");
+const LV={None:0,Low:1,Medium:2,High:3},IW={Global:3,National:2,Regional:2,Market:2,SupplyChain:1.5,Storage:1.5,Infrastructure:1,Product:1,Local:0.5},IWS=Object.values(IW).reduce((a,b)=>a+b)*3;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dfmt=d=>{const[y,m,dd]=d.split("-");return `${+dd} ${MON[m-1]} ${y}`};
+const CN={"Gulf Energy E&P BV SEZ":"Gulf Energy E&P","Igneo Infrastructure Partners":"Igneo","Noord Natie Odfjell Antwerp Terminal":"Noord Natie Odfjell","ExxonMobil Guyana":"ExxonMobil","Royal Vopak":"Vopak","Aegis Vopak Terminals":"Aegis Vopak","Adani Ports & SEZ":"Adani Ports"};
+const splitCo=s=>s.split(/[;,]/).map(x=>x.replace(/\(.*?\)/g,"").trim()).map(x=>CN[x]||x).filter(x=>x&&x.length>2&&!/^Not stated|^\d/.test(x));
+const ctry=s=>s.split(/\s*\/\s*/);
+const FEEDBY=Object.fromEntries(FEED.map(f=>[f.id,f]));
+const DOM={A:"Upstream",B:"Storage",X:"Cross-domain"};
+
+SIGNALS.forEach(s=>{
+  let c=s.tier==="Official"?40:25;c+=Math.min(Math.max(s.corr-1,0),2)*15;if(s.q)c+=15;c+=s.days<=7?15:s.days<=14?10:s.days<=30?5:0;if(unv(s))c-=15;s.conf=Math.max(0,Math.min(100,c));
+  let m=0;for(const k in IW)m+=IW[k]*(LV[s.impact[k]]||0);s.mat=Math.round(m/IWS*100);
+  s.matL=s.mat>=45?"High":s.mat>=25?"Medium":"Low";s.confL=s.conf>=75?"High":s.conf>=50?"Medium":"Low";
+  s.date=FEEDBY[s.feed[0]].pub;s.cos=splitCo(s.co);s.geo=ctry(s.country);s.kind=s.type.replace(" SIGNAL","");
+  s.dom=DOM[s.id.charAt(4)];
+});
+const GROUP=k=>/OUTAGE|INCIDENT|CONSTRAINT/.test(k)?"Supply Disruptions":/FID|FIRST PRODUCTION|EXECUTION|DISCOVERY/.test(k)?"Upstream Project Pipeline":/COMMISSIONING|EXPANSION/.test(k)?"Storage Build-Out":"Ownership & Market";
+const GC={"Supply Disruptions":"g1","Upstream Project Pipeline":"g2","Storage Build-Out":"g3","Ownership & Market":"g4"};
+const title=t=>t.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace("Fid","FID");
+SIGNALS.forEach(s=>{s.group=GROUP(s.kind);s.sub=title(s.kind)});
+const OFFICIAL=["Equinor","PETRONAS","CNOOC Limited","IEA"];
+const ST=["Pending analyst verification","Verified against sources","Needs correction","Excluded from Signal Monitor"];
+let REV={};try{REV=JSON.parse(localStorage.getItem("gesp_reviews")||"{}")}catch(e){}
+const saveRev=()=>{try{localStorage.setItem("gesp_reviews",JSON.stringify(REV))}catch(e){}};
+const stat=id=>(REV[id]&&REV[id].status)||ST[0];
+let SM={group:"",status:"",excl:false},OPENREV=new Set();
+// Feed rows: one linked signal per article; domain, event type and impact come from that signal
+FEED.forEach(f=>{const sg=SIGNALS.filter(s=>s.feed.includes(f.id));f.sigs=sg;f.title=sg[0]?sg[0].title:f.head;f.sum=sg[0]?sg[0].blocks.filter(b=>b[0]==="FACT").map(b=>b[1]).slice(0,2).join(" "):"";
+  f.cos=[...new Set([...splitCo(f.co),...sg.flatMap(s=>s.cos)])];f.assets=[...new Set(sg.flatMap(s=>s.assets))];f.geo=[...new Set(ctry(f.country))];f.tech=[...new Set(sg.flatMap(s=>s.techs))];
+  f.dom=sg[0]?sg[0].dom:"";f.kind=sg[0]?sg[0].kind:"";f.mat=sg[0]?sg[0].mat:0;});
+// Milestones: domain and impact from the linked signal; event type from the milestone stage
+const MSKIND={FID:"FID",Discovery:"DISCOVERY","First production":"FIRST PRODUCTION",Commissioning:"COMMISSIONING","Contract award":"EXPANSION",Investment:"EXPANSION"};
+PROJECTS.forEach(p=>{p.ms.sort((a,b)=>b.d.localeCompare(a.d));p.latest=p.ms[0];p.cos=splitCo(p.owner.replace(/→.*/,""))});
+const MS=PROJECTS.flatMap(p=>p.ms.map(m=>{const sg=SIGNALS.find(s=>s.feed.includes(m.src));return {p,...m,pub:FEEDBY[m.src].pub,dom:sg.dom,mat:sg.mat,kind:MSKIND[m.st]||sg.kind}}));
+const STC={FID:"b",Discovery:"b","First production":"g",Commissioning:"g",Construction:"p","Contract award":"p",Investment:"p"};
+let PM={find:"",proj:"",tech:"",from:"",to:"",sort:"new"};
+const ALL={co:[...new Set(SIGNALS.flatMap(s=>s.cos).concat(FEED.flatMap(f=>f.cos)))].sort(),asset:[...new Set(SIGNALS.flatMap(s=>s.assets))].sort(),geo:[...new Set(SIGNALS.flatMap(s=>s.geo).concat(FEED.flatMap(f=>f.geo)))].filter(g=>g!=="Global").sort(),tech:TECHS.filter(t=>SIGNALS.some(s=>s.techs.includes(t))),
+  kind:[...new Set(SIGNALS.map(s=>s.kind).concat(MS.map(m=>m.kind)))].sort()};
+const DEF={stype:"",q:"",co:"",asset:"",geo:"",tech:"",from:"2026-11-01",to:"2026-12-01",dom:"all",kind:"",sort:"newest"};
+let F={...DEF},TAB="news",OPEN=new Set();
+function match(cos,assets,geo,techs,date,text,dom,kind){
+  if(F.dom!=="all"&&dom!==F.dom)return false;if(F.kind&&kind!==F.kind)return false;
+  if(F.co&&!cos.includes(F.co))return false;if(F.asset&&!assets.includes(F.asset))return false;if(F.geo&&!geo.includes(F.geo))return false;if(F.tech&&!techs.includes(F.tech))return false;
+  if(F.from&&date<F.from)return false;if(F.to&&date>F.to)return false;
+  if(F.q){const terms=(F.q.toLowerCase().match(/"[^"]+"|\S+/g)||[]).map(t=>t.replace(/"/g,""));const hay=text.toLowerCase();if(!terms.every(t=>hay.includes(t)))return false;}
+  return true;
+}
+const byDateImpact=(dk)=>(a,b)=>F.sort==="impact"?(b.mat-a.mat)||b[dk].localeCompare(a[dk]):b[dk].localeCompare(a[dk])||(b.mat-a.mat);
+const news=()=>FEED.filter(f=>(!F.stype||f.sigs.some(s=>s.group===F.stype))&&match(f.cos,f.assets,f.geo,f.tech,f.pub,JSON.stringify([f.head,f.title,f.sum,f.co,f.assets,f.country,f.tech,f.pubr,f.ev]),f.dom,f.kind)).sort(byDateImpact("pub"));
+const sigs=()=>SIGNALS.filter(s=>(!F.stype||s.group===F.stype)&&(SM.excl||stat(s.id)!==ST[3])&&match(s.cos,s.assets,s.geo,s.techs,s.date,JSON.stringify([s.title,s.co,s.assets,s.country,s.techs,s.blocks,s.type]),s.dom,s.kind)).sort(byDateImpact("date"));
+// Milestones follow the same top filters; date filter = publication date of the source article
+const mss=()=>MS.filter(m=>(!F.stype||GROUP(m.kind)===F.stype)&&match(m.p.cos,[m.p.asset],[m.p.geo],m.p.techs,m.pub,JSON.stringify([m.p,m.t,m.x]),m.dom,m.kind));
+const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;const lvc=l=>({High:"red",Medium:"amber",Low:"green"}[l]);const cfc=l=>({High:"green",Medium:"amber",Low:"red"}[l]);
+const tagc={FACT:"fact",ANALYSIS:"ana",ESTIMATE:"est",UNVERIFIED:"unv"};
+function newsTable(L){
+  return `<p class="note">Click a headline to read a short summary, the original publisher headline and the source link. Headlines are rephrased for clarity; the original source remains authoritative.</p>
+  <table><thead><tr><th style="width:130px">Date</th><th>Headline</th><th style="width:220px">Source</th></tr></thead><tbody>${L.map(f=>{const o=OPEN.has(f.id);return `
+  <tr class="hd ${o?"o":""}" data-t="${f.id}"><td class="dt">${dfmt(f.pub)}</td><td class="h"><span class="car">${o?"▼":"▶"}</span> ${esc(f.title)} ${f.sigs[0]&&unv(f.sigs[0])?pill("Unverified","unv"):""}</td><td class="sr">${esc(f.pubr)}</td></tr>
+  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum)}</p><p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>
+  <p><a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">Read at ${esc(f.pubr)} ↗</a>${f.rel.map(r=>` · <a href="${safe(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</p>
+  <p class="tags"><span class="tg dm">${esc(f.dom)}</span><span class="tg">${esc(f.kind)}</span>${f.cos.slice(0,4).map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.geo.map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.tech.map(c=>`<span class="tg tc">${esc(c)}</span>`).join("")}</p></td></tr>`:""}`}).join("")||`<tr><td colspan="3" class="empty">No news matches these filters.</td></tr>`}</tbody></table>`;
+}
+function sigTable(L0){
+  const L=L0.filter(s=>(!SM.group||s.group===SM.group)&&(!SM.status||stat(s.id)===SM.status));
+  const groups=[...new Set(SIGNALS.map(s=>s.group))];
+  const saved=Object.keys(REV).length;
+  return `<div class="smh"><div class="smt"><h2>Signal Monitor</h2><div class="sms"><span class="mut">Sorted by: <b>${F.sort==="impact"?"Highest impact":"Newest first"}</b></span>
+   <select id="smg"><option value="">Signal Type</option>${groups.map(g=>`<option ${SM.group===g?"selected":""}>${g}</option>`).join("")}</select></div></div>
+   <div class="smr"><span class="mut">Analyst reviews: <b>${saved}</b> saved</span><span class="mut">Status</span><select id="sms"><option value="">All</option>${ST.map(x=>`<option ${SM.status===x?"selected":""}>${x}</option>`).join("")}</select>
+   <label class="mut"><input type="checkbox" id="smx" ${SM.excl?"checked":""}> Show excluded</label>
+   <button class="sb2" id="expR">↓ Export reviews (JSON)</button><button class="sb2" id="impR">↑ Import reviews</button><input type="file" id="impF" accept=".json" hidden>
+   <span class="mut" style="margin-left:auto">${L.length} signal${L.length===1?"":"s"} · one per news article</span></div></div>
+  ${L.map(sigCard).join("")||'<div class="box empty">No signals match these filters.</div>'}`;
+}
+function sigCard(s){
+  const fs=s.feed.map(id=>FEEDBY[id]);const st=stat(s.id);const r=REV[s.id]||{};
+  const facts=s.blocks.filter(b=>b[0]!=="ANALYSIS");
+  const fn=`<sup>[1]</sup>`;
+  return `<div class="box sc ${GC[s.group]} ${st===ST[3]?"exd":""}" id="sc-${s.id}">
+   <div class="sct"><div><span class="tg1 ${GC[s.group]}">${esc(s.group)}</span> <span class="tg2">${esc(s.sub)}</span> <span class="tg2 dm">${esc(s.dom)}</span></div><span class="mut">${dfmt(s.date)}</span></div>
+   <h3>${esc(s.title)}</h3>
+   <table class="kv">
+    <tr><th>Event</th><td><b>${esc(s.sub)} · ${esc(s.stage)}</b> ${fn}</td></tr>
+    <tr><th>What changed / specifics</th><td>${facts.map(b=>`<div class="wc">${b[0]!=="FACT"?`<span class="pill ${tagc[b[0]]}">${b[0]}</span> `:""}<b>${esc(b[1])}</b> ${fn}</div>`).join("")}
+      <div class="bnr"><span>Before:</span> ${esc(s.prev)} <span>→ Now:</span> ${esc(s.now)} <span>→ Next:</span> ${esc(s.next)}</div></td></tr>
+    <tr><th>Affected entities</th><td class="ae"><span>Company</span> <b>${esc(s.cos.join(", ")||"Not stated")}</b> ${fn} <span>Asset</span> <b>${esc(s.assets.join(", "))}</b> ${fn} <span>Technology</span> <b>${esc(s.techs.join(", "))}</b> ${fn} <span>Region</span> <b>${esc(s.geo.join(", "))}</b> ${fn}</td></tr>
+    <tr><th>Impact & confidence</th><td>${pill("Impact "+s.matL,lvc(s.matL))} ${pill("Confidence "+s.confL+" ("+s.conf+")",cfc(s.confL))} ${unv(s)?pill("Unverified element","unv"):""}</td></tr>
+    <tr><th>Evidence & sources</th><td>${fs.map((f,i)=>`<div class="ev"><b>[${i+1}]</b> <span class="et">${OFFICIAL.includes(f.pubr)?"OFFICIAL RELEASE":"PRESS REPORT"}</span> <a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(f.pubr)}</b> ↗</a>${f.reg?` <span class="mut">· ${f.reg}</span>`:""}
+      <div class="mut">“${esc(f.head)}” · ${dfmt(f.pub)}</div><div class="mut">Supports: Event · What changed / Specifics · Company · Asset · Technology · Region</div>
+      ${f.rel.map(x=>`<div class="mut">Also reported: <a href="${safe(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])} ↗</a></div>`).join("")}</div>`).join("")}
+      <span class="stp s${ST.indexOf(st)}">${esc(st)}</span>${r.note?` <span class="mut">Note: ${esc(r.note)}</span>`:""}</td></tr>
+   </table>
+   <div class="ar"><div class="arh" data-rv="${s.id}">✎ Analyst review ${OPENREV.has(s.id)?"▴":"▾"}</div>
+   ${OPENREV.has(s.id)?`<div class="arb"><label>Status <select id="rs-${s.id}">${ST.map(x=>`<option ${st===x?"selected":""}>${x}</option>`).join("")}</select></label>
+     <label>Note <input id="rn-${s.id}" value="${esc(r.note||"")}" placeholder="Correction or comment (optional)"></label>
+     <button class="sb on" data-save="${s.id}">Save review</button>${r.at?`<span class="mut">Last saved ${esc(r.at)}</span>`:""}</div>`:""}</div>
+  </div>`;
+}
+function msTable(L0){
+  const fd=PM.find.toLowerCase();
+  const techs=TECHS.filter(t=>PROJECTS.some(p=>p.techs.includes(t)));
+  const plist=PROJECTS.filter(p=>!PM.tech||p.techs.includes(PM.tech)).sort((a,b)=>a.name.localeCompare(b.name));
+  let L=L0.filter(m=>(!PM.proj||m.p.id===PM.proj)&&(!PM.tech||m.p.techs.includes(PM.tech))&&(!fd||(m.p.name+" "+m.p.owner+" "+m.p.loc).toLowerCase().includes(fd))&&(!PM.from||m.d>=PM.from)&&(!PM.to||m.d<=PM.to));
+  // Global "Highest impact" overrides; otherwise the local Newest/Oldest buttons apply
+  L.sort((a,b)=>F.sort==="impact"?(b.mat-a.mat)||b.d.localeCompare(a.d):PM.sort==="new"?b.d.localeCompare(a.d):a.d.localeCompare(b.d));
+  const P=PROJECTS.find(p=>p.id===PM.proj);
+  const head=`<div class="smh"><h2 class="pmt">Project Milestones</h2><div class="pmf">
+   <label>Find project<input id="pmFind" placeholder="e.g. Bacalhau, Gate, Langsat" value="${esc(PM.find)}"></label>
+   <label>Project<select id="pmProj"><option value="">All projects</option>${plist.map(p=>`<option value="${p.id}" ${PM.proj===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
+   <label>Technology<select id="pmTech"><option value="">All technologies</option>${techs.map(t=>`<option value="${esc(t)}" ${PM.tech===t?"selected":""}>${esc(t)} (${PROJECTS.filter(p=>p.techs.includes(t)).length})</option>`).join("")}</select></label>
+   <label>From<input type="date" id="pmFrom" value="${PM.from}"></label><label>To<input type="date" id="pmTo" value="${PM.to}"></label>
+   <div class="pmb"><button class="sb ${F.sort!=="impact"&&PM.sort==="new"?"on":""}" data-pms="new">Newest first</button><button class="sb ${F.sort!=="impact"&&PM.sort==="old"?"on":""}" data-pms="old">Oldest first</button></div></div></div>`;
+  const card=P?`<div class="smh pc"><div class="pch"><h2 class="pmt">${esc(P.name)}</h2><button class="sb" data-pmall>All projects</button></div>
+   <div class="pcg"><div><label>Owner</label>${esc(P.owner)}</div><div><label>Technology</label>${esc(P.techs.join(", "))}<br><span class="mut">${esc(P.seg)}</span></div><div><label>Location</label>${esc(P.loc)}</div><div><label>Capacity</label>${esc(P.cap)}</div>
+   <div><label>Latest milestone</label><b>${P.latest.approx?MON[+P.latest.d.slice(5,7)-1]+" "+P.latest.d.slice(0,4):dfmt(P.latest.d)} · ${esc(P.latest.st)} — ${esc(P.latest.t)}</b></div></div></div>`:"";
+  const tl=L.map(m=>{const f=FEEDBY[m.src];return `<div class="tli"><div class="tld"><i></i><b>${m.approx?MON[+m.d.slice(5,7)-1]+" "+m.d.slice(0,4):dfmt(m.d)}</b><small>${m.approx?"Event month (reported later)":"Publication date"}</small></div>
+   <div class="tlc"><span class="stg ${STC[m.st]||"p"}">${esc(m.st)}</span> <span class="tg2 dm">${esc(m.dom)}</span>${m.unv?` <span class="pill unv">Unverified</span>`:""}${!P?` <a href="#" class="pjl" data-pjl="${m.p.id}">${esc(m.p.name)}</a>`:""}
+   <h4>${esc(m.t)}</h4><p>${esc(m.x)}</p><div class="mut">Sources: <a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(f.pubr)}</b> ↗</a>${f.rel.slice(0,2).map(r=>`, <a href="${safe(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</div></div></div>`}).join("");
+  return head+card+`<h3 class="msh">Milestones <span class="mut">${L.length}</span></h3><div class="mtl">${tl||'<div class="box empty">No milestones match these filters.</div>'}</div>`;
+}
+function opts(id,arr,lab){const el=$("#"+id);el.innerHTML=`<option value="">${lab}</option>`+arr.map(a=>`<option>${esc(a)}</option>`).join("");}
+function render(){
+  const N=news(),S=sigs(),M=mss();
+  $("#cN").textContent=N.length;$("#cS").textContent=S.length;$("#cM").textContent=M.length;
+  const tot={news:FEED.length,sig:SIGNALS.length,ms:MS.length}[TAB],shown={news:N.length,sig:S.length,ms:M.length}[TAB];
+  $("#qcount").textContent=`${shown} of ${tot} items`;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===TAB));
+  document.querySelectorAll("[data-dom]").forEach(b=>b.classList.toggle("on",b.dataset.dom===F.dom));
+  $("#panel").innerHTML=TAB==="news"?newsTable(N):TAB==="sig"?sigTable(S):msTable(M);
+  for(const k of ["co","stype","asset","geo","tech","kind","sort"])$("#"+k).value=F[k];$("#from").value=F.from;$("#to").value=F.to;
+  document.querySelectorAll("[data-rs]").forEach(r=>{const k=r.dataset.rs;r.classList.toggle("act",k==="date"?(F.from!==DEF.from||F.to!==DEF.to):!!F[k])});
+}
+opts("co",ALL.co,"All companies");opts("stype",[...new Set(SIGNALS.map(s=>s.group))],"All signal types");opts("asset",ALL.asset,"All assets");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All technologies");opts("kind",ALL.kind,"All event types");
+for(const k of ["co","stype","asset","geo","tech","from","to","kind","sort"])$("#"+k).onchange=e=>{F[k]=e.target.value;render()};
+document.addEventListener("input",e=>{if(e.target.id==="pmFind"){PM.find=e.target.value;const p=e.target.selectionStart;render();const el=$("#pmFind");el.focus();el.setSelectionRange(p,p)}});
+$("#q").oninput=e=>{F.q=e.target.value.trim();render()};
+document.addEventListener("change",e=>{const id=e.target.id;
+  if(id==="pmProj"){PM.proj=e.target.value;render()}if(id==="pmTech"){PM.tech=e.target.value;if(PM.proj&&PM.tech&&!PROJECTS.find(p=>p.id===PM.proj).techs.includes(PM.tech))PM.proj="";render()}
+  if(id==="pmFrom"){PM.from=e.target.value;render()}if(id==="pmTo"){PM.to=e.target.value;render()}
+  if(id==="smg"){SM.group=e.target.value;render()}if(id==="sms"){SM.status=e.target.value;render()}if(id==="smx"){SM.excl=e.target.checked;render()}
+  if(id==="impF"&&e.target.files[0]){const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);Object.assign(REV,d.reviews||d);saveRev();render();alert("Reviews imported.")}catch(x){alert("Invalid review file.")}};rd.readAsText(e.target.files[0])}});
+function dl(n,t,ty){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
+function newsletter(){
+  const L=SIGNALS.filter(s=>stat(s.id)!==ST[3]).sort((a,b)=>b.mat-a.mat);const g=[...new Set(L.map(s=>s.group))];
+  const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Global Energy Supply Pulse – Newsletter</title><style>body{font-family:Georgia,serif;max-width:760px;margin:30px auto;color:#222;padding:0 20px}h1{color:#17324D;margin-bottom:0}h2{color:#7a1e48;border-bottom:2px solid #eee;padding-bottom:4px;margin-top:28px}.s{margin:14px 0}.s b{font-size:16px}.m{font-family:Arial;font-size:12px;color:#777}a{color:#17324D}</style></head><body>
+  <h1>Global Energy Supply Pulse</h1><p class="m">Weekly newsletter · ${dfmt("2026-12-01")} · Upstream production &amp; storage infrastructure</p>
+  ${g.map(x=>`<h2>${esc(x)}</h2>`+L.filter(s=>s.group===x).map(s=>{const f=FEEDBY[s.feed[0]];return `<div class="s"><b>${esc(s.title)}</b><p>${esc(s.blocks.filter(b=>b[0]==="FACT").map(b=>b[1]).join(" "))}</p><div class="m">${dfmt(s.date)} · <a href="${safe(f.url)}">${esc(f.pubr)}</a>${unv(s)?" · Unverified":""}</div></div>`}).join("")).join("")}</body></html>`;
+  dl("Supply_Pulse_Newsletter.html",h,"text/html");
+}
+document.addEventListener("click",e=>{
+  const z=e.target.closest("[data-dom],[data-pms],[data-pmall],[data-pjl],[data-rv],[data-save],#expR,#impR,#srcBtn,#nlBtn,#srcClose,#srcShade");
+  if(z){
+    if(z.dataset.dom){F.dom=z.dataset.dom;render();return}
+    if(z.dataset.pms){PM.sort=z.dataset.pms;if(F.sort==="impact")F.sort="newest";render();return}if(z.hasAttribute("data-pmall")){PM.proj="";render();return}if(z.dataset.pjl){e.preventDefault();PM.proj=z.dataset.pjl;render();window.scrollTo(0,0);return}
+    if(z.dataset.rv){const i=z.dataset.rv;OPENREV.has(i)?OPENREV.delete(i):OPENREV.add(i);render();return}
+    if(z.dataset.save){const i=z.dataset.save;REV[i]={status:$("#rs-"+i).value,note:$("#rn-"+i).value.trim(),at:new Date().toLocaleString()};saveRev();OPENREV.delete(i);render();return}
+    if(z.id==="expR"){dl("signal_reviews.json",JSON.stringify({exported:new Date().toISOString(),reviews:REV},null,2),"application/json");return}
+    if(z.id==="impR"){$("#impF").click();return}
+    if(z.id==="srcBtn"){document.body.classList.add("srcopen");return}
+    if(z.id==="srcClose"||z.id==="srcShade"){document.body.classList.remove("srcopen");return}
+    if(z.id==="nlBtn"){newsletter();return}
+  }
+  const t=e.target.closest("[data-tab],[data-t],[data-rs],#resetAll");if(!t||e.target.closest("a"))return;
+  if(t.id==="resetAll"){F={...DEF};$("#q").value="";OPEN.clear();render();return}
+  if(t.dataset.rs){const k=t.dataset.rs;if(k==="date"){F.from=DEF.from;F.to=DEF.to}else F[k]="";render();return}
+  if(t.dataset.tab){TAB=t.dataset.tab;OPEN.clear();render();return}
+  if(t.dataset.t){OPEN.has(t.dataset.t)?OPEN.delete(t.dataset.t):OPEN.add(t.dataset.t);render();return}
+});
+// deep link: #project=<project id> opens it in Project Milestones; otherwise filters by asset
+function hash(){const mm=decodeURIComponent(location.hash).match(/project=(.+)/);if(!mm)return;if(PROJECTS.find(p=>p.id===mm[1])){TAB="ms";PM.proj=mm[1];render();return}const a=ALL.asset.find(x=>x.toLowerCase().replace(/[^a-z0-9]+/g,"-")===mm[1]);if(a){F.asset=a;render()}}
+window.addEventListener("hashchange",hash);
+$("#srcList").innerHTML=`<table><thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Tier</th><th>Priority</th><th>Check</th></tr></thead><tbody>${REGISTRY.map(r=>`<tr><td>${r.id}</td><td><a href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></td><td>${esc(r.type)}</td><td>${esc(r.tier)}</td><td>${r.pri}</td><td>${esc(r.freq)}</td></tr>`).join("")}</tbody></table>`;
+let NX=Date.now()+30*60e3;const tick=()=>{let l=NX-Date.now();if(l<=0){NX=Date.now()+30*60e3;l=30*60e3}$("#nr").textContent=Math.ceil(l/6e4)+" min"};tick();setInterval(tick,15000);
+render();hash();
+</script>
+</body></html>
