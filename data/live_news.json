@@ -1,0 +1,1782 @@
+{
+ "updated": "2026-12-29T13:58+00:00",
+ "items": [
+  {
+   "id": "Aaff7169687",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Vopak and AltaGas reach positive Final Investment Decision for the second REEF optimization to further boost Canadian LPG exports 8 Dec 2026 Find out more",
+   "sum": "",
+   "url": "https://www.vopak.com/newsroom/news/vopak-and-altagas-reach-positive-final-investment-decision-second-reef-optimization-0",
+   "pubr": "Royal Vopak",
+   "reg": "SRC-001",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Refined products"
+   ],
+   "geo": [],
+   "cos": [
+    "Vopak"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A47bcac9854",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Vopak completes acquisition of majority stake in Green Energy Storage (GES) and takes final investment decision on 200 MW/ 800 MWh battery storage project in the Netherlands 2 Jul 2026 Find out more",
+   "sum": "",
+   "url": "https://www.vopak.com/newsroom/news/vopak-completes-acquisition-majority-stake-green-energy-storage-ges-and-takes-final",
+   "pubr": "Royal Vopak",
+   "reg": "SRC-001",
+   "dom": "Cross-domain",
+   "kind": "FID",
+   "techs": [],
+   "geo": [
+    "Netherlands"
+   ],
+   "cos": [
+    "Vopak"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A87487fa047",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Vopak reaches agreement with Green Energy Storage (GES) for majority stake in GES to accelerate large-scale battery storage in the Netherlands 7 May 2026 Find out more",
+   "sum": "",
+   "url": "https://www.vopak.com/newsroom/news/vopak-reaches-agreement-green-energy-storage-ges-majority-stake-ges-accelerate-large",
+   "pubr": "Royal Vopak",
+   "reg": "SRC-001",
+   "dom": "Storage",
+   "kind": "OWNERSHIP CHANGE",
+   "techs": [],
+   "geo": [
+    "Netherlands"
+   ],
+   "cos": [
+    "Vopak"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A5620abc79b",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "VTTI and Höegh Evi Take Next Step in Permitting Process for Zeeland Energy Terminal",
+   "sum": "",
+   "url": "https://www.vtti.com/vtti-and-hoegh-evi-take-next-step-in-permitting-process-for-zeeland-energy-terminal/",
+   "pubr": "VTTI",
+   "reg": "SRC-002",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [],
+   "cos": [
+    "VTTI"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A27a7a064a3",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Stolthaven Terminals selected as the potential operator for Brazil's first green ammonia export terminal",
+   "sum": "",
+   "url": "https://www.stolt-nielsen.com/news-insights/news/stolthaven-terminals-selected-as-the-potential-operator-for-brazils-first-green-ammonia-export-terminal/",
+   "pubr": "Stolthaven Terminals / Stolt-Nielsen",
+   "reg": "SRC-006",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "Chemicals, ammonia & biofuels"
+   ],
+   "geo": [
+    "Brazil"
+   ],
+   "cos": [
+    "Stolthaven"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A9ac76f4e28",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Nov 30, 2026 Award of Additional Upstream Oil & Gas Block (Block L8/66) in Thailand Read More",
+   "sum": "",
+   "url": "https://www.dialogasia.com/news/award-of-additional-upstream-oil-gas-block-block-l8-66-in-thailand",
+   "pubr": "DIALOG Group Berhad",
+   "reg": "SRC-011",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Thailand"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A500bb156e1",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Oct 6, 2026 Award of Additional Upstream Oil & Gas Block (Block L8/66) in Thailand Read More",
+   "sum": "",
+   "url": "https://www.dialogasia.com/news/award-of-additional-upstream-oil-gas-bloc-blockl8-66-in-thailand",
+   "pubr": "DIALOG Group Berhad",
+   "reg": "SRC-011",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Thailand"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ae636719351",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Terquimsa increases chemical storage capacity at Port of Tarragona",
+   "sum": "",
+   "url": "https://tankstorage.com/news/terquimsa-increases-chemical-storage-capacity-at-port-of-tarragona/",
+   "pubr": "Tank Storage Magazine",
+   "reg": "SRC-012",
+   "dom": "Storage",
+   "kind": "EXPANSION",
+   "techs": [
+    "Chemicals, ammonia & biofuels"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A3066359f5e",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "PNOC opens bidding for Bataan diesel tank farm",
+   "sum": "",
+   "url": "https://tankstorage.com/news/pnoc-opens-bidding-for-bataan-diesel-tank-farm/",
+   "pubr": "Tank Storage Magazine",
+   "reg": "SRC-012",
+   "dom": "Storage",
+   "kind": "COMMISSIONING",
+   "techs": [
+    "Refined products"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Aab82099f21",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "ExxonMobil reaches FID on Papua LNG",
+   "sum": "",
+   "url": "https://tankstorage.com/news/exxonmobil-reaches-fid-on-papua-lng/",
+   "pubr": "Tank Storage Magazine",
+   "reg": "SRC-012",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [],
+   "cos": [
+    "ExxonMobil"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ac33b880949",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "CPC to construct two fuel storage tanks in Kolonnawa",
+   "sum": "",
+   "url": "https://tankstorage.com/news/cpc-to-construct-two-fuel-storage-tanks-in-kolonnawa/",
+   "pubr": "Tank Storage Magazine",
+   "reg": "SRC-012",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A8a5d2a0807",
+   "pub": "2026-12-29",
+   "dated": true,
+   "head": "Nigeria's Tinubu targets oil sector boost in 'cost of living' election",
+   "sum": "In the first of a three-part series exploring elections in African oil producing nations in 2027, Upstream previews Nigeria where a re-run of the 2023 poll is set for January",
+   "url": "https://www.upstreamonline.com/focus/nigerias-tinubu-targets-oil-sector-boost-in-cost-of-living-election/2-1-2085925",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [
+    "Nigeria"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A03d0f3d19d",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Amplitude continues gas pursuit offshore Australia with Nestor exploration well",
+   "sum": "",
+   "url": "https://www.offshore-mag.com/exploration-geosciences/news/55420772/amplitude-continues-gas-pursuit-offshore-australia-with-nestor-exploration-well",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Australia"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A684086592e",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Allseas to install offshore section of Prince Rupert gas export pipeline",
+   "sum": "",
+   "url": "https://www.offshore-mag.com/pipelines/news/55395033/allseas-allseas-to-install-offshore-section-of-prince-rupert-gas-export-pipeline",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Storage",
+   "kind": "PROJECT EXECUTION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ae8c0bc085b",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Eni finds gas with Nasim well in Egyptian Mediterranean sector",
+   "sum": "",
+   "url": "https://www.offshore-mag.com/regional-reports/middle-east/news/55417976/eni-finds-gas-with-nasim-well-in-egyptian-mediterranean-sector",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [
+    "Eni"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A479f7b4a4f",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Harbour Energy books Well-Safe rig for Calder P&A in the East Irish Sea",
+   "sum": "",
+   "url": "https://www.offshore-mag.com/decommissioning/news/55423616/well-safe-solutions-harbour-energy-books-well-safe-rig-for-calder-pa-in-the-east-irish-sea",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [],
+   "cos": [
+    "Harbour Energy"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A413ebf5485",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Lukoil discovers Caspian Sea gas field",
+   "sum": "",
+   "url": "https://www.offshore-mag.com/production/article/14289392/lukoil-discovers-caspian-sea-gas-field",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "DISCOVERY",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ada40665e97",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Construction takes place on the offshore section of the Nord stream-2 gas pipeline on the bottom of the Baltic sea.",
+   "sum": "",
+   "url": "https://www.offshore-mag.com/regional-reports/russia/article/14281552/nord-stream-1-pipeline-to-shut-for-three-days-increasing-pressure-on-europe",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Storage",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A0c7fae6fc6",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "ExxonMobil Reaches FID on $13.85 Billion Papua LNG Project",
+   "sum": "",
+   "url": "https://jpt.spe.org/exxonmobil-reaches-fid-on-13-85-billion-papua-lng-project",
+   "pubr": "Journal of Petroleum Technology",
+   "reg": "UPS-005",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [],
+   "cos": [
+    "ExxonMobil"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A8ce7e9b725",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Automated Rheometer Enhances Efficiency in Saudi Arabia’s Ghawar Gas Field",
+   "sum": "",
+   "url": "https://jpt.spe.org/automated-rheometer-enhances-efficiency-in-saudi-arabias-ghawar-gas-field-restricted",
+   "pubr": "Journal of Petroleum Technology",
+   "reg": "UPS-005",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Saudi Arabia"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Afe27e094c6",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "ExxonMobil’s Uaru Project Reaches First Oil",
+   "sum": "",
+   "url": "https://jpt.spe.org/exxonmobils-uaru-project-reaches-first-oil",
+   "pubr": "Journal of Petroleum Technology",
+   "reg": "UPS-005",
+   "dom": "Upstream",
+   "kind": "FIRST PRODUCTION",
+   "techs": [
+    "Crude oil"
+   ],
+   "geo": [],
+   "cos": [
+    "ExxonMobil"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A9a3de97a99",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "Finder Energy Taps SLB OneSubsea for KTJ Subsea EPC Offshore Timor-Leste",
+   "sum": "",
+   "url": "https://offshoresource.com/news/oil-gas/finder-energy-taps-slb-onesubsea-for-ktj-subsea-epc-offshore-timor-leste/",
+   "pubr": "Offshore Source",
+   "reg": "UPS-006",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ab016bed55e",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "PETRONAS’ Kiskadee-1 Oil Discovery Marks Ninth Successful Well in Suriname",
+   "sum": "",
+   "url": "https://www.petronas.com/media/media-releases/petronas-kiskadee-1-oil-discovery-marks-ninth-successful-well-suriname",
+   "pubr": "PETRONAS",
+   "reg": "UPS-014",
+   "dom": "Upstream",
+   "kind": "DISCOVERY",
+   "techs": [],
+   "geo": [
+    "Suriname"
+   ],
+   "cos": [
+    "PETRONAS"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Abc2a7a9830",
+   "pub": "2026-12-29",
+   "dated": false,
+   "head": "PETRONAS and Staatsolie Reach FID for Suriname’s First Offshore Gas Development",
+   "sum": "",
+   "url": "https://www.petronas.com/media/media-releases/petronas-and-staatsolie-reach-fid-surinames-first-offshore-gas-development",
+   "pubr": "PETRONAS",
+   "reg": "UPS-014",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Suriname"
+   ],
+   "cos": [
+    "PETRONAS",
+    "Staatsolie"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A365738a245",
+   "pub": "2026-12-28",
+   "dated": true,
+   "head": "28 December 2026 3 min read EIA: EU natural gas storage levels are the lowest since 2012 The US EIA provides commentary on natural gas storage levels this winter amid disruptions across oil and gas markets throughout 2026.",
+   "sum": "",
+   "url": "https://www.tanksterminals.com/special-reports/28122026/eia-eu-natural-gas-storage-levels-are-the-lowest-since-2012/",
+   "pubr": "Tanks and Terminals",
+   "reg": "SRC-015",
+   "dom": "Storage",
+   "kind": "OUTAGE",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A0ffee0cada",
+   "pub": "2026-12-28",
+   "dated": true,
+   "head": "Petrovietnam subsidiary breaks ground on 3-million tpy LNG terminal",
+   "sum": "The project is in Vung Ang Economic Zone, Hoanh Son ward, and is scheduled to be completed first-quarter 2030. The terminal will be capable of receiving LNG carriers of up to 123,000 dwt and will include two storage tanks with a combined 400,000-cu m capacity,",
+   "url": "https://www.ogj.com/pipelines-transportation/lng/news/55427228/petrovietnam-subsidiary-breaks-ground-on-3-million-tpy-lng-terminal",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Storage",
+   "kind": "EXPANSION",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ad28811f63b",
+   "pub": "2026-12-28",
+   "dated": true,
+   "head": "Drilling giant wins $1.2 billion deal covering multiple UAE fields",
+   "sum": "Adnoc Drilling playing a key role in Abu Dhabi's efforts to boost its oil and gas production capacity",
+   "url": "https://www.upstreamonline.com/field-development/drilling-giant-wins-1-2-billion-deal-covering-multiple-uae-fields/2-1-2093479",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United Arab Emirates"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A5b601eb349",
+   "pub": "2026-12-28",
+   "dated": true,
+   "head": "BP Signs Heads of Agreement with Gabon for Deepwater Exploration",
+   "sum": "BP has signed a Heads of Agreement (HoA) with the Ministry of Petroleum and Gas of the Gabonese Republic, setting out the framework for negotiating a Production Sharing Agreement for deepwater offshore acreage in northern Gabon.",
+   "url": "https://offshoresource.com/news/oil-gas/bp-signs-heads-of-agreement-with-gabon-for-deepwater-exploration/",
+   "pubr": "Offshore Source",
+   "reg": "UPS-006",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas",
+    "Refined products"
+   ],
+   "geo": [
+    "Gabon"
+   ],
+   "cos": [
+    "BP"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A0b7034e3e0",
+   "pub": "2026-12-24",
+   "dated": true,
+   "head": "China’s upstream push faces rising costs and technology hurdles",
+   "sum": "China is seeking to increase domestic oil and gas production to strengthen its energy security amid technical and economic challenges",
+   "url": "https://www.upstreamonline.com/exploration/china-s-upstream-push-faces-rising-costs-and-technology-hurdles/2-1-2093279",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "China"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A849da39b41",
+   "pub": "2026-12-24",
+   "dated": true,
+   "head": "Australian player awards prized FPSO services contract",
+   "sum": "Finder Energy and Timor GAP reached the FID last month on Kuda Tasi and Jahal offshore development",
+   "url": "https://www.upstreamonline.com/field-development/australian-player-awards-prized-fpso-services-contract/2-1-2093276",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Crude oil"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Acd3d37f2c3",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "Snam acquires control of LNG Medgas terminal",
+   "sum": "",
+   "url": "https://www.tanksterminals.com/terminals/23122026/snam-acquires-control-of-lng-medgas-terminal/",
+   "pubr": "Tanks and Terminals",
+   "reg": "SRC-015",
+   "dom": "Storage",
+   "kind": "OWNERSHIP CHANGE",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A72751a32e7",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "US natural gas storage",
+   "sum": "",
+   "url": "https://www.ogj.com/industry-statistics/oil-gas-journal/document/17298988/us-natural-gas-storage",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ae1bd0e9c9b",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "Partners take FID on 1.5-million tpy UTM FLNG offshore Nigeria",
+   "sum": "First production is scheduled for Q2 2031. UTM FLNG will process 200 MMscfd of natural gas sourced from the Seplat Energy PLC-operated Yoho field in OML 104, supported by a 15-year gas supply agreement signed in July 2026.",
+   "url": "https://www.ogj.com/pipelines-transportation/lng/news/55427038/partners-take-fid-on-15-million-tpy-utm-flng-offshore-nigeria",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Nigeria"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A3f1dcdedbd",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "YPF plans 600 additional Vaca Muerta wells for Argentina LNG expansion",
+   "sum": "The expansion would add an estimated 10 tcf of gas and support peak production of 30 million cu m/d. YPF is targeting a 2027–28 FID and 2032 start-up.",
+   "url": "https://www.ogj.com/pipelines-transportation/lng/news/55426997/ypf-plans-600-additional-vaca-muerta-wells-for-argentina-lng-expansion",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Argentina"
+   ],
+   "cos": [
+    "YPF"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Af51740dc94",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "Groundhog winters show gas remains Europe's energy security weak point",
+   "sum": "Region finds itself combatting yet another winter marked by high gas prices and storage concerns",
+   "url": "https://www.upstreamonline.com/finance/groundhog-winters-show-gas-remains-europes-energy-security-weak-point/2-1-2089940",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Aadecb447f7",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "Middle East giant poised to re-tender multibillion-dollar expansion projects",
+   "sum": "New wave of oilfield expansion projects crucial to Kuwait's drive to to scale up oil output",
+   "url": "https://www.upstreamonline.com/field-development/middle-east-giant-poised-to-re-tender-multibillion-dollar-expansion-projects/2-1-2091589",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "Crude oil"
+   ],
+   "geo": [
+    "Kuwait"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ad11390d7aa",
+   "pub": "2026-12-23",
+   "dated": true,
+   "head": "First steel cut on unusual platform destined for Cyprus project",
+   "sum": "Floating control unit will lie at the heart of Eni's deepwater Cronos gas and condensate development.",
+   "url": "https://www.upstreamonline.com/field-development/first-steel-cut-on-unusual-platform-destined-for-cyprus-project/2-1-2092844",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Cyprus"
+   ],
+   "cos": [
+    "Eni"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Aafc9539328",
+   "pub": "2026-12-22",
+   "dated": true,
+   "head": "Gazprom starts production at major West Siberia gas field",
+   "sum": "Russian company claims development was re-purposed to serve domestic market instead of exporting to Europe",
+   "url": "https://www.upstreamonline.com/field-development/gazprom-starts-production-at-major-west-siberia-gas-field/2-1-2092721",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "FIRST PRODUCTION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Aea16faa30e",
+   "pub": "2026-12-22",
+   "dated": true,
+   "head": "Milestone: FID taken on Nigeria's debut FLNG project",
+   "sum": "UTM, NNPC and Delta State will invest $2.5 billion to tap Yoho gas, as consortium selected to build 1.5 million tpa vessel",
+   "url": "https://www.upstreamonline.com/field-development/milestone-fid-taken-on-nigerias-debut-flng-project/2-1-2092775",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Nigeria"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ace9514f908",
+   "pub": "2026-12-22",
+   "dated": true,
+   "head": "UTM FLNG, NNPC take FID on $2.5-billion FLNG project",
+   "sum": "Nigeria’s first floating liquefied natural gas project is scheduled to come online in 2031.",
+   "url": "https://www.offshore-mag.com/regional-reports/africa/news/55426931/utm-flng-nnpc-take-fid-on-25-billion-flng-project",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Nigeria"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A09a3d5b2ec",
+   "pub": "2026-12-21",
+   "dated": true,
+   "head": "Mubadala sanctions first deepwater gas project offshore Indonesia",
+   "sum": "The Tangkulo gas/condensate field in the Andaman Sea will be developed via an FPSO.",
+   "url": "https://www.offshore-mag.com/regional-reports/africa/news/55426525/mubadala-sanctions-first-deepwater-gas-project-offshore-indonesia",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Natural gas",
+    "Crude oil"
+   ],
+   "geo": [
+    "Indonesia"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A733c03c8d6",
+   "pub": "2026-12-18",
+   "dated": true,
+   "head": "US LNG capacity reaching FID fell by more than half in 2026",
+   "sum": "Four US LNG projects totaling about 4 bcfd reached FID in 2026, down from seven projects totaling 9 bcfd in 2025, ClearView Energy Partners said.",
+   "url": "https://www.ogj.com/pipelines-transportation/lng/news/55426288/us-lng-capacity-reaching-fid-fell-by-more-than-half-in-2026",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A635151b5cc",
+   "pub": "2026-12-18",
+   "dated": true,
+   "head": "Equinor advances Wisting FPSO, Barents Sea gas export plans",
+   "sum": "The proposed pipeline would connect Wisting and Johan Castberg gas supplies to existing Snøhvit infrastructure, while the partners continue evaluating offshore carbon capture and storage.",
+   "url": "https://www.offshore-mag.com/field-development/news/55426264/equinor-advances-wisting-fpso-barents-sea-gas-export-plans",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Cross-domain",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas",
+    "Crude oil"
+   ],
+   "geo": [],
+   "cos": [
+    "Equinor"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A9ce043df6d",
+   "pub": "2026-12-18",
+   "dated": true,
+   "head": "Subsea7, Kistos and ABB advance North Sea energy projects",
+   "sum": "Subsea7 has secured the Fotla subsea tieback contract, Kistos is advancing the Abbey/Baker gas fields, and ABB will support the expansion of the Northern Lights CO2 storage project.",
+   "url": "https://www.offshore-mag.com/field-development/news/55426110/subsea7-kistos-and-abb-advance-north-sea-energy-projects",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Cross-domain",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United Kingdom"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ae6641b7386",
+   "pub": "2026-12-17",
+   "dated": true,
+   "head": "Glenfarne signs LNG supply deal with Centalion for pre-FID Texas LNG project",
+   "sum": "Glenfarne expects to take financial investment decision on Texas LNG in first-quarter 2027.",
+   "url": "https://www.ogj.com/pipelines-transportation/lng/news/55425953/glenfarne-signs-lng-supply-deal-with-centalion-for-pre-fid-texas-lng-project",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A3df77c9cc8",
+   "pub": "2026-12-17",
+   "dated": true,
+   "head": "Woodside wins North West Shelf court ruling as Australia offshore gas projects advance",
+   "sum": "A federal court ruling clears a legal hurdle for Woodside's North West Shelf extension, while Amplitude advances its Otway Basin gas development and McDermott completes platform decommissioning offshore Western Australia.",
+   "url": "https://www.offshore-mag.com/regional-reports/australia-new-zealand/news/55425785/woodside-wins-north-west-shelf-court-ruling-as-australia-offshore-gas-projects-advance",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "COMMISSIONING",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Australia"
+   ],
+   "cos": [
+    "Woodside"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A58f0bd78be",
+   "pub": "2026-12-16",
+   "dated": true,
+   "head": "BP sets strategy for ‘higher-value’ upstream growth",
+   "sum": "The company says it will increase its spending in oil and gas to $10-12 billion annually over the next three years.",
+   "url": "https://www.offshore-mag.com/business-briefs/company-news/news/55425717/bp-sets-strategy-for-higher-value-upstream-growth",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [
+    "BP"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Aa51f2a7248",
+   "pub": "2026-12-15",
+   "dated": true,
+   "head": "INPEX launches demonstration test of autonomous inspection at Naoetsu LNG terminal",
+   "sum": "",
+   "url": "https://www.hydrocarbonengineering.com/tanks-terminals/15122026/inpex-launches-demonstration-test-of-autonomous-inspection-at-naoetsu-lng-terminal/",
+   "pubr": "Hydrocarbon Engineering",
+   "reg": "SRC-014",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A913d15bfe4",
+   "pub": "2026-12-14",
+   "dated": true,
+   "head": "Phillips 66 boosts 2027 spending for pipeline, refining works",
+   "sum": "Phillips 66 plans $3.635 billion in 2027 capital spending, including $2.555 billion for growth projects across its midstream, refining, and chemical operations.",
+   "url": "https://www.ogj.com/general-interest/companies/news/55424891/phillips-66-boosts-2027-spending-for-pipeline-refining-works",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "Chemicals, ammonia & biofuels"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A70d8754713",
+   "pub": "2026-12-14",
+   "dated": true,
+   "head": "bp accepts Serica’s bid for main UK North Sea area production centers",
+   "sum": "Serica Energy's $3.65 billion acquisition will expand its UK offshore portfolio to seven production hubs, with plans to sustain output above 100,000 boe/d through the next decade.",
+   "url": "https://www.offshore-mag.com/business-briefs/company-news/news/55425086/bp-accepts-sericas-bid-for-main-uk-north-sea-area-production-centers",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "OWNERSHIP CHANGE",
+   "techs": [],
+   "geo": [
+    "United Kingdom"
+   ],
+   "cos": [
+    "bp"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A03484426ac",
+   "pub": "2026-12-14",
+   "dated": true,
+   "head": "Tenaz starts up stimulated North Sea K17-FA sidetrack well",
+   "sum": "Tenaz Energy completed stimulation of K17-FA-102B in the Dutch North Sea. The well tested at up to 34.6 MMcf/d and has begun production at a restricted rate.",
+   "url": "https://www.offshore-mag.com/drilling-completion/news/55424940/tenaz-starts-up-stimulated-north-sea-k17-fa-sidetrack-well",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-004",
+   "dom": "Upstream",
+   "kind": "FIRST PRODUCTION",
+   "techs": [],
+   "geo": [
+    "United Kingdom"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Afa39281705",
+   "pub": "2026-12-08",
+   "dated": true,
+   "head": "Boardwalk takes FID on initial Borealis phase, launches open seasons",
+   "sum": "The initial phase, known as the Market Leg, is designed to move Appalachian natural gas from the Lebanon, Ohio, hub to markets across Ohio, Indiana, Kentucky, Tennessee, Mississippi, and the Southeast.",
+   "url": "https://www.ogj.com/pipelines-transportation/news/55423750/boardwalk-takes-fid-on-initial-borealis-phase-launches-open-seasons",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A5e0927a430",
+   "pub": "2026-12-07",
+   "dated": true,
+   "head": "7 / 12 / 2026 Update 9 December 2026, 22:00 | Police investigation into hydrogen pipeline fire on the Maasvlakte",
+   "sum": "",
+   "url": "https://www.portofrotterdam.com/en/news-and-press-releases/liveblog-hydrogen-pipeline-fire-maasvlakte",
+   "pubr": "Port of Rotterdam Authority",
+   "reg": "SRC-021",
+   "dom": "Storage",
+   "kind": "INCIDENT",
+   "techs": [
+    "Chemicals, ammonia & biofuels"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A41efa0bed7",
+   "pub": "2026-12-07",
+   "dated": true,
+   "head": "Finder Energy and TIMOR GAP approve KTJ oil project offshore Timor-Leste",
+   "sum": "Finder Energy and TIMOR GAP have taken FID on the $574-million KTJ development in the Timor Sea, targeting startup in the second half of 2028.",
+   "url": "https://www.offshore-mag.com/field-development/news/55423610/finder-energy-and-timor-gap-approve-ktj-oil-project-offshore-timor-leste",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A6cb987d473",
+   "pub": "2026-12-04",
+   "dated": true,
+   "head": "WBI Energy files FERC application for Bakken East pipeline project",
+   "sum": "The estimated $2.8-3.1 billion project has long-term commitments for about 86% of initial capacity and would be built in two phases, entering service in 2029 and 2030.",
+   "url": "https://www.ogj.com/general-interest/government/news/55423188/wbi-energy-files-ferc-application-for-bakken-east-pipeline-project",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Storage",
+   "kind": "EXPANSION",
+   "techs": [],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A6e91df73af",
+   "pub": "2026-12-04",
+   "dated": true,
+   "head": "Senegalese government, Woodside to assess second-phase Sangomar oilfield development",
+   "sum": "They have agreed to conduct additional studies in parallel to assess the technical and commercial potential of a possible Phase 2 and gas monetization.",
+   "url": "https://www.offshore-mag.com/field-development/news/55423291/woodside-energy-senegalese-government-woodside-to-assess-second-phase-sangomar-oilfield-development",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas",
+    "Crude oil"
+   ],
+   "geo": [],
+   "cos": [
+    "Woodside"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A9c81aec1a5",
+   "pub": "2026-12-04",
+   "dated": true,
+   "head": "INPEX takes stake in North Madura II concession offshore Indonesia",
+   "sum": "Operator PETRONAS is currently developing the shallow-water Hidayah oil field.",
+   "url": "https://www.offshore-mag.com/regional-reports/asia/news/55423290/inpex-inpex-takes-stake-in-north-madura-ii-concession-offshore-indonesia",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "OWNERSHIP CHANGE",
+   "techs": [
+    "Crude oil"
+   ],
+   "geo": [
+    "Indonesia"
+   ],
+   "cos": [
+    "PETRONAS"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A6bd7393028",
+   "pub": "2026-12-03",
+   "dated": true,
+   "head": "Applied Impact Robotics raises US$5 million for oil tank inspection technology",
+   "sum": "",
+   "url": "https://www.hydrocarbonengineering.com/tanks-terminals/03122026/applied-impact-robotics-raises-us5-million-for-oil-tank-inspection-technology/",
+   "pubr": "Hydrocarbon Engineering",
+   "reg": "SRC-014",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A3baf1e220c",
+   "pub": "2026-12-03",
+   "dated": true,
+   "head": "Sarawak Shell sanctions Teja/Pepulut gas project offshore Malaysia",
+   "sum": "This is the second development on Block SK408 since the startup of the Jerun Field in 2024.",
+   "url": "https://www.offshore-mag.com/field-development/news/55423018/totalenergies-sarawak-shell-sanctions-teja-pepulut-gas-project-offshore-malaysia",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Malaysia"
+   ],
+   "cos": [
+    "Shell"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Aa0b790125a",
+   "pub": "2026-12-03",
+   "dated": true,
+   "head": "TotalEnergies, Chevron and Tullow drive offshore activity across Africa",
+   "sum": "New platform work offshore Nigeria, stronger-than-expected well results in Ghana, a major LNG offtake agreement, fresh seismic activity in Angola and a new Orange Basin exploration well highlight continued momentum across Africa's offshore sector.",
+   "url": "https://www.offshore-mag.com/regional-reports/africa/news/55422741/totalenergies-chevron-and-tullow-drive-offshore-activity-across-africa",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [
+    "Angola",
+    "Ghana",
+    "Nigeria"
+   ],
+   "cos": [
+    "Chevron",
+    "TotalEnergies",
+    "Tullow"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Af200a89706",
+   "pub": "2026-12-02",
+   "dated": true,
+   "head": "2 December 2026 | 08:13 (CET) A new gas discovery in the North Sea",
+   "sum": "",
+   "url": "https://www.equinor.com/news/20261202-rav-beta-gas-discovery",
+   "pubr": "Equinor",
+   "reg": "UPS-007",
+   "dom": "Upstream",
+   "kind": "DISCOVERY",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United Kingdom"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ac549723f64",
+   "pub": "2026-11-30",
+   "dated": true,
+   "head": "Cheniere takes FID on Phase 1 of Sabine Pass LNG expansion",
+   "sum": "A lumpsum, turnkey EPC contract with Bechtel includes a single 7-million tpy train, Train 7, a boil-off gas re-liquefaction unit, and supporting infrastructure and tie-ins to the existing 30-million tpy Sabine Pass LNG plant.",
+   "url": "https://www.ogj.com/pipelines-transportation/lng/news/55421936/cheniere-takes-fid-on-phase-1-of-sabine-pass-lng-expansion",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [
+    "Cheniere"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A5c92f0bfdc",
+   "pub": "2026-11-30",
+   "dated": true,
+   "head": "Argentina LNG offshore project reaches FID",
+   "sum": "The project calls for $29-billion in offshore-related development, including two new FLNG units.",
+   "url": "https://www.offshore-mag.com/regional-reports/latin-america/news/55422065/argentina-lng-offshore-project-reaches-fid",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "LNG"
+   ],
+   "geo": [
+    "Argentina"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ad625a88af6",
+   "pub": "2026-11-24",
+   "dated": true,
+   "head": "Sentinel Midstream calls Texas GulfLink offshore port progress \"business as usual\"",
+   "sum": "The Fifth US Circuit Court of Appeals in August vacated MARAD\"s record of decision approving the project, finding that its application area overlapped with Enterprise Products Partners LP’s Sea Port Oil Terminal project.",
+   "url": "https://www.ogj.com/pipelines-transportation/news/55421365/sentinel-midstream-calls-texas-gulflink-offshore-port-progress-business-as-usual",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A813346bfba",
+   "pub": "2026-11-23",
+   "dated": true,
+   "head": "EIA: US natural gas inventories end injection season above normal levels",
+   "sum": "",
+   "url": "https://www.hydrocarbonengineering.com/tanks-terminals/23112026/eia-us-natural-gas-inventories-end-injection-season-above-normal-levels/",
+   "pubr": "Hydrocarbon Engineering",
+   "reg": "SRC-014",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A00affaca14",
+   "pub": "2026-11-23",
+   "dated": true,
+   "head": "Indonesia gives thumbs-up to offshore Geliga/Gula gas-condensate project",
+   "sum": "The Eni/PETRONAS joint venture is planning 15 subsea wells tied back to a newbuild FPSO.",
+   "url": "https://www.offshore-mag.com/field-development/news/55421063/indonesia-gives-thumbs-up-to-offshore-geliga-gula-gas-condensate-project",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas",
+    "Crude oil"
+   ],
+   "geo": [
+    "Indonesia"
+   ],
+   "cos": [
+    "Eni",
+    "PETRONAS"
+   ],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A40a9ebda83",
+   "pub": "2026-11-20",
+   "dated": true,
+   "head": "FERC approves Sabine Pass LNG expansion, four other major gas projects",
+   "sum": "Projects include expansions in Virginia, West Virginia, New Mexico, Texas, and Mississippi, adding natural gas transportation and storage capacity.",
+   "url": "https://www.ogj.com/general-interest/government/news/55420550/ferc-approves-sabine-pass-lng-expansion-four-other-major-gas-projects",
+   "pubr": "Oil & Gas Journal",
+   "reg": "SRC-033",
+   "dom": "Storage",
+   "kind": "EXPANSION",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Mexico",
+    "United States"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Ae09f114017",
+   "pub": "2026-11-19",
+   "dated": true,
+   "head": "North Sea operators push ahead on projects as EnQuest prepares UK exit",
+   "sum": "In this week's North Sea roundup, EnQuest agrees to sell its UK business, Rosebank moves closer to first oil, Perenco progresses a new gas development, and plans take shape for the dismantling of Statfjord A.",
+   "url": "https://www.offshore-mag.com/regional-reports/north-sea-europe/news/55420462/north-sea-operators-push-ahead-on-projects-as-enquest-prepares-uk-exit",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "FIRST PRODUCTION",
+   "techs": [
+    "Natural gas",
+    "Crude oil"
+   ],
+   "geo": [
+    "United Kingdom"
+   ],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "A671c732083",
+   "pub": "2026-11-19",
+   "dated": true,
+   "head": "Tenaris wins tubular package for Cronos gas development in Eastern Mediterranean",
+   "sum": "The award combines line pipe and OCTG solutions and will support the project’s transportation and offshore drilling requirements.",
+   "url": "https://www.offshore-mag.com/field-development/news/55420420/tenaris-tenaris-wins-tubular-package-for-cronos-gas-development-in-eastern-mediterranean",
+   "pubr": "Offshore Magazine",
+   "reg": "UPS-003",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  },
+  {
+   "id": "Acfb369be32",
+   "pub": "2026-11-18",
+   "dated": true,
+   "head": "TNPA moves to create database of new market participants for Island View petroleum terminal",
+   "sum": "",
+   "url": "https://www.engineeringnews.co.za/article/tnpa-moves-to-create-database-of-new-market-participants-for-island-view-petroleum-terminal-2026-11-18",
+   "pubr": "Engineering News",
+   "reg": "SRC-018",
+   "dom": "Storage",
+   "kind": "MARKET",
+   "techs": [
+    "Refined products"
+   ],
+   "geo": [],
+   "cos": [],
+   "seen": "2026-12-29T13:58+00:00"
+  }
+ ],
+ "sources": [
+  {
+   "id": "SRC-001",
+   "name": "Royal Vopak",
+   "ok": true,
+   "links": 12,
+   "added": 3
+  },
+  {
+   "id": "SRC-002",
+   "name": "VTTI",
+   "ok": true,
+   "links": 6,
+   "added": 1
+  },
+  {
+   "id": "SRC-003",
+   "name": "Advario",
+   "ok": true,
+   "links": 19,
+   "added": 0
+  },
+  {
+   "id": "SRC-004",
+   "name": "Advario RSS feed",
+   "ok": true,
+   "links": 10,
+   "added": 0
+  },
+  {
+   "id": "SRC-005",
+   "name": "Exolum",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "SRC-006",
+   "name": "Stolthaven Terminals / Stolt-Nielsen",
+   "ok": true,
+   "links": 13,
+   "added": 1
+  },
+  {
+   "id": "SRC-007",
+   "name": "LBC Tank Terminals",
+   "ok": false,
+   "error": "Remote end closed connection without response"
+  },
+  {
+   "id": "SRC-008",
+   "name": "Chane",
+   "ok": false,
+   "error": "Remote end closed connection without response"
+  },
+  {
+   "id": "SRC-009",
+   "name": "Chane Newsroom",
+   "ok": true,
+   "links": 10,
+   "added": 0
+  },
+  {
+   "id": "SRC-010",
+   "name": "HES International",
+   "ok": true,
+   "links": 1,
+   "added": 0
+  },
+  {
+   "id": "SRC-011",
+   "name": "DIALOG Group Berhad",
+   "ok": true,
+   "links": 8,
+   "added": 2
+  },
+  {
+   "id": "SRC-012",
+   "name": "Tank Storage Magazine",
+   "ok": true,
+   "links": 18,
+   "added": 4
+  },
+  {
+   "id": "SRC-013",
+   "name": "Tank Storage Magazine - Search",
+   "ok": true,
+   "links": 18,
+   "added": 0
+  },
+  {
+   "id": "SRC-014",
+   "name": "Hydrocarbon Engineering",
+   "ok": true,
+   "links": 11,
+   "added": 3
+  },
+  {
+   "id": "SRC-015",
+   "name": "Tanks and Terminals",
+   "ok": true,
+   "links": 11,
+   "added": 2
+  },
+  {
+   "id": "SRC-016",
+   "name": "Tanks and Terminals - Oil Storage",
+   "ok": true,
+   "links": 11,
+   "added": 0
+  },
+  {
+   "id": "SRC-017",
+   "name": "Port Technology International",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "SRC-018",
+   "name": "Engineering News",
+   "ok": true,
+   "links": 18,
+   "added": 1
+  },
+  {
+   "id": "SRC-019",
+   "name": "Port of Montreal",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "SRC-020",
+   "name": "Port of Los Angeles",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "SRC-021",
+   "name": "Port of Rotterdam Authority",
+   "ok": true,
+   "links": 10,
+   "added": 1
+  },
+  {
+   "id": "SRC-022",
+   "name": "Port of Antwerp-Bruges",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "SRC-023",
+   "name": "JTC Singapore",
+   "ok": true,
+   "links": 8,
+   "added": 0
+  },
+  {
+   "id": "SRC-024",
+   "name": "Maritime and Port Authority of Singapore",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "id": "SRC-025",
+   "name": "Fujairah Oil Industry Zone",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "id": "SRC-026",
+   "name": "Transnet National Ports Authority",
+   "ok": false,
+   "error": "<urlopen error timed out>"
+  },
+  {
+   "id": "SRC-027",
+   "name": "US Energy Information Administration",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "SRC-028",
+   "name": "US EPA ECHO",
+   "ok": true,
+   "links": 7,
+   "added": 0
+  },
+  {
+   "id": "SRC-029",
+   "name": "European Commission",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "SRC-030",
+   "name": "Euronext - Vopak",
+   "ok": true,
+   "links": 10,
+   "added": 0
+  },
+  {
+   "id": "SRC-031",
+   "name": "Bursa Malaysia",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "SRC-032",
+   "name": "Port of Fujairah",
+   "ok": true,
+   "links": 10,
+   "added": 0
+  },
+  {
+   "id": "SRC-033",
+   "name": "Oil & Gas Journal",
+   "ok": true,
+   "links": 33,
+   "added": 12
+  },
+  {
+   "id": "SRC-034",
+   "name": "ICIS News",
+   "ok": true,
+   "links": 8,
+   "added": 0
+  },
+  {
+   "id": "UPS-001",
+   "name": "Upstream Online",
+   "ok": true,
+   "links": 43,
+   "added": 9
+  },
+  {
+   "id": "UPS-002",
+   "name": "Upstream Online",
+   "ok": true,
+   "links": 18,
+   "added": 0
+  },
+  {
+   "id": "UPS-003",
+   "name": "Offshore Magazine",
+   "ok": true,
+   "links": 34,
+   "added": 13
+  },
+  {
+   "id": "UPS-004",
+   "name": "Offshore Magazine",
+   "ok": true,
+   "links": 87,
+   "added": 10
+  },
+  {
+   "id": "UPS-005",
+   "name": "Journal of Petroleum Technology",
+   "ok": true,
+   "links": 84,
+   "added": 3
+  },
+  {
+   "id": "UPS-006",
+   "name": "Offshore Source",
+   "ok": true,
+   "links": 24,
+   "added": 2
+  },
+  {
+   "id": "UPS-007",
+   "name": "Equinor",
+   "ok": true,
+   "links": 52,
+   "added": 1
+  },
+  {
+   "id": "UPS-008",
+   "name": "Shell",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "UPS-009",
+   "name": "bp",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "UPS-010",
+   "name": "TotalEnergies",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "UPS-011",
+   "name": "Chevron",
+   "ok": true,
+   "links": 29,
+   "added": 0
+  },
+  {
+   "id": "UPS-012",
+   "name": "ExxonMobil",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "UPS-013",
+   "name": "Eni",
+   "ok": true,
+   "links": 1,
+   "added": 0
+  },
+  {
+   "id": "UPS-014",
+   "name": "PETRONAS",
+   "ok": true,
+   "links": 17,
+   "added": 2
+  },
+  {
+   "id": "UPS-015",
+   "name": "ADNOC",
+   "ok": true,
+   "links": 3,
+   "added": 0
+  },
+  {
+   "id": "UPS-016",
+   "name": "Saudi Aramco",
+   "ok": false,
+   "error": "The read operation timed out"
+  },
+  {
+   "id": "UPS-017",
+   "name": "Petrobras",
+   "ok": true,
+   "links": 4,
+   "added": 0
+  },
+  {
+   "id": "UPS-018",
+   "name": "CNOOC Limited",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "UPS-019",
+   "name": "Woodside",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  },
+  {
+   "id": "UPS-020",
+   "name": "Aker BP",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "id": "UPS-021",
+   "name": "Norwegian Offshore Directorate",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "UPS-022",
+   "name": "UK North Sea Transition Authority",
+   "ok": true,
+   "links": 11,
+   "added": 0
+  },
+  {
+   "id": "UPS-023",
+   "name": "C-NLOER",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "id": "UPS-024",
+   "name": "NOPSEMA",
+   "ok": false,
+   "error": "The read operation timed out"
+  },
+  {
+   "id": "UPS-025",
+   "name": "India PIB - Petroleum",
+   "ok": true,
+   "links": 0,
+   "added": 0
+  }
+ ]
+}
