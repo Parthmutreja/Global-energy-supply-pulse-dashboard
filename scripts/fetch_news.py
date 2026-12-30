@@ -2,7 +2,8 @@
 Global Energy Supply Pulse - automatic news refresh.
 Runs on GitHub Actions every 30 minutes. Uses only the Python standard library.
 Reads every source in the dashboard's source registry, keeps relevant upstream /
-storage stories, removes duplicates and writes data/live_news.json.
+storage stories, removes duplicates, opens each new article to build a short summary
+and writes data/live_news.json.
 """
 import json, re, os, html, hashlib, datetime as dt
 import urllib.request, urllib.parse
@@ -14,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "live_news.json")
 KEEP_DAYS = 45          # stories older than this are dropped
 MAX_ITEMS = 400         # cap on stored stories
+SUMMARY_PER_RUN = 40    # max articles opened per run to build summaries (older items are back-filled over later runs)
+SUMMARY_TRIES = 3       # give up on an article after this many failed attempts
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 # id, name, url, domain hint  (same list as the dashboard's Sources pop-up; Google Alerts excluded)
@@ -87,7 +90,7 @@ UP = rx(["fid","final investment decision","discovery","discovers","first oil","
 STO = rx(["terminal","tank(?:s|age)?","storage","tank farm","jetty","berth","bunkering","regasification","fsru","import terminal",
   "export terminal","strategic reserves?","stockpile","inventor(?:y|ies)","pipeline","throughput","m3","m³","cubic met(?:re|er)s"])
 ENERGY = rx(["oil","crude","gas","lng","lpg","fuel","diesel","gasoline","jet","petroleum","ammonia","hydrogen","methanol",
-  "biofuel","saf","hvo","chemical","condensate","naphtha","energy","hydrocarbon"])
+  "biofuel","saf","hvo","chemical","condensate","naphtha","energy","hydrocarbon","fpso","offshore","upstream","barrels?","tankers?"])
 EXCLUDE = rx(["webinar","podcast","careers?","vacanc(?:y|ies)","job","cookie","privacy","subscribe","newsletter sign",
   "award(?:s|ed)? for (?:best|excellence)","sponsorship","charity","volunteer","annual general meeting","agm","dividend",
   "share buy-?back","quarterly results","financial results","trading update","conference","exhibition","event"])
@@ -100,8 +103,25 @@ KINDS = [
   ("FIRST PRODUCTION", r"first (?:oil|gas|production|cargo)|start[s-]? ?up|starts production|begins production|production start"),
   ("COMMISSIONING", r"commission|inaugurat|opens|completes|completion|operational"),
   ("OWNERSHIP CHANGE", r"acqui|buy|sell|sale|stake|merger|takeover|divest"),
+  ("APPROVAL", r"approv|permit|consent|licen[cs]e (?:granted|award)"),
   ("EXPANSION", r"expan|new tank|construction|build|contract|award|invest|capacity"),
-  ("PROJECT EXECUTION", r"drill|spud|install|hook-?up|appraisal")]
+  ("PROJECT EXECUTION", r"drill|spud|install|hook-?up|appraisal"),
+  ("ANNOUNCEMENT", r"plan|propos|announc|unveil|to develop|memorandum|\bmou\b")]
+
+# ---------- project phases (milestones) ----------
+STAGES = [("First production", r"first (?:oil|gas|production|cargo|lng)|starts? production|begins production|production (?:start|begins)|start[s-]? ?up|on ?stream"),
+  ("Commissioning", r"commission|inaugurat|completes|completed|completion|now operational|enters? (?:commercial )?operation|opens"),
+  ("FID", r"\bfid\b|final investment decision|sanction"),
+  ("Discovery", r"discover"),
+  ("Construction", r"construction (?:start|begin|under ?way|work)|begins? construction|starts? construction|groundbreaking|breaks? ground|steel[- ]cut|keel|spud|drilling (?:start|begin)|(?:begins?|starts?) drilling|installation"),
+  ("Contract award", r"contract|award|selects|\bepc\b|\bfeed\b"),
+  ("Approval", r"approv|permit|consent|licen[cs]e (?:granted|award)|development plan"),
+  ("Investment", r"invest"),
+  ("Announced", r"plan|propos|announc|unveil|to (?:build|develop)|memorandum|\bmou\b|pre-?feed|feasibility")]
+PROJ_TYPES = r"((?i:field|fields|project|terminal|fpso|development|discovery|plant|facility|pipeline|tank farm|storage hub|hub|complex|block|lng))"
+PROJ_RX = re.compile(r"((?:[A-Z][\w'’&.-]*|\d+)(?:\s+(?:[A-Z][\w'’&.-]*|LNG|FPSO|oil|gas|and|of|de|del|do|da|\d+)){0,4})\s+" + PROJ_TYPES + r"\b")
+BLOCK_RX = re.compile(r"\b(Block\s+[A-Z0-9][\w/-]*)")
+
 TECHS = [("LNG", r"\blng\b|liquefied natural gas|regasification|fsru|flng"),
   ("Natural gas", r"\bgas ?field|natural gas|\bgas\b(?! ?oil)|condensate"),
   ("Crude oil", r"\bcrude|\boil ?field|first oil|barrels|fpso|\bb/d\b"),
@@ -123,6 +143,28 @@ COMPANIES = ["Vopak","VTTI","Advario","Exolum","Stolthaven","LBC Tank Terminals"
  "Petrobras","CNOOC","Woodside","Aker BP","ConocoPhillips","Repsol","Galp","Santos","Inpex","QatarEnergy","Sinopec","PetroChina",
  "ONGC","Pemex","Ecopetrol","YPF","Harbour Energy","Var Energi","OMV","Wintershall Dea","Tullow","Kosmos","Hess","Occidental",
  "Enbridge","Kinder Morgan","Cheniere","Venture Global","Sempra","POSCO","Adani","Indian Oil","PTTEP","Valeura","Staatsolie"]
+STOP = {"New","The","Its","Major","First","Second","Final","Global","Offshore","Onshore","Oil","Gas","Crude","Energy","Storage","Expansion",
+  "Equinor","Shell","BP","bp","TotalEnergies","Chevron","ExxonMobil","Exxonmobil","Eni","PETRONAS","Petronas","ADNOC","Aramco","Petrobras","CNOOC","Woodside","Vopak",
+  "Takes","Approves","Starts","Begins","Signs","Awards","Completes","Commissions","Inaugurates","Announces","Reaches","Launches","Plans","Opens","Their","Former",
+  "Government","Ministry","Company","Group","Limited","Ltd","Inc","Plc","FID","On","At","In","For","To","And","With","Sanctions","Wins","Secures","Selects",
+  "and","oil","gas"}
+
+def project_of(title):
+    m = BLOCK_RX.search(title)
+    if m: return m[1]
+    best = None
+    for m in PROJ_RX.finditer(title):
+        words = m[1].split()
+        while words and (words[0] in STOP or words[0].lower() in {w.lower() for w in COMPANIES}): words.pop(0)
+        while words and words[-1] in ("and", "of", "de", "del", "do", "da"): words.pop()
+        if not words or all(w in STOP or w.isdigit() for w in words): continue
+        name = " ".join(words) + ("" if m[2].upper() in ("LNG", "FPSO") and words[-1] in ("LNG", "FPSO") else " " + (m[2].upper() if m[2].lower() in ("lng","fpso") else m[2].lower()))
+        core = " ".join(w for w in words if w not in ("oil", "gas", "and", "LNG", "FPSO"))
+        if core in ALIASES or core in COUNTRIES or not core: continue      # place names alone are not projects
+        if len(name) >= 6: best = best or name.strip()
+    return best
+def stage_of(text): return next((st for st, p in STAGES if re.search(p, text, re.I)), None)
+def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 def norm_url(u):
     p = urllib.parse.urlsplit(u.strip())
@@ -131,27 +173,33 @@ def norm_url(u):
 def norm_title(t): return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
 def clean(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
-def fetch(url):
+def fetch(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                                                "Accept-Language": "en-GB,en;q=0.9"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         raw = r.read(3_000_000)
         cs = r.headers.get_content_charset() or "utf-8"
         return raw.decode(cs, "replace"), r.geturl()
+
+MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec"
+TEXT_DATE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(" + MONTHS + r")[a-z]*\.?,?\s+(20\d\d)\b|\b(" + MONTHS + r")[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d)\b", re.I)
+def text_date(s):
+    m = TEXT_DATE.search(s or "")
+    if not m: return None
+    d, mo, y = (m[1], m[2], m[3]) if m[1] else (m[5], m[4], m[6])
+    try: return dt.date(int(y), ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].index(mo[:3].lower()) + 1, int(d))
+    except ValueError: return None
 
 def parse_date(s):
     if not s: return None
     s = s.strip()
     try: return parsedate_to_datetime(s).date()
     except Exception: pass
-    for fmt in ("%Y-%m-%dT%H:%M:%S%z","%Y-%m-%dT%H:%M:%SZ","%Y-%m-%d","%d %B %Y","%d %b %Y","%B %d, %Y","%b %d, %Y"):
-        try: return dt.datetime.strptime(s[:len(dt.datetime.now().strftime(fmt))+6].strip(), fmt).date()
-        except Exception: pass
     m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", s)
     if m:
         try: return dt.date(int(m[1]), int(m[2]), int(m[3]))
         except ValueError: pass
-    return None
+    return text_date(s)
 
 def date_from_url(u):
     for pat, order in ((r"/(20\d\d)/(\d{1,2})/(\d{1,2})/", "ymd"), (r"/(20\d\d)(\d\d)(\d\d)[-/_]", "ymd"),
@@ -179,7 +227,7 @@ def parse_feed(text):
         s = g("description", "summary", "content")
         link = (l.get("href") or l.text) if l is not None else ""
         out.append({"title": clean(t.text if t is not None else ""), "url": (link or "").strip(),
-                    "date": parse_date(d.text if d is not None else ""), "summary": clean(s.text if s is not None else "")[:400]})
+                    "date": parse_date(d.text if d is not None else ""), "summary": clean(s.text if s is not None else "")[:600]})
     return out
 
 class LinkParser(HTMLParser):
@@ -188,7 +236,7 @@ class LinkParser(HTMLParser):
     def handle_starttag(self, tag, a):
         a = dict(a)
         if tag in ("nav", "footer", "header"): self.skip += 1
-        if tag == "link" and "rss" in (a.get("type") or "") + (a.get("type") or "").replace("atom", "rss") and a.get("href"):
+        if tag == "link" and "rss" in (a.get("type") or "").replace("atom", "rss") and a.get("href"):
             self.feeds.append(a["href"])
         if tag == "a" and a.get("href"): self._a = a["href"]; self._txt = []
         if tag == "time" and self._a and a.get("datetime"): self._txt.append(" @@" + a["datetime"] + "@@ ")
@@ -200,6 +248,15 @@ class LinkParser(HTMLParser):
     def handle_data(self, d):
         if self._a: self._txt.append(d)
 
+# link text on listing pages often carries a date and a "Find out more"-type button label: separate them from the headline
+TAIL = re.compile(r"\s*(?:find out more|read more|learn more|more info|continue reading|read the full (?:story|article)|view more|discover more)\s*[›»>→]?\s*$", re.I)
+def split_headline(txt):
+    txt = TAIL.sub("", txt).strip(); d = None
+    m = TEXT_DATE.search(txt)
+    if m and (m.start() > len(txt) * 0.5 or m.start() == 0):      # date at the start or end of the link text
+        d = text_date(m[0]); txt = (txt[:m.start()] + " " + txt[m.end():]).strip(" -–|·,")
+    return TAIL.sub("", txt).strip(), d
+
 def parse_html(text, base):
     p = LinkParser()
     try: p.feed(text)
@@ -210,12 +267,70 @@ def parse_html(text, base):
         u = urllib.parse.urljoin(base, href.strip())
         if not u.startswith("http") or host.split(".")[-2] not in urllib.parse.urlsplit(u).netloc: continue
         dm = re.search(r"@@(.+?)@@", txt); txt = clean(re.sub(r"@@.+?@@", " ", txt))
-        if len(txt) < 35 or len(txt) > 260 or u in seen: continue
+        title, td = split_headline(txt)
+        if len(title) < 35 or len(title) > 260 or u in seen: continue
         path = urllib.parse.urlsplit(u).path
         if path.count("/") < 2 and len(path) < 20: continue   # skip menu-style links
         seen.add(u)
-        out.append({"title": txt, "url": u, "date": parse_date(dm[1]) if dm else date_from_url(u), "summary": ""})
+        out.append({"title": title, "url": u, "date": (parse_date(dm[1]) if dm else None) or td or date_from_url(u), "summary": ""})
     return out, [urllib.parse.urljoin(base, f) for f in p.feeds]
+
+# ---------- article summary: open the article and take its description or opening paragraphs ----------
+class ArticleParser(HTMLParser):
+    SKIP = {"script", "style", "nav", "footer", "header", "aside", "form", "noscript", "figcaption", "button"}
+    def __init__(self):
+        super().__init__(); self.meta = {}; self.paras = []; self._p = None; self.skip = 0; self.ld = []; self._ld = None; self.times = []
+    def handle_starttag(self, tag, a):
+        a = dict(a)
+        if tag == "meta":
+            k = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
+            if k and a.get("content"): self.meta.setdefault(k, a["content"])
+        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json": self._ld = []
+        if tag == "time" and a.get("datetime"): self.times.append(a["datetime"])
+        if tag in self.SKIP: self.skip += 1
+        if tag == "p" and not self.skip: self._p = []
+    def handle_endtag(self, tag):
+        if tag == "script" and self._ld is not None: self.ld.append("".join(self._ld)); self._ld = None
+        if tag in self.SKIP and self.skip: self.skip -= 1
+        if tag == "p" and self._p is not None:
+            t = clean(" ".join(self._p)); self._p = None
+            if t: self.paras.append(t)
+    def handle_data(self, d):
+        if self._ld is not None: self._ld.append(d)
+        if self._p is not None: self._p.append(d)
+
+BOILER = re.compile(r"cookie|javascript|subscribe|sign up|log ?in|register|all rights reserved|©|privacy|newsletter|share this|follow us|click here|image:|photo:|credit:", re.I)
+def trim(text, limit=480):
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit: return text
+    cut = text[:limit]; end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return (cut[:end + 1] if end > 120 else cut.rsplit(" ", 1)[0] + "…").strip()
+
+def summarise(url, headline):
+    text, _ = fetch(url, timeout=12)
+    p = ArticleParser()
+    try: p.feed(text)
+    except Exception: pass
+    desc = ""
+    for k in ("og:description", "description", "twitter:description"):
+        v = clean(p.meta.get(k, ""))
+        if len(v) >= 60 and norm_title(v) != norm_title(headline) and not BOILER.search(v[:60]): desc = v; break
+    paras = [x for x in p.paras if len(x) >= 70 and not BOILER.search(x) and norm_title(x) != norm_title(headline)]
+    body = ""
+    for x in paras:                              # opening paragraphs of the article
+        if desc and (x in desc or desc[:80] in x): continue
+        body = (body + " " + x).strip()
+        if len(body) >= 260: break
+    summary = trim(desc if len(desc) >= 160 or not body else (desc + " " + body if desc else body))
+    # publication date from the article page
+    pub = None
+    for k in ("article:published_time", "datepublished", "date", "dc.date", "og:published_time", "publish-date", "pubdate"):
+        pub = pub or parse_date(p.meta.get(k, ""))
+    for block in p.ld:
+        if not pub:
+            m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', block); pub = parse_date(m[1]) if m else None
+    if not pub and p.times: pub = parse_date(p.times[0])
+    return summary, pub
 
 def classify(item, dom_hint):
     text = item["title"] + " " + item["summary"]
@@ -228,7 +343,8 @@ def classify(item, dom_hint):
     geo = sorted({c for c in COUNTRIES if re.search(r"\b" + re.escape(c) + r"\b", text)} |
                  {v for k, v in ALIASES.items() if re.search(r"(?<![\w.])" + re.escape(k) + r"(?![\w])", text)})
     cos = sorted({c if c not in ("Petronas", "BP") else c.upper() for c in COMPANIES if re.search(r"\b" + re.escape(c) + r"\b", text)})
-    return dict(item, dom=dom, kind=kind, techs=techs, geo=geo, cos=cos)
+    proj = project_of(item["title"])
+    return dict(item, dom=dom, kind=kind, techs=techs, geo=geo, cos=cos, project=proj, stage=stage_of(text) if proj else None)
 
 def collect(src):
     sid, name, url, dom = src
@@ -245,6 +361,41 @@ def collect(src):
             except Exception: pass
     return [dict(i, src=sid, pubr=name, hint=dom) for i in items if i["title"] and i["url"].startswith("http")]
 
+def add_milestone(projects, it):
+    """Add a phase to the project's timeline. One milestone per phase; the earliest report of each phase is kept."""
+    pid = slug(it["project"])
+    p = projects.setdefault(pid, {"id": pid, "name": it["project"], "geo": [], "cos": [], "techs": [], "dom": it["dom"], "ms": []})
+    p["cos"] = sorted(set(p["cos"]) | set(it["cos"])); p["geo"] = sorted(set(p["geo"]) | set(it["geo"]))
+    p["techs"] = [t for t in dict.fromkeys(p["techs"] + it["techs"])]
+    if p["dom"] != it["dom"]: p["dom"] = "Cross-domain"
+    same = [m for m in p["ms"] if m["st"] == it["stage"]]
+    if same:
+        if it["pub"] < same[0]["d"]: same[0].update(d=it["pub"], t=it["head"], url=it["url"], pubr=it["pubr"], item=it["id"])
+        return
+    p["ms"].append({"d": it["pub"], "st": it["stage"], "t": it["head"], "x": it.get("sum", ""), "url": it["url"], "pubr": it["pubr"], "item": it["id"]})
+    p["ms"].sort(key=lambda m: m["d"])
+
+def enrich(items, projects, today):
+    """Open articles that have no summary yet; add the summary and, if the listing had no date, the article's own date."""
+    todo = [i for i in items.values() if len(i.get("sum", "")) < 80 and i.get("tries", 0) < SUMMARY_TRIES]
+    todo.sort(key=lambda i: i["pub"], reverse=True)
+    done = 0
+    for it in todo[:SUMMARY_PER_RUN]:
+        try:
+            s, pub = summarise(it["url"], it["head"])
+            if s and len(s) > len(it.get("sum", "")): it["sum"] = s; done += 1
+            if pub and not it.get("dated") and pub <= today: it["pub"] = pub.isoformat(); it["dated"] = True
+            it["tries"] = SUMMARY_TRIES if s else it.get("tries", 0) + 1
+        except Exception:
+            it["tries"] = it.get("tries", 0) + 1
+        for p in projects.values():               # keep milestone text and dates in step with the article
+            for m in p["ms"]:
+                if m.get("item") == it["id"]:
+                    if it.get("sum"): m["x"] = it["sum"]
+                    m["d"] = it["pub"]
+            p["ms"].sort(key=lambda m: m["d"])
+    return done, len(todo)
+
 def main():
     now = dt.datetime.now(dt.timezone.utc); today = now.date()
     old = {"items": []}
@@ -252,6 +403,12 @@ def main():
         try: old = json.load(open(OUT, encoding="utf-8"))
         except Exception: pass
     items = {norm_url(i["url"]): i for i in old.get("items", [])}
+    projects = {p["id"]: p for p in old.get("projects", [])}   # project timelines are kept permanently
+    for i in items.values():                                    # tidy headlines stored by earlier versions
+        h, d = split_headline(i["head"])
+        if h != i["head"] and len(h) >= 35:
+            i["head"] = h
+            if d and not i.get("dated"): i["pub"] = d.isoformat(); i["dated"] = True
     titles = {norm_title(i["head"]) for i in items.values()}
     status = []
     for src in SOURCES:
@@ -260,25 +417,29 @@ def main():
             for r in raw:
                 c = classify(r, src[3])
                 if not c: continue
-                d = c["date"] or today                       # undated links: first time we saw them
+                d = c["date"] or today                       # undated links: first time we saw them (corrected from the article page later)
                 if (today - d).days > KEEP_DAYS or d > today + dt.timedelta(days=1): continue
                 key, nt = norm_url(c["url"]), norm_title(c["title"])
                 if key in items or nt in titles: continue
                 items[key] = {"id": "A" + hashlib.md5(key.encode()).hexdigest()[:10], "pub": d.isoformat(),
                               "dated": bool(c["date"]), "head": c["title"], "sum": c["summary"], "url": c["url"],
                               "pubr": c["pubr"], "reg": c["src"], "dom": c["dom"], "kind": c["kind"], "techs": c["techs"],
-                              "geo": c["geo"], "cos": c["cos"], "seen": now.isoformat(timespec="minutes")}
+                              "geo": c["geo"], "cos": c["cos"], "project": c["project"], "stage": c["stage"], "seen": now.isoformat(timespec="minutes")}
                 titles.add(nt); added += 1
+                if c["project"] and c["stage"]: add_milestone(projects, items[key])
             status.append({"id": src[0], "name": src[1], "ok": True, "links": len(raw), "added": added})
         except Exception as e:
             status.append({"id": src[0], "name": src[1], "ok": False, "error": str(e)[:120]})
+    summ, pending = enrich(items, projects, today)
     keep = [i for i in items.values() if (today - dt.date.fromisoformat(i["pub"])).days <= KEEP_DAYS]
     keep.sort(key=lambda i: (i["pub"], i["seen"]), reverse=True)
+    plist = sorted(projects.values(), key=lambda p: max(m["d"] for m in p["ms"]), reverse=True)[:500]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"updated": now.isoformat(timespec="minutes"), "items": keep[:MAX_ITEMS], "sources": status},
+    json.dump({"updated": now.isoformat(timespec="minutes"), "items": keep[:MAX_ITEMS], "projects": plist, "sources": status},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ok = sum(s["ok"] for s in status)
     print(f"Sources reachable: {ok}/{len(status)} | new stories: {sum(s.get('added',0) for s in status)} | stored: {len(keep[:MAX_ITEMS])}")
+    print(f"Summaries added this run: {summ} (articles still without a summary before this run: {pending})")
     for s in status:
         print(("OK  " if s["ok"] else "FAIL"), s["id"], s["name"], s.get("added", s.get("error", "")))
 
