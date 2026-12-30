@@ -1,6 +1,96 @@
 {
- "updated": "2026-12-30T10:37+00:00",
+ "updated": "2026-12-30T17:24+00:00",
  "items": [
+  {
+   "id": "Aa372ea1e78",
+   "pub": "2026-12-30",
+   "dated": true,
+   "head": "Russia's oil and gas discoveries nosedive in 2026 exploration 30.12.2026",
+   "sum": "Country's operators have been facing mounting challenges in identifying new reserves at onshore blocks Russia's oil and gas discoveries in 2026 dropped to about a third of the amount recorded in the two previous years as the country’s operators continue to shift their focus to boosting existing assets. The Russian government has faced mounting challenges in identifying new reserves in recent years. The country's major oil and gas regions have experienced stable spending on decades-long exploration efforts, but has not translated into many large, commercially attractive new fields.",
+   "url": "https://www.upstreamonline.com/exploration/russias-oil-and-gas-discoveries-nosedive-in-2026/2-1-2094289",
+   "pubr": "Upstream Online",
+   "reg": "UPS-002",
+   "dom": "Upstream",
+   "kind": "DISCOVERY",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Russia"
+   ],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2026-12-30T17:24+00:00",
+   "tries": 3
+  },
+  {
+   "id": "Ae88b1278f3",
+   "pub": "2026-12-30",
+   "dated": true,
+   "head": "Motive Offshore Taps Declan Slattery to Lead Next Growth Phase",
+   "sum": "The Board has announced that Declan Slattery has been appointed as Motive’s new Chief Executive Officer. Declan joined Motive as Chief Financial Officer in 2020, when revenue was just £21 million, and took on the additional role of Chief Operating Officer in 2024. He has played a key role since joining Motive and has displayed the right strategic and commercial attributes necessary to lead the business through the next phase of its growth strategy. Declan will lead Motive alongside Jonny Watt, our Chief Commercial Officer, and James Gregg, who becomes Chief Technical Officer.",
+   "url": "https://offshoresource.com/news/company-updates/motive-offshore-taps-declan-slattery-to-lead-next-growth-phase/",
+   "pubr": "Offshore Source",
+   "reg": "UPS-006",
+   "dom": "Upstream",
+   "kind": "COMMISSIONING",
+   "techs": [],
+   "geo": [],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2026-12-30T17:24+00:00"
+  },
+  {
+   "id": "A912164e515",
+   "pub": "2026-12-30",
+   "dated": true,
+   "head": "Seatrium Wins First FLNG Newbuild Contract for Amigo LNG Project in Mexico",
+   "sum": "This marks Seatrium’s first large-capacity LNG newbuild project and its first contract with Singapore-based LNG infrastructure developer, LNGA, representing a strategic expansion of Seatrium’s LNG capabilities beyond its established track record in floating liquefied natural gas (FLNG) conversions. The award follows the signing of a Letter of Intent in December 2026. Work is expected to commence in Q1 2027, with delivery targeted for Q4 2029. Under the contract, Seatrium will take over the EPCIC works for two newbuild process barges which will form the core LNG production facility of the Amigo LNG Project.",
+   "url": "https://offshoresource.com/news/oil-gas/seatrium-wins-first-flng-newbuild-contract-for-amigo-lng-project-in-mexico/",
+   "pubr": "Offshore Source",
+   "reg": "UPS-006",
+   "dom": "Upstream",
+   "kind": "EXPANSION",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Mexico",
+    "Singapore"
+   ],
+   "cos": [],
+   "project": "Amigo LNG project",
+   "stage": "FID",
+   "sv": 2,
+   "seen": "2026-12-30T17:24+00:00"
+  },
+  {
+   "id": "A31f8f1a75c",
+   "pub": "2026-12-30",
+   "dated": true,
+   "head": "TRFB Pioneers Plasma Blasting for Submarine Coating Removal",
+   "sum": "Plasma blasting is a coating-removal process that uses ionized gas to break down organic coatings, including many paints commonly used by the Navy. While the technology has been used elsewhere in the fleet, it had not previously been applied in submarine maintenance because of concerns related to atmosphere control, material compatibility, and shipboard suitability. “When it comes to coating removal, there’s a lot of different things that are going to play into what the right way to do that is.",
+   "url": "https://offshoresource.com/news/maritime/trfb-pioneers-plasma-blasting-for-submarine-coating-removal/",
+   "pubr": "Offshore Source",
+   "reg": "UPS-006",
+   "dom": "Storage",
+   "kind": "INCIDENT",
+   "techs": [
+    "Natural gas",
+    "Refined products"
+   ],
+   "geo": [],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2026-12-30T17:24+00:00"
+  },
   {
    "id": "A384e468c26",
    "pub": "2026-12-30",
@@ -170,7 +260,7 @@
     "Santos"
    ],
    "seen": "2026-12-29T21:00+00:00",
-   "tries": 2,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -290,7 +380,7 @@
    "stage": null,
    "sv": 2,
    "seen": "2026-12-30T09:40+00:00",
-   "tries": 2
+   "tries": 3
   },
   {
    "id": "Adf8daf23ff",
@@ -578,7 +668,7 @@
    "stage": null,
    "sv": 2,
    "seen": "2026-12-30T09:40+00:00",
-   "tries": 2
+   "tries": 3
   },
   {
    "id": "Ae636719351",
@@ -699,7 +789,7 @@
    "stage": "Contract award",
    "sv": 2,
    "seen": "2026-12-30T09:40+00:00",
-   "tries": 1
+   "tries": 2
   },
   {
    "id": "A0db353efba",
@@ -769,7 +859,7 @@
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 2,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1946,7 +2036,7 @@
    "pub": "2026-11-30",
    "dated": true,
    "head": "Award of Additional Upstream Oil & Gas Block (Block L8/66) in Thailand",
-   "sum": "",
+   "sum": "Reference is made to our announcement dated 6 October 2026 in relation to the Award of Additional Upstream Oil & Gas Block (Block L8/66) in Thailand. Unless otherwise defined herein, all terms and acronyms used herein shall have the same meanings as those defined in the previous announcements. The Board of Directors of Dialog Group Berhad (“DIALOG”) is pleased to announce that the Concession Agreement for the concession rights and operatorship for the L8/66 block onshore Thailand (“Concession L8/66”) between Pan Orient Energy (Siam) Ltd.",
    "url": "https://www.dialogasia.com/news/award-of-additional-upstream-oil-gas-block-block-l8-66-in-thailand",
    "pubr": "DIALOG Group Berhad",
    "reg": "SRC-011",
@@ -1958,9 +2048,11 @@
    "geo": [
     "Thailand"
    ],
-   "cos": [],
+   "cos": [
+    "DIALOG"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1968,7 +2060,7 @@
    "pub": "2026-11-30",
    "dated": true,
    "head": "Cheniere takes FID on Phase 1 of Sabine Pass LNG expansion",
-   "sum": "A lumpsum, turnkey EPC contract with Bechtel includes a single 7-million tpy train, Train 7, a boil-off gas re-liquefaction unit, and supporting infrastructure and tie-ins to the existing 30-million tpy Sabine Pass LNG plant.",
+   "sum": "Cheniere Energy Inc. has taken positive final investment decision (FID) on the first phase of its SPL Expansion Project (Phase 1) and has issued full notice to proceed to Bechtel Energy Inc. for its construction. The lumpsum, turnkey, engineering, procurement, and construction (EPC) agreement with Bechtel includes a single 7-million tonne/year (tpy) train, Train 7, a boil-off gas re-liquefaction unit, and supporting infrastructure and tie-ins to the existing 30-million tpy Sabine Pass LNG plant. Phase 1 is commercially underpinned by long-term agreements with creditworthy counterparties.",
    "url": "https://www.ogj.com/pipelines-transportation/lng/news/55421936/cheniere-takes-fid-on-phase-1-of-sabine-pass-lng-expansion",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
@@ -1983,7 +2075,7 @@
     "Cheniere"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1991,21 +2083,26 @@
    "pub": "2026-11-30",
    "dated": true,
    "head": "Argentina LNG offshore project reaches FID",
-   "sum": "The project calls for $29-billion in offshore-related development, including two new FLNG units.",
+   "sum": "XRG, the international energy investment company wholly owned by ADNOC, says that it has taken the final investment decision on the Argentina LNG offshore project together with its partners YPF and Eni. The companies say that this decision is “the next step in turning one of the world’s major integrated offshore LNG developments into reality.” The decision moves the 12 mtpa project from agreement to delivery, taking Vaca Muerta gas via dedicated onshore pipelines to two FLNG units stationed offshore in the Gulf of San Matías, and turning Argentina into a global LNG exporter.",
    "url": "https://www.offshore-mag.com/regional-reports/latin-america/news/55422065/argentina-lng-offshore-project-reaches-fid",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
    "kind": "FID",
    "techs": [
-    "LNG"
+    "LNG",
+    "Natural gas"
    ],
    "geo": [
     "Argentina"
    ],
-   "cos": [],
+   "cos": [
+    "ADNOC",
+    "Eni",
+    "YPF"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2035,19 +2132,21 @@
    "pub": "2026-11-24",
    "dated": true,
    "head": "Sentinel Midstream calls Texas GulfLink offshore port progress \"business as usual\"",
-   "sum": "The Fifth US Circuit Court of Appeals in August vacated MARAD\"s record of decision approving the project, finding that its application area overlapped with Enterprise Products Partners LP’s Sea Port Oil Terminal project.",
+   "sum": "A federal appeals court ruling has called into question the regulatory approval of Sentinel Midstream’s 1-million b/d Texas GulfLink deepwater crude oil export project, potentially delaying construction and affecting other proposed offshore export terminals, according to reporting by Reuters . The Fifth US Circuit Court of Appeals in August vacated the US Maritime Administration’s (MARAD) record of decision (ROD) approving the project, finding that its application area overlapped with Enterprise Products Partners LP’s Sea Port Oil Terminal (SPOT) project.",
    "url": "https://www.ogj.com/pipelines-transportation/news/55421365/sentinel-midstream-calls-texas-gulflink-offshore-port-progress-business-as-usual",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
-   "dom": "Storage",
+   "dom": "Cross-domain",
    "kind": "APPROVAL",
-   "techs": [],
+   "techs": [
+    "Crude oil"
+   ],
    "geo": [
     "United States"
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2080,28 +2179,32 @@
    "pub": "2026-11-23",
    "dated": true,
    "head": "Engen-led consortium details plans to develop integrated LNG-to-power project",
-   "sum": "",
+   "sum": "An Engen-led consortium has reconfirmed its plans to develop an integrated LNG-to-power project in Durban, South Africa. The proposed project would generate enough electricity to supply the equivalent of approximately 3.9 million households, while also providing a reliable source of gas to industrial users across KwaZulu-Natal. The estimated ZAR 40 billion project would comprise an LNG import terminal, associated pipeline infrastructure, and a 1.9 GW combined cycle gas turbine (CCGT) power plant.",
    "url": "https://www.tanksterminals.com/terminals/23112026/engen-led-consortium-details-plans-to-develop-integrated-lng-to-power-project/",
    "pubr": "Tanks and Terminals - Oil Storage",
    "reg": "SRC-016",
    "dom": "Storage",
    "kind": "ANNOUNCEMENT",
    "techs": [
-    "LNG"
+    "LNG",
+    "Natural gas"
    ],
-   "geo": [],
+   "geo": [
+    "South Africa"
+   ],
    "cos": [],
    "project": "LNG-to-power project",
    "stage": "Announced",
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A813346bfba",
    "pub": "2026-11-23",
    "dated": true,
    "head": "EIA: US natural gas inventories end injection season above normal levels",
-   "sum": "",
+   "sum": "Working natural gas in storage in the Lower 48 states ended the natural gas injection season at 3810 billion ft 3 , exceeding the five-year average by almost 2%, according to estimates based on data from the Weekly Natural Gas Storage Report released on November 12. Injection season runs 1 April - 31 October, the months of typically lower natural gas demand. While net injections were 2 billion ft 3 less than the five-year average this injection season, working gas stocks are higher than usual because they started the 2026 season 3% (63 billion ft 3 ) above the five-year average at 1878 billion ft 3 .",
    "url": "https://www.hydrocarbonengineering.com/tanks-terminals/23112026/eia-us-natural-gas-inventories-end-injection-season-above-normal-levels/",
    "pubr": "Hydrocarbon Engineering",
    "reg": "SRC-014",
@@ -2115,7 +2218,7 @@
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2123,15 +2226,14 @@
    "pub": "2026-11-23",
    "dated": true,
    "head": "Indonesia gives thumbs-up to offshore Geliga/Gula gas-condensate project",
-   "sum": "The Eni/PETRONAS joint venture is planning 15 subsea wells tied back to a newbuild FPSO.",
+   "sum": "Indonesia’s authorities have approved Searah’s plan of development (POD) for the Geliga Field in the Ganal production sharing contract in the offshore Kutei Basin. Eni, a 50% partner in Searah, alongside PETRONAS, said the development would cover both Geliga and the Gula fields, producing an estimated 8.1 Tcf of gas, plus 250 Mbbl of associated condensate from Geliga. Production from the new Geliga/Gula hub should peak at 1 Bcf/d of gas and 50,000 bbl/d of condensate. It will form the joint venture’s third offshore production center in the basin following the South Hub (producing) and the North Hub (under development).",
    "url": "https://www.offshore-mag.com/field-development/news/55421063/indonesia-gives-thumbs-up-to-offshore-geliga-gula-gas-condensate-project",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
-   "kind": "EXPANSION",
+   "kind": "APPROVAL",
    "techs": [
-    "Natural gas",
-    "Crude oil"
+    "Natural gas"
    ],
    "geo": [
     "Indonesia"
@@ -2141,7 +2243,7 @@
     "PETRONAS"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2149,19 +2251,24 @@
    "pub": "2026-11-20",
    "dated": true,
    "head": "Panoro assessing MOPU-based development offshore Equatorial Guinea",
-   "sum": "",
+   "sum": "Panoro Energy and partner GE Petrol have devised an initial development concept for the Estrella and Rodo discoveries in Block EG-23, offshore Equatorial Guinea. The comprises four wells and a central mobile offshore production unit, or MOPU. One development well would be drilled at Estrella , a twin of the 2001 Estrella-1 discovery well that tested at 6,780 b/d of condensate (48-50° API) and 48.7 MMcf/d of gas. Two development wells and one water injector would be drilled at the Rodo oil discovery.",
    "url": "https://www.offshore-mag.com/field-development/news/55420597/panoro-assessing-mopu-based-development-offshore-equatorial-guinea",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
-   "kind": "MARKET",
-   "techs": [],
+   "kind": "DISCOVERY",
+   "techs": [
+    "Natural gas",
+    "Crude oil",
+    "Refined products"
+   ],
    "geo": [],
    "cos": [],
    "project": "MOPU-based development",
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A03d0f3d19d",
@@ -2190,23 +2297,24 @@
    "pub": "2026-11-20",
    "dated": true,
    "head": "FERC approves Sabine Pass LNG expansion, four other major gas projects",
-   "sum": "Projects include expansions in Virginia, West Virginia, New Mexico, Texas, and Mississippi, adding natural gas transportation and storage capacity.",
+   "sum": "The US Federal Energy Regulatory Commission (FERC) approved 5 gas infrastructure projects Nov. 19, including a nearly 20-million-tonne/year (tpy) expansion of Cheniere Energy's Sabine Pass LNG export plant in Louisiana, two associated feedgas pipeline projects, and new gas transportation and storage infrastructure in 5 other states. The approvals encompass roughly $3 billion in proposed pipeline and storage investments, excluding construction costs for the Sabine Pass liquefaction expansion. Cheniere estimates the full Sabine Pass Stage V LNG expansion will cost $15 billion, according to a June 2025 filing with the US Department of Energy.",
    "url": "https://www.ogj.com/general-interest/government/news/55420550/ferc-approves-sabine-pass-lng-expansion-four-other-major-gas-projects",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
    "dom": "Storage",
-   "kind": "APPROVAL",
+   "kind": "COMMISSIONING",
    "techs": [
     "LNG",
     "Natural gas"
    ],
    "geo": [
-    "Mexico",
     "United States"
    ],
-   "cos": [],
+   "cos": [
+    "Cheniere"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2214,22 +2322,21 @@
    "pub": "2026-11-19",
    "dated": true,
    "head": "North Sea operators push ahead on projects as EnQuest prepares UK exit",
-   "sum": "In this week's North Sea roundup, EnQuest agrees to sell its UK business, Rosebank moves closer to first oil, Perenco progresses a new gas development, and plans take shape for the dismantling of Statfjord A.",
+   "sum": "EnQuest's planned sale highlights the ongoing shift of mature North Sea assets to specialist operators. New gas developments such as Platypus could help support future UK domestic energy supplies. Rosebank and Statfjord A illustrate the basin's dual focus on new production and large-scale decommissioning. M&A activity, field developments and major decommissioning projects continue to reshape the North Sea landscape. Recent updates include EnQuest's planned exit from the UK sector, continued progress on the Rosebank development, Perenco's proposed Platypus gas project, and preparations for the dismantling of Statfjord A.",
    "url": "https://www.offshore-mag.com/regional-reports/north-sea-europe/news/55420462/north-sea-operators-push-ahead-on-projects-as-enquest-prepares-uk-exit",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
-   "kind": "FIRST PRODUCTION",
+   "kind": "COMMISSIONING",
    "techs": [
-    "Natural gas",
-    "Crude oil"
+    "Natural gas"
    ],
    "geo": [
     "United Kingdom"
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2237,19 +2344,24 @@
    "pub": "2026-11-19",
    "dated": true,
    "head": "Tenaris wins tubular package for Cronos gas development in Eastern Mediterranean",
-   "sum": "The award combines line pipe and OCTG solutions and will support the project’s transportation and offshore drilling requirements.",
+   "sum": "Tenaris says that it has been awarded contracts to supply OCTG, line pipe and coating services for the Cronos gas development offshore Cyprus, operated by Eni in partnership with TotalEnergies. Tenaris says that the award combines line pipe and OCTG solutions, and will draw upon the company’s integrated industrial and service capabilities to support both the transportation infrastructure and offshore drilling requirements of the project through a coordinated supply scope. For the pipeline scope, Tenaris will supply seamless pipes for a 110-kilometer gas export pipeline and a monoethylene glycol (MEG) pipeline.",
    "url": "https://www.offshore-mag.com/field-development/news/55420420/tenaris-tenaris-wins-tubular-package-for-cronos-gas-development-in-eastern-mediterranean",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
-   "dom": "Upstream",
+   "dom": "Cross-domain",
    "kind": "EXPANSION",
    "techs": [
     "Natural gas"
    ],
-   "geo": [],
-   "cos": [],
+   "geo": [
+    "Cyprus"
+   ],
+   "cos": [
+    "Eni",
+    "TotalEnergies"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2257,19 +2369,20 @@
    "pub": "2026-11-18",
    "dated": true,
    "head": "TNPA moves to create database of new market participants for Island View petroleum terminal",
-   "sum": "",
+   "sum": "MULTIMEDIA LATEST VIDEOS REAL ECONOMY REPORTS SECOND TAKE AUDIO ARTICLES CREAMER MEDIA ON SAFM WEBINARS YOUTUBE SECTORS AGRICULTURE AUTOMOTIVE CHEMICALS CONSTRUCTION DEFENCE & AEROSPACE ECONOMY ELECTRICITY ENERGY ENVIRONMENTAL MANUFACTURING METALS MINING RENEWABLE ENERGY SERVICES TECHNOLOGY & COMMUNICATIONS TRADE TRANSPORT & LOGISTICS WATER The most cost-effective way to access all our Research Reports is by subscribing to Creamer Media's Research Channel Africa - you can upgrade your subscription now at this link .",
    "url": "https://www.engineeringnews.co.za/article/tnpa-moves-to-create-database-of-new-market-participants-for-island-view-petroleum-terminal-2026-11-18",
    "pubr": "Engineering News",
    "reg": "SRC-018",
    "dom": "Storage",
-   "kind": "MARKET",
+   "kind": "EXPANSION",
    "techs": [
-    "Refined products"
+    "Refined products",
+    "Chemicals, ammonia & biofuels"
    ],
    "geo": [],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -2277,21 +2390,23 @@
    "pub": "2026-11-17",
    "dated": true,
    "head": "Delfin LNG seeks sixth FERC extension, pushing deadline to 2030",
-   "sum": "If approved, it would mark FERC’s sixth extension since the project’s original 2017 authorization, giving the company 13 years from its original certificate to complete the onshore project.",
+   "sum": "Delfin LNG has asked the Federal Energy Regulatory Commission (FERC) for another 3 years to complete its onshore gas infrastructure in Cameron Parish, La., pushing the deadline to Sept. Delfin Midstream Inc. is developing a floating LNG export plant about 40 miles offshore, with planned capacity of 13.2 million tonnes/year (tpy) from three floating liquefaction vessels. The company reached a $5 billion final investment decision in June 2026 for its first 4.4-million tpy vessel, backed by investors including Global Infrastructure Partners/BlackRock, Mitsui OSK Lines, and Vitol .",
    "url": "https://www.ogj.com/general-interest/government/news/55419522/delfin-lng-seeks-sixth-ferc-extension-pushing-deadline-to-2030",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
    "dom": "Storage",
-   "kind": "APPROVAL",
+   "kind": "FID",
    "techs": [
-    "LNG"
+    "LNG",
+    "Natural gas"
    ],
    "geo": [],
    "cos": [],
    "project": "Delfin LNG",
    "stage": "Approval",
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "Afe27e094c6",
@@ -2319,6 +2434,33 @@
   }
  ],
  "projects": [
+  {
+   "id": "amigo-lng-project",
+   "name": "Amigo LNG project",
+   "geo": [
+    "Mexico",
+    "Panama",
+    "Singapore",
+    "United States"
+   ],
+   "cos": [],
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "dom": "Storage",
+   "ms": [
+    {
+     "d": "2026-12-30",
+     "st": "FID",
+     "t": "Seatrium Wins First FLNG Newbuild Contract for Amigo LNG Project in Mexico",
+     "x": "This marks Seatrium’s first large-capacity LNG newbuild project and its first contract with Singapore-based LNG infrastructure developer, LNGA, representing a strategic expansion of Seatrium’s LNG capabilities beyond its established track record in floating liquefied natural gas (FLNG) conversions. The award follows the signing of a Letter of Intent in December 2026. Work is expected to commence in Q1 2027, with delivery targeted for Q4 2029. Under the contract, Seatrium will take over the EPCIC works for two newbuild process barges which will form the core LNG production facility of the Amigo LNG Project.",
+     "url": "https://offshoresource.com/news/oil-gas/seatrium-wins-first-flng-newbuild-contract-for-amigo-lng-project-in-mexico/",
+     "pubr": "Offshore Source",
+     "item": "A912164e515"
+    }
+   ]
+  },
   {
    "id": "ships-first-lng",
    "name": "Ships First LNG",
@@ -2478,7 +2620,7 @@
      "d": "2026-11-23",
      "st": "Announced",
      "t": "Engen-led consortium details plans to develop integrated LNG-to-power project",
-     "x": "",
+     "x": "An Engen-led consortium has reconfirmed its plans to develop an integrated LNG-to-power project in Durban, South Africa. The proposed project would generate enough electricity to supply the equivalent of approximately 3.9 million households, while also providing a reliable source of gas to industrial users across KwaZulu-Natal. The estimated ZAR 40 billion project would comprise an LNG import terminal, associated pipeline infrastructure, and a 1.9 GW combined cycle gas turbine (CCGT) power plant.",
      "url": "https://www.tanksterminals.com/terminals/23112026/engen-led-consortium-details-plans-to-develop-integrated-lng-to-power-project/",
      "pubr": "Tanks and Terminals - Oil Storage",
      "item": "A417b28fd60"
@@ -2499,7 +2641,7 @@
      "d": "2026-11-17",
      "st": "Approval",
      "t": "Delfin LNG seeks sixth FERC extension, pushing deadline to 2030",
-     "x": "If approved, it would mark FERC’s sixth extension since the project’s original 2017 authorization, giving the company 13 years from its original certificate to complete the onshore project.",
+     "x": "Delfin LNG has asked the Federal Energy Regulatory Commission (FERC) for another 3 years to complete its onshore gas infrastructure in Cameron Parish, La., pushing the deadline to Sept. Delfin Midstream Inc. is developing a floating LNG export plant about 40 miles offshore, with planned capacity of 13.2 million tonnes/year (tpy) from three floating liquefaction vessels. The company reached a $5 billion final investment decision in June 2026 for its first 4.4-million tpy vessel, backed by investors including Global Infrastructure Partners/BlackRock, Mitsui OSK Lines, and Vitol .",
      "url": "https://www.ogj.com/general-interest/government/news/55419522/delfin-lng-seeks-sixth-ferc-extension-pushing-deadline-to-2030",
      "pubr": "Oil & Gas Journal",
      "item": "A8593641b69"
@@ -2754,8 +2896,9 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": false,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-032",
@@ -2782,7 +2925,7 @@
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 33,
+   "links": 32,
    "added": 0
   },
   {
@@ -2790,7 +2933,7 @@
    "name": "Upstream Online",
    "ok": true,
    "links": 18,
-   "added": 0
+   "added": 1
   },
   {
    "id": "UPS-003",
@@ -2810,7 +2953,7 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 84,
+   "links": 85,
    "added": 2
   },
   {
@@ -2818,7 +2961,7 @@
    "name": "Offshore Source",
    "ok": true,
    "links": 24,
-   "added": 0
+   "added": 3
   },
   {
    "id": "UPS-007",
@@ -2878,7 +3021,7 @@
    "id": "UPS-015",
    "name": "ADNOC",
    "ok": true,
-   "links": 3,
+   "links": 0,
    "added": 0
   },
   {
