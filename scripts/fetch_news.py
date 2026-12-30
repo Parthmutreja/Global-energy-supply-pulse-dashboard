@@ -84,9 +84,10 @@ SOURCES = [
 
 # ---------- relevance and classification rules ----------
 def rx(words): return re.compile(r"\b(" + "|".join(words) + r")\b", re.I)
-UP = rx(["fid","final investment decision","discovery","discovers","first oil","first gas","start[s-]?up","starts production",
-  "production start","fpso","offshore field","oil ?field","gas ?field","drilling","spud(?:ded)?","well","appraisal","exploration",
+UP = rx(["discovery","discovers","first oil","first gas","starts production","production start","fpso","(?:oil|gas) development","offshore field","oil ?field","gas ?field","drilling","spud(?:ded)?","well","appraisal","exploration",
   "licen[cs]e round",r"block \d+","upstream","shut[- ]in","tie-?back","subsea","platform","reservoir","barrels? (?:per|a) day","b/d","boe"])
+# words that say "a project milestone" but not whether it is upstream or storage; the source decides in that case
+GENERIC = rx(["fid","final investment decision","sanction(?:s|ed)?","start[s-]?up","project","development"])
 STO = rx(["terminal","tank(?:s|age)?","storage","tank farm","jetty","berth","bunkering","regasification","fsru","import terminal",
   "export terminal","strategic reserves?","stockpile","inventor(?:y|ies)","pipeline","throughput","m3","m³","cubic met(?:re|er)s"])
 ENERGY = rx(["oil","crude","gas","lng","lpg","fuel","diesel","gasoline","jet","petroleum","ammonia","hydrogen","methanol",
@@ -101,7 +102,8 @@ KINDS = [
   ("FID", r"\bfid\b|final investment decision|sanction"),
   ("DISCOVERY", r"discover"),
   ("FIRST PRODUCTION", r"first (?:oil|gas|production|cargo)|start[s-]? ?up|starts production|begins production|production start"),
-  ("COMMISSIONING", r"commission|inaugurat|opens|completes|completion|operational"),
+  ("TENDER", r"tender|bidding|invites? bids|call for bids|bid round|request for proposals?|\brfp\b|expressions? of interest|\beoi\b|pre-?qualification"),
+  ("COMMISSIONING", r"commission|inaugurat|\bopens\b(?! (?:bidding|tender|bids|talks|consultation|office|new office|call))|completes|completion|operational"),
   ("OWNERSHIP CHANGE", r"acqui|buy|sell|sale|stake|merger|takeover|divest"),
   ("APPROVAL", r"approv|permit|consent|licen[cs]e (?:granted|award)"),
   ("EXPANSION", r"expan|new tank|construction|build|contract|award|invest|capacity"),
@@ -110,7 +112,8 @@ KINDS = [
 
 # ---------- project phases (milestones) ----------
 STAGES = [("First production", r"first (?:oil|gas|production|cargo|lng)|starts? production|begins production|production (?:start|begins)|start[s-]? ?up|on ?stream"),
-  ("Commissioning", r"commission|inaugurat|completes|completed|completion|now operational|enters? (?:commercial )?operation|opens"),
+  ("Tender", r"tender|bidding|invites? bids|call for bids|bid round|request for proposals?|\brfp\b|expressions? of interest|\beoi\b|pre-?qualification"),
+  ("Commissioning", r"commission|inaugurat|completes|completed|completion|now operational|enters? (?:commercial )?operation|\bopens\b(?! (?:bidding|tender|bids|talks|consultation|office|new office|call))"),
   ("FID", r"\bfid\b|final investment decision|sanction"),
   ("Discovery", r"discover"),
   ("Construction", r"construction (?:start|begin|under ?way|work)|begins? construction|starts? construction|groundbreaking|breaks? ground|steel[- ]cut|keel|spud|drilling (?:start|begin)|(?:begins?|starts?) drilling|installation"),
@@ -119,7 +122,7 @@ STAGES = [("First production", r"first (?:oil|gas|production|cargo|lng)|starts? 
   ("Investment", r"invest"),
   ("Announced", r"plan|propos|announc|unveil|to (?:build|develop)|memorandum|\bmou\b|pre-?feed|feasibility")]
 PROJ_TYPES = r"((?i:field|fields|project|terminal|fpso|development|discovery|plant|facility|pipeline|tank farm|storage hub|hub|complex|block|lng))"
-PROJ_RX = re.compile(r"((?:[A-Z][\w'’&.-]*|\d+)(?:\s+(?:[A-Z][\w'’&.-]*|LNG|FPSO|oil|gas|and|of|de|del|do|da|\d+)){0,4})\s+" + PROJ_TYPES + r"\b")
+PROJ_RX = re.compile(r"((?:[A-Z][\w'’&.-]*|\d+)(?:\s+(?:[A-Z][\w'’&.-]*|LNG|LPG|FPSO|oil|gas|crude|diesel|fuel|storage|and|of|de|del|do|da|\d+)){0,4})\s+" + PROJ_TYPES + r"\b")
 BLOCK_RX = re.compile(r"\b(Block\s+[A-Z0-9][\w/-]*)")
 
 TECHS = [("LNG", r"\blng\b|liquefied natural gas|regasification|fsru|flng"),
@@ -159,7 +162,7 @@ def project_of(title):
         while words and words[-1] in ("and", "of", "de", "del", "do", "da"): words.pop()
         if not words or all(w in STOP or w.isdigit() for w in words): continue
         name = " ".join(words) + ("" if m[2].upper() in ("LNG", "FPSO") and words[-1] in ("LNG", "FPSO") else " " + (m[2].upper() if m[2].lower() in ("lng","fpso") else m[2].lower()))
-        core = " ".join(w for w in words if w not in ("oil", "gas", "and", "LNG", "FPSO"))
+        core = " ".join(w for w in words if w not in ("oil", "gas", "crude", "diesel", "fuel", "storage", "and", "LNG", "LPG", "FPSO"))
         if core in ALIASES or core in COUNTRIES or not core: continue      # place names alone are not projects
         if len(name) >= 6: best = best or name.strip()
     return best
@@ -336,7 +339,9 @@ def classify(item, dom_hint):
     text = item["title"] + " " + item["summary"]
     if EXCLUDE.search(item["title"]) or not ENERGY.search(text): return None
     up, st = bool(UP.search(text)), bool(STO.search(text))
-    if not (up or st): return None
+    if not (up or st):
+        if not GENERIC.search(text): return None
+        up, st = dom_hint == "Upstream", dom_hint == "Storage"
     dom = "Cross-domain" if up and st else ("Upstream" if up else "Storage")
     kind = next((k for k, p in KINDS if re.search(p, text, re.I)), "MARKET")
     techs = [t for t, p in TECHS if re.search(p, text, re.I)]
@@ -431,6 +436,10 @@ def main():
         except Exception as e:
             status.append({"id": src[0], "name": src[1], "ok": False, "error": str(e)[:120]})
     summ, pending = enrich(items, projects, today)
+    hints = {x[0]: x[3] for x in SOURCES}
+    for i in items.values():          # re-apply the latest rules to stored stories (summaries also sharpen the result)
+        c = classify({"title": i["head"], "summary": i.get("sum", ""), "url": i["url"], "date": None}, hints.get(i.get("reg"), "Storage"))
+        if c: i.update(dom=c["dom"], kind=c["kind"], techs=c["techs"], geo=c["geo"], cos=c["cos"])
     keep = [i for i in items.values() if (today - dt.date.fromisoformat(i["pub"])).days <= KEEP_DAYS]
     keep.sort(key=lambda i: (i["pub"], i["seen"]), reverse=True)
     plist = sorted(projects.values(), key=lambda p: max(m["d"] for m in p["ms"]), reverse=True)[:500]
