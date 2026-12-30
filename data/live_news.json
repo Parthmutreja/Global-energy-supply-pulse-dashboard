@@ -1,6 +1,32 @@
 {
- "updated": "2026-12-30T17:24+00:00",
+ "updated": "2026-12-30T22:51+00:00",
  "items": [
+  {
+   "id": "Ac1fc7ff4f3",
+   "pub": "2026-12-30",
+   "dated": true,
+   "head": "Security of supply priority to shape global LNG development in 2027",
+   "sum": "Global supplies set to rise, driven by Qatar recovery, continued US growth Heading into 2026, global liquefied natural gas markets were supposed to be bracing for a coming supply glut.",
+   "url": "https://www.upstreamonline.com/lng/security-of-supply-priority-to-shape-global-lng-development-in-2027/2-1-2092875",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "LNG",
+    "Natural gas"
+   ],
+   "geo": [
+    "Qatar",
+    "United States"
+   ],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2026-12-30T22:51+00:00",
+   "tries": 1
+  },
   {
    "id": "Aa372ea1e78",
    "pub": "2026-12-30",
@@ -789,7 +815,7 @@
    "stage": "Contract award",
    "sv": 2,
    "seen": "2026-12-30T09:40+00:00",
-   "tries": 2
+   "tries": 3
   },
   {
    "id": "A0db353efba",
@@ -2925,15 +2951,15 @@
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 32,
-   "added": 0
+   "links": 33,
+   "added": 1
   },
   {
    "id": "UPS-002",
    "name": "Upstream Online",
    "ok": true,
    "links": 18,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-003",
@@ -2953,7 +2979,7 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 85,
+   "links": 84,
    "added": 2
   },
   {
@@ -2961,7 +2987,7 @@
    "name": "Offshore Source",
    "ok": true,
    "links": 24,
-   "added": 3
+   "added": 0
   },
   {
    "id": "UPS-007",
@@ -3021,7 +3047,7 @@
    "id": "UPS-015",
    "name": "ADNOC",
    "ok": true,
-   "links": 0,
+   "links": 3,
    "added": 0
   },
   {
