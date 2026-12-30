@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:40+00:00",
+ "updated": "2026-12-30T10:37+00:00",
  "items": [
   {
    "id": "A384e468c26",
@@ -170,7 +170,7 @@
     "Santos"
    ],
    "seen": "2026-12-29T21:00+00:00",
-   "tries": 1,
+   "tries": 2,
    "sv": 2
   },
   {
@@ -290,7 +290,7 @@
    "stage": null,
    "sv": 2,
    "seen": "2026-12-30T09:40+00:00",
-   "tries": 1
+   "tries": 2
   },
   {
    "id": "Adf8daf23ff",
@@ -578,7 +578,7 @@
    "stage": null,
    "sv": 2,
    "seen": "2026-12-30T09:40+00:00",
-   "tries": 1
+   "tries": 2
   },
   {
    "id": "Ae636719351",
@@ -652,69 +652,80 @@
    "pub": "2026-12-23",
    "dated": true,
    "head": "Woodside ships first LNG cargo from Scarborough project",
-   "sum": "",
+   "sum": "Woodside has loaded and shipped the first liquefied natural gas (LNG) cargo from the Scarborough Energy Project. The cargo departed the Pluto LNG plant near Karratha in Western Australia aboard the Kool Glacier LNG carrier bound for Japan. Scarborough is set to produce up to 8 million tonnes/year (tpy) of LNG and up to 225 TJ/d of domestic gas processed through infrastructure at the Pluto LNG site near Karratha.",
    "url": "https://www.ogj.com/pipelines-transportation/lng/news/55427022/woodside-ships-first-lng-cargo-from-scarborough-project",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
    "dom": "Storage",
-   "kind": "MARKET",
+   "kind": "ANNOUNCEMENT",
    "techs": [
-    "LNG"
+    "LNG",
+    "Natural gas"
    ],
-   "geo": [],
+   "geo": [
+    "Australia",
+    "Japan"
+   ],
    "cos": [
     "Woodside"
    ],
    "project": "Scarborough project",
    "stage": "First production",
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A774f5eb9c1",
    "pub": "2026-12-23",
    "dated": true,
    "head": "Yinson Production wins Petrobras contract for Albacora FPSO",
-   "sum": "",
+   "sum": "Brazilian oil giant Petrobras has signed a contract with Singapore-headquartered Yinson Production for the floating production, storage and offloading vessel destined for the Albacora field in the country’s Campos basin.",
    "url": "https://www.upstreamonline.com/rigs-and-vessels/yinson-production-wins-petrobras-contract-for-albacora-fpso/2-1-2093209",
    "pubr": "Upstream Online",
    "reg": "UPS-001",
-   "dom": "Upstream",
+   "dom": "Cross-domain",
    "kind": "EXPANSION",
    "techs": [
     "Crude oil"
    ],
-   "geo": [],
+   "geo": [
+    "Singapore"
+   ],
    "cos": [
     "Petrobras"
    ],
    "project": "Albacora FPSO",
    "stage": "Contract award",
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 1
   },
   {
    "id": "A0db353efba",
    "pub": "2026-12-23",
    "dated": true,
    "head": "Yinson wins auction to build, operate Albacora FPSO for Petrobras",
-   "sum": "",
+   "sum": "Extending the life of a mature offshore asset: The P-88 FPSO is central to Petrobras' Albacora revitalization strategy, targeting approximately 400 MMboe of additional production from the Campos Basin. A shift in FPSO contracting: The build-operate-transfer model allows Petrobras to leverage Yinson's construction and operating expertise before assuming full operational control, potentially providing a template for future offshore developments. Petrobras has contracted Yinson to construct the FPSO P-88 , as the next step in the Albacora field revitalization project in the Campos Basin offshore Brazil.",
    "url": "https://www.offshore-mag.com/regional-reports/latin-america/news/55427080/yinson-wins-auction-to-build-operate-albacora-fpso-for-petrobras",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
-   "kind": "EXPANSION",
+   "kind": "COMMISSIONING",
    "techs": [
     "Crude oil"
    ],
-   "geo": [],
+   "geo": [
+    "Brazil"
+   ],
    "cos": [
     "Petrobras"
    ],
    "project": "Albacora FPSO",
    "stage": "Announced",
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "Acd3d37f2c3",
@@ -758,7 +769,7 @@
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 1,
+   "tries": 2,
    "sv": 2
   },
   {
@@ -862,12 +873,12 @@
    "pub": "2026-12-23",
    "dated": true,
    "head": "First steel cut on unusual platform destined for Cyprus project",
-   "sum": "Floating control unit will lie at the heart of Eni's deepwater Cronos gas and condensate development.",
+   "sum": "Floating control unit will lie at the heart of Eni's deepwater Cronos gas and condensate development. First steel has been cut at a Chinese shipyard for an unusual floating platform destined for Eni's Cronos gas project offshore Cyprus, the country's first upstream oil or gas project. Located in Block 6 in more than 2000 metres of water, Cronos was discovered in 2022 and hosts in-place gas resources exceeding 3 trillion cubic feet. The find will be developed by subsea wells tied back to Eni's Zohr complex in Egyptian waters via a new pipeline.",
    "url": "https://www.upstreamonline.com/field-development/first-steel-cut-on-unusual-platform-destined-for-cyprus-project/2-1-2092844",
    "pubr": "Upstream Online",
    "reg": "UPS-001",
-   "dom": "Upstream",
-   "kind": "MARKET",
+   "dom": "Cross-domain",
+   "kind": "DISCOVERY",
    "techs": [
     "Natural gas"
    ],
@@ -878,7 +889,7 @@
     "Eni"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -911,7 +922,7 @@
    "pub": "2026-12-22",
    "dated": true,
    "head": "Gazprom starts production at major West Siberia gas field",
-   "sum": "Russian company claims development was re-purposed to serve domestic market instead of exporting to Europe",
+   "sum": "Russian company claims development was re-purposed to serve domestic market instead of exporting to Europe Russia's state run gas giant Gazprom has started production at a major West Siberia natural gas field after a three-year delay caused by the massive reduction in exports of Russian gas to Europe. The start-up ceremony at the onshore Kharasavey field on the Yamal Penninsula in northern Russia on Monday was witnessed remotely by both Russian President Vladimir Putin and long serving Gazprom executive chairman Alexei Miller.",
    "url": "https://www.upstreamonline.com/field-development/gazprom-starts-production-at-major-west-siberia-gas-field/2-1-2092721",
    "pubr": "Upstream Online",
    "reg": "UPS-001",
@@ -920,10 +931,12 @@
    "techs": [
     "Natural gas"
    ],
-   "geo": [],
+   "geo": [
+    "Russia"
+   ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -931,7 +944,7 @@
    "pub": "2026-12-22",
    "dated": true,
    "head": "Milestone: FID taken on Nigeria's debut FLNG project",
-   "sum": "UTM, NNPC and Delta State will invest $2.5 billion to tap Yoho gas, as consortium selected to build 1.5 million tpa vessel",
+   "sum": "UTM, NNPC and Delta State will invest $2.5 billion to tap Yoho gas, as consortium selected to build 1.5 million tpa vessel Nigeria's first floating liquefied natural gas project has been sanctioned by its three indigenous proponents at a cost of $2.5 billion. Fed by 200 million cubic feet per day of gas, the FLNG vessel will have a capacity of 1.5 million tonnes per annum and will also be able to produce 300,000 tpa of liquid petroleum gas for the domestic market.",
    "url": "https://www.upstreamonline.com/field-development/milestone-fid-taken-on-nigerias-debut-flng-project/2-1-2092775",
    "pubr": "Upstream Online",
    "reg": "UPS-001",
@@ -939,14 +952,15 @@
    "kind": "FID",
    "techs": [
     "LNG",
-    "Natural gas"
+    "Natural gas",
+    "Refined products"
    ],
    "geo": [
     "Nigeria"
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -954,7 +968,7 @@
    "pub": "2026-12-22",
    "dated": true,
    "head": "UTM FLNG, NNPC take FID on $2.5-billion FLNG project",
-   "sum": "Nigeria’s first floating liquefied natural gas project is scheduled to come online in 2031.",
+   "sum": "UTM FLNG Limited, in partnership with the Nigerian National Petroleum Company Limited (NNPC Ltd) and Delta State Government, has reached FID on Africa’s first indigenous and Nigeria’s first FLNG project . The estimated project cost is $2.5 billion, with Afreximbank leading a consortium of 11 banks to raise the required debt and equity financing. The milestone follows President Bola Ahmed Tinubu’s approval on June 8, 2026, for the signing of the Wet Gas Sales & Purchase Agreement (WGSPA), which was executed by the NNPC/SEPNU Joint Venture and UTM FLNG Ltd on July 7, 2026, establishing feed gas security and strengthening the commercial framework for FID.",
    "url": "https://www.offshore-mag.com/regional-reports/africa/news/55426931/utm-flng-nnpc-take-fid-on-25-billion-flng-project",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
@@ -962,14 +976,15 @@
    "kind": "FID",
    "techs": [
     "LNG",
-    "Natural gas"
+    "Natural gas",
+    "Refined products"
    ],
    "geo": [
     "Nigeria"
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1002,7 +1017,7 @@
    "pub": "2026-12-21",
    "dated": true,
    "head": "Mubadala sanctions first deepwater gas project offshore Indonesia",
-   "sum": "The Tangkulo gas/condensate field in the Andaman Sea will be developed via an FPSO.",
+   "sum": "Mubadala Energy and partner Harbour Energy have taken FID on the deepwater Tangkulo gasfield development offshore northern Sumatra. The location is in the South Andaman Production Sharing Contract (PSC) , in 1,200 m water depth. Mubadala drilled the discovery well 65 km offshore, in 2024, encountering an 80-m gas column in an Oligocene sandstone reservoir and associated condensate. At the time, the company estimated in-place reserves at over 2 tcf, with a potential well capacity of 80-100 MMcf/d of gas and 2,000 b/d of condensate",
    "url": "https://www.offshore-mag.com/regional-reports/africa/news/55426525/mubadala-sanctions-first-deepwater-gas-project-offshore-indonesia",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
@@ -1015,9 +1030,11 @@
    "geo": [
     "Indonesia"
    ],
-   "cos": [],
+   "cos": [
+    "Harbour Energy"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1049,34 +1066,39 @@
    "pub": "2026-12-19",
    "dated": true,
    "head": "TIMOR GAP assuming operatorship of Chuditch gasfield PSC offshore Timor-Leste",
-   "sum": "",
+   "sum": "Timor-Leste’s state-owned energy company TIMOR GAP is set to assume operatorship of the offshore production-sharing contract TL-SO-19-16, containing the Chuditch gas discovery. This follows execution of agreements with SundaGas Banda Unipessoal covering a farm-out and transfer of operatorship. TIMOR GAP’s participating interest in the PSC will rise from 40% to 80%, with SundaGas’ share reduced from 60% to 20%. The transfer of operatorship should take effect from January 1, 2027. The partners have been preparing to drill an appraisal well on Chuditch, which was originally discovered by Shell in 1998.",
    "url": "https://www.offshore-mag.com/regional-reports/asia/news/55426396/timor-gap-assuming-operatorship-of-chuditch-gasfield-psc-offshore-timor-leste",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
-   "kind": "MARKET",
+   "kind": "DISCOVERY",
    "techs": [
     "Natural gas"
    ],
    "geo": [],
-   "cos": [],
+   "cos": [
+    "Shell"
+   ],
    "project": null,
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A039fe65482",
    "pub": "2026-12-18",
    "dated": true,
    "head": "Uruguay court suspends offshore exploration, halting Chevron seismic survey",
-   "sum": "",
+   "sum": "Exploration uncertainty: The injunction creates regulatory and scheduling uncertainty for Uruguay's emerging offshore oil and gas sector. Project implications: Although seismic acquisition has stopped, continued data processing could help limit delays to subsurface evaluation. A judge at Uruguay’s lower court has granted an interim injunction that has temporarily suspended all exploration activities in the offshore areas of Uruguay. As a partner to Chevron in the AREA OFF-1 license, Sintana Energy reported that the current seismic survey over the acreage has been put on pause, pending resolution of the challenge.",
    "url": "https://www.offshore-mag.com/exploration-geosciences/news/55426351/uruguay-court-suspends-offshore-exploration-halting-chevron-seismic-survey",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
    "kind": "OUTAGE",
-   "techs": [],
+   "techs": [
+    "Natural gas"
+   ],
    "geo": [],
    "cos": [
     "Chevron"
@@ -1084,7 +1106,8 @@
    "project": null,
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A03bc3b9acb",
@@ -1157,7 +1180,7 @@
    "pub": "2026-12-18",
    "dated": true,
    "head": "US LNG capacity reaching FID fell by more than half in 2026",
-   "sum": "Four US LNG projects totaling about 4 bcfd reached FID in 2026, down from seven projects totaling 9 bcfd in 2025, ClearView Energy Partners said.",
+   "sum": "US LNG liquefaction capacity reaching a positive final investment decision (FID) fell by more than half in 2026 compared with 2025, ClearView Energy Partners LLC said in a Dec. Four US LNG projects totaling about 4 bcfd reached FID this year, down from seven projects totaling 9 bcfd in 2025. Projects reaching FID in 2026 included Venture Global Inc.’s CP2 Phase 2 (1.3 bcfd), Caturus’ Commonwealth LNG (1.2 bcfd), Delfin Midstream’s FLNG 1 (600 MMcfd), and Cheniere Energy Inc.’s Sabine Pass Stage 5 Train 7 (800 MMcfd).",
    "url": "https://www.ogj.com/pipelines-transportation/lng/news/55426288/us-lng-capacity-reaching-fid-fell-by-more-than-half-in-2026",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
@@ -1169,9 +1192,12 @@
    "geo": [
     "United States"
    ],
-   "cos": [],
+   "cos": [
+    "Cheniere",
+    "Venture Global"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1179,13 +1205,14 @@
    "pub": "2026-12-18",
    "dated": true,
    "head": "Equinor advances Wisting FPSO, Barents Sea gas export plans",
-   "sum": "The proposed pipeline would connect Wisting and Johan Castberg gas supplies to existing Snøhvit infrastructure, while the partners continue evaluating offshore carbon capture and storage.",
+   "sum": "Regional gas infrastructure: The proposed pipeline could establish a new export route for multiple Barents Sea fields, connecting additional gas resources to existing LNG infrastructure. Offshore CCS innovation: Wisting could become a test case for integrating carbon capture and storage into large floating production facilities, although technical and regulatory challenges remain. Investment milestone: Concept selection moves Wisting closer to a targeted late-2027 investment decision, with substantial engineering and infrastructure planning still ahead. Equinor and its partners have selected the development concept for the Wisting oil and gas project in the Barents Sea, advancing plans for a floating production, storage and offloading ( FPSO ) vessel and new gas export infrastructure.",
    "url": "https://www.offshore-mag.com/field-development/news/55426264/equinor-advances-wisting-fpso-barents-sea-gas-export-plans",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Cross-domain",
-   "kind": "ANNOUNCEMENT",
+   "kind": "EXPANSION",
    "techs": [
+    "LNG",
     "Natural gas",
     "Crude oil"
    ],
@@ -1194,7 +1221,7 @@
     "Equinor"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1202,7 +1229,7 @@
    "pub": "2026-12-18",
    "dated": true,
    "head": "Subsea7, Kistos and ABB advance North Sea energy projects",
-   "sum": "Subsea7 has secured the Fotla subsea tieback contract, Kistos is advancing the Abbey/Baker gas fields, and ABB will support the expansion of the Northern Lights CO2 storage project.",
+   "sum": "UK subsea investment: The Fotla and Abbey/Baker developments illustrate continued investment in subsea tiebacks that leverage existing North Sea infrastructure to extend production. Offshore CCS expansion: Northern Lights Phase 2 advances infrastructure for transporting and permanently storing industrial CO₂ beneath the Norwegian North Sea. Subsea construction, gas development and carbon storage projects are advancing across the North Sea, with new contracts awarded to Subsea7 and ABB and Kistos Energy completing a farm-in for two planned UK gas fields.",
    "url": "https://www.offshore-mag.com/field-development/news/55426110/subsea7-kistos-and-abb-advance-north-sea-energy-projects",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
@@ -1216,7 +1243,7 @@
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1224,14 +1251,15 @@
    "pub": "2026-12-17",
    "dated": true,
    "head": "ExxonMobil-led venture sanctions $13.5B Papua LNG project",
-   "sum": "",
+   "sum": "Major LNG investment: The $13.5 billion FID advances a significant gas development in Papua New Guinea, including new offshore pipeline and export infrastructure. Improved project economics: Nearly $4 billion in reported cost reductions and the use of existing LNG facilities helped support the investment decision. ExxonMobil PNG Antelope and its partners have taken FID on the Papua LNG project onshore/offshore Papua New Guinea. The 6 Mtpa project will feature three new electric-drive LNG trains producing 4 Mtpa and an additional 2 Mtpa that will be tolled through the existing PNG LNG facility.",
    "url": "https://www.offshore-mag.com/field-development/news/55426053/exxonmobil-led-venture-sanctions-135b-papua-lng-project",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
-   "dom": "Upstream",
+   "dom": "Cross-domain",
    "kind": "FID",
    "techs": [
-    "LNG"
+    "LNG",
+    "Natural gas"
    ],
    "geo": [
     "Papua New Guinea"
@@ -1242,28 +1270,32 @@
    "project": "B Papua LNG project",
    "stage": "FID",
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A73607fc2ef",
    "pub": "2026-12-17",
    "dated": true,
    "head": "Alfa Laval secures LNG cold boxes for Delfin LNG project",
-   "sum": "",
+   "sum": "The equipment award marks another step toward advancing Delfin LNG, which is positioned to become the first US offshore LNG export facility using floating liquefaction technology. The contract highlights growing opportunities for specialized cryogenic equipment suppliers as floating LNG projects require compact, efficient liquefaction systems suited to offshore operations. Alfa Laval says that it has secured a contract from Black & Veatch to supply two cold boxes for Delfin FLNG 1 , the first FLNG project in the United States.",
    "url": "https://www.offshore-mag.com/regional-reports/us-gulf-of-mexico/news/55425792/alfa-laval-secures-lng-cold-boxes-for-delfin-lng-project",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
-   "kind": "MARKET",
+   "kind": "EXPANSION",
    "techs": [
     "LNG"
    ],
-   "geo": [],
+   "geo": [
+    "United States"
+   ],
    "cos": [],
    "project": "Delfin LNG project",
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "Af7b5c8bf6e",
@@ -1292,7 +1324,7 @@
    "pub": "2026-12-17",
    "dated": true,
    "head": "Glenfarne signs LNG supply deal with Centalion for pre-FID Texas LNG project",
-   "sum": "Glenfarne expects to take financial investment decision on Texas LNG in first-quarter 2027.",
+   "sum": "Glenfarne Group LLC’s Texas LNG Brownsville LLC has signed an agreement with Centalion Group Ltd.—formerly Gunvor Group Ltd.—to supply an additional 1 million tonnes/year (tpy) of LNG under a 20-year agreement, tripling its total commitment to 1.5 million tpy. The companies in 2024 signed a 0.5-million-tpy agreement for supply from the proposed 4-million tpy Texas LNG plant at the Port of Brownsville, Tex. The project is permitted by the US Federal Energy Regulatory Commission, but still pre-final investment decision (FID).",
    "url": "https://www.ogj.com/pipelines-transportation/lng/news/55425953/glenfarne-signs-lng-supply-deal-with-centalion-for-pre-fid-texas-lng-project",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
@@ -1306,7 +1338,7 @@
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1314,13 +1346,14 @@
    "pub": "2026-12-17",
    "dated": true,
    "head": "Woodside wins North West Shelf court ruling as Australia offshore gas projects advance",
-   "sum": "A federal court ruling clears a legal hurdle for Woodside's North West Shelf extension, while Amplitude advances its Otway Basin gas development and McDermott completes platform decommissioning offshore Western Australia.",
+   "sum": "Regulatory certainty: The North West Shelf ruling removes three legal challenges to a major LNG project's environmental approval, supporting plans to continue operations beyond 2030. Asset lifecycle: Together, the developments illustrate Australia's offshore industry's competing priorities: extending established gas operations, developing additional supplies and retiring aging infrastructure. Australia's offshore energy sector is seeing developments across gas production, new resource development and decommissioning. The Federal Court has upheld environmental approval for Woodside Energy's North West Shelf Project Extension, while Amplitude Energy is concluding its Otway Basin drilling campaign following a commercial gas discovery.",
    "url": "https://www.offshore-mag.com/regional-reports/australia-new-zealand/news/55425785/woodside-wins-north-west-shelf-court-ruling-as-australia-offshore-gas-projects-advance",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
-   "kind": "COMMISSIONING",
+   "kind": "DISCOVERY",
    "techs": [
+    "LNG",
     "Natural gas"
    ],
    "geo": [
@@ -1330,7 +1363,7 @@
     "Woodside"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1338,12 +1371,12 @@
    "pub": "2026-12-16",
    "dated": true,
    "head": "Energy transition 16 / 12 / 2026 Pilot project by the Rotterdam, Antwerp and Chemelot industrial clusters with innovation partners to accelerate the circular plastics industry",
-   "sum": "",
+   "sum": "Following on from the Draghi report on European competitiveness, the European Commission aims to establish Circularity Hubs across Europe. These are regions where cross-border collaboration takes place to ensure the high-value reuse of raw materials and other materials. On 15 December, the European Commission presented the policy agenda for the Circular Economy Act. This announced an initial Circularity Hub for plastics in Flanders and the Netherlands. Knowledge and innovation partners Brightlands Circular Space, TNO and VITO are launching a pilot for this hub in collaboration with the Rotterdam, Antwerp and Chemelot industry clusters.",
    "url": "https://www.portofrotterdam.com/en/news-and-press-releases/pilot-project-rotterdam-antwerp-and-chemelot-industrial-clusters-innovation",
    "pubr": "Port of Rotterdam Authority",
    "reg": "SRC-021",
    "dom": "Storage",
-   "kind": "MARKET",
+   "kind": "COMMISSIONING",
    "techs": [],
    "geo": [
     "Belgium",
@@ -1353,19 +1386,20 @@
    "project": "2026 Pilot project",
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A996f433470",
    "pub": "2026-12-16",
    "dated": true,
    "head": "TotalEnergies advances Mopane drilling as exploration expands offshore Namibia",
-   "sum": "",
+   "sum": "Mopane's development potential: Successful appraisal drilling could increase recoverable resource estimates and strengthen the case for a major deepwater development offshore Namibia. Broader exploration momentum: New seismic acquisition and farm-out activity in the Walvis Basin could help advance prospect identification and future drilling opportunities. Offshore Namibia, TotalEnergies is evaluating additional resources at Mopane, Tower Resources has completed a Walvis Basin farm-out, and Eco Atlantic has launched a 6,000-sq-km seismic survey. TotalEnergies is drilling the Mopane-4X, the first of a three-well exploration/appraisal campaign in the Orange Basin offshore Namibia.",
    "url": "https://www.offshore-mag.com/regional-reports/africa/news/55425736/totalenergies-advances-mopane-drilling-as-exploration-expands-offshore-namibia",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
-   "kind": "EXPANSION",
+   "kind": "OWNERSHIP CHANGE",
    "techs": [],
    "geo": [
     "Namibia"
@@ -1376,28 +1410,34 @@
    "project": null,
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A58f0bd78be",
    "pub": "2026-12-16",
    "dated": true,
    "head": "BP sets strategy for ‘higher-value’ upstream growth",
-   "sum": "The company says it will increase its spending in oil and gas to $10-12 billion annually over the next three years.",
+   "sum": "Offshore investment outlook: BP's planned $10 billion to $12 billion in annual oil and gas spending signals continued opportunities for offshore exploration, subsea development and production projects, particularly in the Gulf of Mexico. Portfolio shift: BP is prioritizing higher-return oil and gas resources while reducing low-carbon spending, potentially accelerating development of major discoveries offshore Brazil, Namibia and other regions. BP says that it will increase its spending in the oil and gas sector to $10–$12 billion annually over the next three years, with significant investment in upstream operations.",
    "url": "https://www.offshore-mag.com/business-briefs/company-news/news/55425717/bp-sets-strategy-for-higher-value-upstream-growth",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
-   "kind": "MARKET",
+   "kind": "DISCOVERY",
    "techs": [
     "Natural gas"
    ],
-   "geo": [],
+   "geo": [
+    "Brazil",
+    "Mexico",
+    "Namibia",
+    "United States"
+   ],
    "cos": [
     "BP"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1405,7 +1445,7 @@
    "pub": "2026-12-15",
    "dated": true,
    "head": "INPEX launches demonstration test of autonomous inspection at Naoetsu LNG terminal",
-   "sum": "",
+   "sum": "INPEX Corp. has released that it conducted a demonstration test in October 2026 at its Naoetsu LNG terminal in Joetsu City, Niigata Prefecture, Japan, using a quadruped robot to autonomously conduct routine facility inspections. The demonstration test aimed at enhancing the sophistication and efficiency of equipment inspection operations while reducing manpower. INPEX has been utilising digital technologies such as artificial intelligence, robotics, and the Internet of Things at projects in Japan and other countries, including the Ichthys LNG project in Australia, to enhance safety and advance its operations and maintenance activities.",
    "url": "https://www.hydrocarbonengineering.com/tanks-terminals/15122026/inpex-launches-demonstration-test-of-autonomous-inspection-at-naoetsu-lng-terminal/",
    "pubr": "Hydrocarbon Engineering",
    "reg": "SRC-014",
@@ -1414,10 +1454,13 @@
    "techs": [
     "LNG"
    ],
-   "geo": [],
+   "geo": [
+    "Australia",
+    "Japan"
+   ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1425,7 +1468,7 @@
    "pub": "2026-12-14",
    "dated": true,
    "head": "Phillips 66 boosts 2027 spending for pipeline, refining works",
-   "sum": "Phillips 66 plans $3.635 billion in 2027 capital spending, including $2.555 billion for growth projects across its midstream, refining, and chemical operations.",
+   "sum": "Phillips 66 plans to spend $3.635 billion on capital expenditures and investments in 2027 , up from its $2.4-billion 2026 budget . The 2027 plan includes $175 million to be funded by certain joint-venture (JV) partners, leaving an adjusted budget of $3.460 billion. Growth spending will center on the previously approved Western Gateway Pipeline system and other projects in the company’s midstream and refining businesses. The 2027 budget includes $2.555 billion in growth capital and $1.080 billion for sustaining projects.",
    "url": "https://www.ogj.com/general-interest/companies/news/55424891/phillips-66-boosts-2027-spending-for-pipeline-refining-works",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
@@ -1437,7 +1480,7 @@
    "geo": [],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1445,13 +1488,15 @@
    "pub": "2026-12-14",
    "dated": true,
    "head": "bp accepts Serica’s bid for main UK North Sea area production centers",
-   "sum": "Serica Energy's $3.65 billion acquisition will expand its UK offshore portfolio to seven production hubs, with plans to sustain output above 100,000 boe/d through the next decade.",
+   "sum": "Major UK North Sea consolidation: The acquisition would give Serica control of production hubs accounting for roughly one-fifth of UK oil and gas output, significantly expanding its offshore operating footprint. Long-term production potential: Serica plans to pursue infill drilling and field optimization to extend asset life and sustain production, despite continued uncertainty surrounding UK North Sea investment. bp has agreed to sell its operated interests in its three UK offshore production hubs to Serica Energy. The transaction covers the Clair and Schiehallion hubs west of Shetland, the ETAP complex in the central UK North Sea hubs and associated infrastructure.",
    "url": "https://www.offshore-mag.com/business-briefs/company-news/news/55425086/bp-accepts-sericas-bid-for-main-uk-north-sea-area-production-centers",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
    "kind": "OWNERSHIP CHANGE",
-   "techs": [],
+   "techs": [
+    "Natural gas"
+   ],
    "geo": [
     "United Kingdom"
    ],
@@ -1459,7 +1504,7 @@
     "bp"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1467,7 +1512,7 @@
    "pub": "2026-12-14",
    "dated": true,
    "head": "Tenaz starts up stimulated North Sea K17-FA sidetrack well",
-   "sum": "Tenaz Energy completed stimulation of K17-FA-102B in the Dutch North Sea. The well tested at up to 34.6 MMcf/d and has begun production at a restricted rate.",
+   "sum": "Tenaz Energy’s North Sea drilling results demonstrate the potential to increase production from existing offshore infrastructure, extending asset productivity without major new platform investments. The expanded $300 million credit facility strengthens Tenaz’s financial flexibility, supporting additional drilling, facility upgrades and longer-term production growth. Tenaz Energy has completed hydraulic fracture stimulation operations on the K17-FA-102B sidetrack well in the Dutch North Sea, according to the company's recent operations update . Drilling started in the third quarter, with the well reaching a total measured depth of 6,210 m (2,817 m TVD).",
    "url": "https://www.offshore-mag.com/drilling-completion/news/55424940/tenaz-starts-up-stimulated-north-sea-k17-fa-sidetrack-well",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
@@ -1480,7 +1525,7 @@
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1488,35 +1533,39 @@
    "pub": "2026-12-10",
    "dated": true,
    "head": "MPRM and CB&I establish framework to advance Timor-Leste’s gas and LNG development",
-   "sum": "",
+   "sum": "The Ministry of Petroleum and Mineral Resources (MPRM) of Timor-Leste and CB&I have signed a memorandum of understanding (MoU) to support the advancement of the government’s vision for Bayu-Undan 2.0, LNG, and other gas processing at Natarbora, and industrial capacity at the Suai Supply Base. The government’s objective is to develop additional Timor Sea gas resources as feedstock for onshore processing, creating skilled employment and lasting industrial capabilities. Bayu-Undan 2.0 is the initial focus, with potential to serve as an offshore hub connecting resources to downstream development.",
    "url": "https://www.tanksterminals.com/terminals/10122026/mprm-and-cbi-establish-framework-to-advance-timor-lestes-gas-and-lng-development/",
    "pubr": "Tanks and Terminals",
    "reg": "SRC-015",
    "dom": "Storage",
-   "kind": "MARKET",
+   "kind": "EXPANSION",
    "techs": [
     "LNG",
-    "Natural gas"
+    "Natural gas",
+    "Refined products"
    ],
    "geo": [],
    "cos": [],
    "project": "Timor-Leste’s gas and LNG development",
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "Ac67cecceeb",
    "pub": "2026-12-10",
    "dated": true,
    "head": "Valeura draws up 28 drilling targets for 2027 on licenses offshore Thailand",
-   "sum": "",
+   "sum": "Sustained drilling activity: Valeura's planned 2027 drilling campaign signals continued investment in Thailand's mature offshore fields, with redevelopment and appraisal activity aimed at sustaining production and extending field life. Longer-term production growth: Exploration prospects and development plans for the Bussabong gas field and Suraphi oil discovery could expand Valeura's production portfolio beyond its existing assets. Valeura Energy plans to drill wells on its operated Gulf of Thailand license portfolio throughout 2027. The company, which currently has one contracted rig, has lined up 25 development and appraisal wells as well as three exploration wells, according to its 2027 guidance report .",
    "url": "https://www.offshore-mag.com/drilling-completion/news/55424538/valeura-energy-inc-valeura-draws-up-28-drilling-targets-for-2027-on-licenses-offshore-thailand",
    "pubr": "Offshore Magazine",
    "reg": "UPS-004",
    "dom": "Upstream",
-   "kind": "PROJECT EXECUTION",
-   "techs": [],
+   "kind": "DISCOVERY",
+   "techs": [
+    "Natural gas"
+   ],
    "geo": [
     "Thailand"
    ],
@@ -1526,18 +1575,19 @@
    "project": null,
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "Aaff7169687",
    "pub": "2026-12-08",
    "dated": true,
    "head": "Vopak and AltaGas reach positive Final Investment Decision for the second REEF optimization to further boost Canadian LPG exports",
-   "sum": "",
+   "sum": "Royal Vopak (\"Vopak\") and its joint venture partner AltaGas Ltd. (\"AltaGas\") reached a positive Final Investment Decision (“FID”) for the Ridley Island Energy Export Facility (“REEF”) Optimization II (\"Opti II\"). The project adds approximately 33,000 cbm of additional storage capacity as well as supporting infrastructure and is expected to be commissioned in early 2030. The total investment of around EUR 320 million, of which Vopak share is around EUR 160 million, is in line with Vopak’s investment criteria and will further support strong cash generation of the company.",
    "url": "https://www.vopak.com/newsroom/news/vopak-and-altagas-reach-positive-final-investment-decision-second-reef-optimization-0",
    "pubr": "Royal Vopak",
    "reg": "SRC-001",
-   "dom": "Storage",
+   "dom": "Cross-domain",
    "kind": "FID",
    "techs": [
     "Refined products"
@@ -1550,7 +1600,7 @@
     "Vopak"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1558,7 +1608,7 @@
    "pub": "2026-12-08",
    "dated": true,
    "head": "Boardwalk takes FID on initial Borealis phase, launches open seasons",
-   "sum": "The initial phase, known as the Market Leg, is designed to move Appalachian natural gas from the Lebanon, Ohio, hub to markets across Ohio, Indiana, Kentucky, Tennessee, Mississippi, and the Southeast.",
+   "sum": "Boardwalk Pipelines LP has reached final investment decision (FID) on the initial phase of Texas Gas Transmission LLC's Borealis project and launched a binding open season for additional capacity associated with the broader expansion. The initial phase, known as the Market Leg, is designed to move Appalachian natural gas from the Lebanon, Ohio, hub to markets across Ohio, Indiana, Kentucky, Tennessee, Mississippi, and the US Southeast. The project is targeting a Dec. 1, 2029, in-service date. Boardwalk said multiple investment-grade shippers have executed 20-year agreements for more than 400 MMcfd of firm transportation capacity, supporting the FID.",
    "url": "https://www.ogj.com/pipelines-transportation/news/55423750/boardwalk-takes-fid-on-initial-borealis-phase-launches-open-seasons",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
@@ -1567,10 +1617,12 @@
    "techs": [
     "Natural gas"
    ],
-   "geo": [],
+   "geo": [
+    "United States"
+   ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1600,7 +1652,7 @@
    "pub": "2026-12-07",
    "dated": true,
    "head": "7 / 12 / 2026 Update 9 December 2026, 22:00 | Police investigation into hydrogen pipeline fire on the Maasvlakte",
-   "sum": "",
+   "sum": "Update 9 December 2026, 22:00 | Police investigation into hydrogen pipeline fire on the Maasvlakte The police, under the direction of the Public Prosecution Service, are investigating whether deliberate actions may have caused the fire involving the hydrogen pipeline on the Maasvlakte on the evening of Sunday 6 December. The Port of Rotterdam Authority takes these indications very seriously. The safety of port workers, local residents and businesses in the port area is our highest priority. While the investigation is ongoing, we will not comment on its findings or any potential next steps.",
    "url": "https://www.portofrotterdam.com/en/news-and-press-releases/liveblog-hydrogen-pipeline-fire-maasvlakte",
    "pubr": "Port of Rotterdam Authority",
    "reg": "SRC-021",
@@ -1609,10 +1661,12 @@
    "techs": [
     "Chemicals, ammonia & biofuels"
    ],
-   "geo": [],
+   "geo": [
+    "Netherlands"
+   ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1620,17 +1674,19 @@
    "pub": "2026-12-07",
    "dated": true,
    "head": "Finder Energy and TIMOR GAP approve KTJ oil project offshore Timor-Leste",
-   "sum": "Finder Energy and TIMOR GAP have taken FID on the $574-million KTJ development in the Timor Sea, targeting startup in the second half of 2028.",
+   "sum": "The KTJ project moves into execution following FID, advancing what could become Timor-Leste’s first new offshore oil production since the Kitan Field entered service in 2011. The project creates a new deployment opportunity for the Petrojarl I FPSO and highlights how smaller, lower-cost FPSO developments can help unlock marginal offshore resources. Finder Energy and state oil company TIMOR GAP have taken FID on the KTJ (Kuda Tasi and Jahal fields) project in production sharing contract (PSC) 19-11 in the Timor Sea.",
    "url": "https://www.offshore-mag.com/field-development/news/55423610/finder-energy-and-timor-gap-approve-ktj-oil-project-offshore-timor-leste",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
    "kind": "FID",
-   "techs": [],
+   "techs": [
+    "Crude oil"
+   ],
    "geo": [],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1638,17 +1694,21 @@
    "pub": "2026-12-04",
    "dated": true,
    "head": "WBI Energy files FERC application for Bakken East pipeline project",
-   "sum": "The estimated $2.8-3.1 billion project has long-term commitments for about 86% of initial capacity and would be built in two phases, entering service in 2029 and 2030.",
+   "sum": "MDU Resources Group Inc. subsidiary WBI Energy has filed an application with the US Federal Energy Regulatory Commission seeking authorization to construct and operate the Bakken East pipeline project, advancing the project into the next phase of regulatory review following a positive final investment decision Sept. The proposed 350-mile pipeline would extend from the Bakken region of western North Dakota to a point near Fargo in eastern North Dakota. Designed to integrate with WBI Energy's existing system, the pipeline would have an initial capacity of 1.4 bcfd of natural gas.",
    "url": "https://www.ogj.com/general-interest/government/news/55423188/wbi-energy-files-ferc-application-for-bakken-east-pipeline-project",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
    "dom": "Storage",
-   "kind": "EXPANSION",
-   "techs": [],
-   "geo": [],
+   "kind": "FID",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United States"
+   ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1656,7 +1716,7 @@
    "pub": "2026-12-04",
    "dated": true,
    "head": "Senegalese government, Woodside to assess second-phase Sangomar oilfield development",
-   "sum": "They have agreed to conduct additional studies in parallel to assess the technical and commercial potential of a possible Phase 2 and gas monetization.",
+   "sum": "Woodside Energy and Senegal’s government have signed a joint statement on the future development prospects for the deepwater Sangomar field offshore Senegal. The two parties agreed to perform additional studies to assess the technical and commercial potential of a possible Phase 2 project, with monetization of the gas. They will assess opportunities to optimize resource recovery and other initiatives to enhance Senegal’s energy security and industrialisation. Sangomar Phase 1 comprises the Léopold Sédar Senghor FPSO and a network of subsea wells and pipelines.",
    "url": "https://www.offshore-mag.com/field-development/news/55423291/woodside-energy-senegalese-government-woodside-to-assess-second-phase-sangomar-oilfield-development",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
@@ -1666,12 +1726,14 @@
     "Natural gas",
     "Crude oil"
    ],
-   "geo": [],
+   "geo": [
+    "Senegal"
+   ],
    "cos": [
     "Woodside"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1679,13 +1741,14 @@
    "pub": "2026-12-04",
    "dated": true,
    "head": "INPEX takes stake in North Madura II concession offshore Indonesia",
-   "sum": "Operator PETRONAS is currently developing the shallow-water Hidayah oil field.",
+   "sum": "INPEX North Madura has farmed into 40% of the North Madura II Block offshore East Java, under a transaction with PETRONAS subsidiary PC North Madura II Ltd. The 254-sq-km block, in water depths of 23-25 m, contains the 2021 Hidayah oilfield discovery . This is presently undergoing development following a final investment decision in 2025 . INPEX holds interests in various other exploration blocks offshore, in an area where multiple oil and gas discoveries have been made. Jeremy Beckman has been Editor Europe, Offshore since 1992.",
    "url": "https://www.offshore-mag.com/regional-reports/asia/news/55423290/inpex-inpex-takes-stake-in-north-madura-ii-concession-offshore-indonesia",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
-   "kind": "OWNERSHIP CHANGE",
+   "kind": "FID",
    "techs": [
+    "Natural gas",
     "Crude oil"
    ],
    "geo": [
@@ -1695,7 +1758,7 @@
     "PETRONAS"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1703,19 +1766,21 @@
    "pub": "2026-12-03",
    "dated": true,
    "head": "Applied Impact Robotics raises US$5 million for oil tank inspection technology",
-   "sum": "",
+   "sum": "Applied Impact Robotics has announced it has completed a US$5 million Series A funding round to advance field trials and commercialisation of its Oil Tank Inspection Robot, or OTIR (pronounced 'otter'), which is designed to perform in-service inspections of aboveground crude oil storage tanks. Inspecting a crude oil tank floor has traditionally meant stopping operations, draining the tank, cleaning out the sludge, and sending people inside, a process that can keep a tank offline for months and cost an operator millions of dollars.",
    "url": "https://www.hydrocarbonengineering.com/tanks-terminals/03122026/applied-impact-robotics-raises-us5-million-for-oil-tank-inspection-technology/",
    "pubr": "Hydrocarbon Engineering",
    "reg": "SRC-014",
    "dom": "Storage",
-   "kind": "MARKET",
-   "techs": [],
+   "kind": "OUTAGE",
+   "techs": [
+    "Crude oil"
+   ],
    "geo": [
     "United States"
    ],
    "cos": [],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1723,13 +1788,14 @@
    "pub": "2026-12-03",
    "dated": true,
    "head": "Sarawak Shell sanctions Teja/Pepulut gas project offshore Malaysia",
-   "sum": "This is the second development on Block SK408 since the startup of the Jerun Field in 2024.",
+   "sum": "The Teja and Pepulut development represents the second major gas project in Block SK408 following the Jerun field startup in 2024, reinforcing offshore Sarawak's role as a growing gas supply hub. Production is expected to peak at about 180 MMcf/d from 2029, providing additional feedgas for Malaysia's LNG export infrastructure. The project advances a tieback-led development strategy using existing offshore infrastructure, helping lower costs and reduce emissions intensity. Sarawak Shell and its partners have taken FID on the Teja/Pepulut gas fields development in Block SK408 offshore Sarawak, Malaysia.",
    "url": "https://www.offshore-mag.com/field-development/news/55423018/totalenergies-sarawak-shell-sanctions-teja-pepulut-gas-project-offshore-malaysia",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
    "kind": "FID",
    "techs": [
+    "LNG",
     "Natural gas"
    ],
    "geo": [
@@ -1739,7 +1805,7 @@
     "Shell"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1747,18 +1813,19 @@
    "pub": "2026-12-03",
    "dated": true,
    "head": "TotalEnergies, Chevron and Tullow drive offshore activity across Africa",
-   "sum": "New platform work offshore Nigeria, stronger-than-expected well results in Ghana, a major LNG offtake agreement, fresh seismic activity in Angola and a new Orange Basin exploration well highlight continued momentum across Africa's offshore sector.",
+   "sum": "Offshore operators are advancing projects across the development cycle, from exploration drilling and seismic acquisition to field development and LNG commercialization. Activity remains strong in key African offshore markets, with new investments and operational milestones reported in Nigeria, Ghana, Angola and Namibia. Recent contract awards, drilling results and commercial agreements support future production growth and continued development of the region's offshore energy resources. From Nigeria and Ghana to Angola and Namibia, this news roundup highlights the operators advancing offshore developments, expanding exploration programs and securing commercial agreements aimed at supporting future production growth.",
    "url": "https://www.offshore-mag.com/regional-reports/africa/news/55422741/totalenergies-chevron-and-tullow-drive-offshore-activity-across-africa",
    "pubr": "Offshore Magazine",
    "reg": "UPS-003",
    "dom": "Upstream",
-   "kind": "MARKET",
+   "kind": "COMMISSIONING",
    "techs": [
     "LNG"
    ],
    "geo": [
     "Angola",
     "Ghana",
+    "Namibia",
     "Nigeria"
    ],
    "cos": [
@@ -1767,7 +1834,7 @@
     "Tullow"
    ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1775,21 +1842,24 @@
    "pub": "2026-12-02",
    "dated": true,
    "head": "08:13 (CET) A new gas discovery in the North Sea",
-   "sum": "",
+   "sum": "Equinor and its partners have discovered gas and condensate in the Rav Beta exploration well in the northern North Sea. The discovery is close to existing infrastructure and could help sustain production and value creation on the Norwegian continental shelf by adding new resources with the potential for rapid tie-back to existing fields. So far this year, Equinor has made six discoveries in the area and drilled two successful appraisal wells that have confirmed increased volumes. Preliminary estimates indicate recoverable resources of between 3.0 and 7.0 million standard cubic metres of oil equivalent, corresponding to 19–44 million barrels of oil equivalent.",
    "url": "https://www.equinor.com/news/20261202-rav-beta-gas-discovery",
    "pubr": "Equinor",
    "reg": "UPS-007",
-   "dom": "Upstream",
+   "dom": "Cross-domain",
    "kind": "DISCOVERY",
    "techs": [
-    "Natural gas"
+    "Natural gas",
+    "Crude oil"
    ],
    "geo": [
     "United Kingdom"
    ],
-   "cos": [],
+   "cos": [
+    "Equinor"
+   ],
    "seen": "2026-12-29T13:58+00:00",
-   "tries": 0,
+   "tries": 3,
    "sv": 2
   },
   {
@@ -1821,7 +1891,7 @@
    "pub": "2026-11-30",
    "dated": true,
    "head": "YPF, Eni, XRG sanction 12-million tpy Argentina LNG project",
-   "sum": "",
+   "sum": "YPF, Eni, and XRG took a final investment decision to proceed with the Argentina LNG project. The partners will develop five Neuqu é n basin Vaca Muerta shale blocks to supply two 6-million tonnes/year (tpy) floating LNG (FLNG) units in the Gulf of San Matías, off Río Negro province. The first is scheduled to enter commercial service in June 2030, and the second in June 2031. Argentine President Javier Milei, Neuqu é n Gov. Rolando Figueroa, and Río Negro Gov.",
    "url": "https://www.ogj.com/members/news/55421888/ypf-eni-xrg-sanction-12-million-tpy-argentina-lng-project",
    "pubr": "Oil & Gas Journal",
    "reg": "SRC-033",
@@ -1840,7 +1910,8 @@
    "project": null,
    "stage": null,
    "sv": 2,
-   "seen": "2026-12-30T09:40+00:00"
+   "seen": "2026-12-30T09:40+00:00",
+   "tries": 3
   },
   {
    "id": "A91183cb6c7",
@@ -2287,7 +2358,7 @@
      "d": "2026-12-23",
      "st": "First production",
      "t": "Woodside ships first LNG cargo from Scarborough project",
-     "x": "",
+     "x": "Woodside has loaded and shipped the first liquefied natural gas (LNG) cargo from the Scarborough Energy Project. The cargo departed the Pluto LNG plant near Karratha in Western Australia aboard the Kool Glacier LNG carrier bound for Japan. Scarborough is set to produce up to 8 million tonnes/year (tpy) of LNG and up to 225 TJ/d of domestic gas processed through infrastructure at the Pluto LNG site near Karratha.",
      "url": "https://www.ogj.com/pipelines-transportation/lng/news/55427022/woodside-ships-first-lng-cargo-from-scarborough-project",
      "pubr": "Oil & Gas Journal",
      "item": "A7f3b51f21e"
@@ -2310,7 +2381,7 @@
      "d": "2026-12-23",
      "st": "Contract award",
      "t": "Yinson Production wins Petrobras contract for Albacora FPSO",
-     "x": "",
+     "x": "Brazilian oil giant Petrobras has signed a contract with Singapore-headquartered Yinson Production for the floating production, storage and offloading vessel destined for the Albacora field in the country’s Campos basin.",
      "url": "https://www.upstreamonline.com/rigs-and-vessels/yinson-production-wins-petrobras-contract-for-albacora-fpso/2-1-2093209",
      "pubr": "Upstream Online",
      "item": "A774f5eb9c1"
@@ -2319,7 +2390,7 @@
      "d": "2026-12-23",
      "st": "Announced",
      "t": "Yinson wins auction to build, operate Albacora FPSO for Petrobras",
-     "x": "",
+     "x": "Extending the life of a mature offshore asset: The P-88 FPSO is central to Petrobras' Albacora revitalization strategy, targeting approximately 400 MMboe of additional production from the Campos Basin. A shift in FPSO contracting: The build-operate-transfer model allows Petrobras to leverage Yinson's construction and operating expertise before assuming full operational control, potentially providing a template for future offshore developments. Petrobras has contracted Yinson to construct the FPSO P-88 , as the next step in the Albacora field revitalization project in the Campos Basin offshore Brazil.",
      "url": "https://www.offshore-mag.com/regional-reports/latin-america/news/55427080/yinson-wins-auction-to-build-operate-albacora-fpso-for-petrobras",
      "pubr": "Offshore Magazine",
      "item": "A0db353efba"
@@ -2365,7 +2436,7 @@
      "d": "2026-12-17",
      "st": "FID",
      "t": "ExxonMobil-led venture sanctions $13.5B Papua LNG project",
-     "x": "",
+     "x": "Major LNG investment: The $13.5 billion FID advances a significant gas development in Papua New Guinea, including new offshore pipeline and export infrastructure. Improved project economics: Nearly $4 billion in reported cost reductions and the use of existing LNG facilities helped support the investment decision. ExxonMobil PNG Antelope and its partners have taken FID on the Papua LNG project onshore/offshore Papua New Guinea. The 6 Mtpa project will feature three new electric-drive LNG trains producing 4 Mtpa and an additional 2 Mtpa that will be tolled through the existing PNG LNG facility.",
      "url": "https://www.offshore-mag.com/field-development/news/55426053/exxonmobil-led-venture-sanctions-135b-papua-lng-project",
      "pubr": "Offshore Magazine",
      "item": "A8f40b697a6"
@@ -2434,6 +2505,48 @@
      "item": "A8593641b69"
     }
    ]
+  },
+  {
+   "id": "zeeland-energy-terminal",
+   "name": "Zeeland Energy terminal",
+   "geo": [],
+   "cos": [
+    "VTTI"
+   ],
+   "techs": [],
+   "dom": "Storage",
+   "ms": [
+    {
+     "d": "2025-12-12",
+     "st": "Approval",
+     "t": "VTTI and Höegh Evi Take Next Step in Permitting Process for Zeeland Energy Terminal",
+     "x": "Vlissingen, December 12, 2025 – Today, VTTI and H öe gh Evi are taking the next step in the permitting process for Zeeland Energy Terminal (ZET). With the publication of the draft Scope and Level of Detail Memorandum (draft NRD) and the participation proposal by the Ministry of Climate and Green Growth (KGG), an important milestone for the Netherlands’ energy supply has been reached. The Zeeland Energy Terminal is planned in the Vlissingen-Oost port area in Zeeland and will operate with a floating terminal for liquefied natural gas (LNG).",
+     "url": "https://www.vtti.com/vtti-and-hoegh-evi-take-next-step-in-permitting-process-for-zeeland-energy-terminal/",
+     "pubr": "VTTI",
+     "item": "A5620abc79b"
+    }
+   ]
+  },
+  {
+   "id": "caspian-sea-gas-field",
+   "name": "Caspian Sea gas field",
+   "geo": [],
+   "cos": [],
+   "techs": [
+    "Natural gas"
+   ],
+   "dom": "Upstream",
+   "ms": [
+    {
+     "d": "2023-02-07",
+     "st": "Discovery",
+     "t": "Lukoil discovers Caspian Sea gas field",
+     "x": "MOSCOW, Russia — Lukoil has proven a large new gas-condensate field in the Russian sector of the Caspian Sea. The Khazri discovery followed drilling and testing of multiple wells during 2022. Lukoil plans to rename the field after one of its founders, Ravil Maganov, and has a further new project in the works for the Yury Kuvykin Field in the same area. Later this year the company expects the Valery Grayfer Field in the Caspian sector to reach plateau production of more than 1 MM metric tons per year.",
+     "url": "https://www.offshore-mag.com/production/article/14289392/lukoil-discovers-caspian-sea-gas-field",
+     "pubr": "Offshore Magazine",
+     "item": "A413ebf5485"
+    }
+   ]
   }
  ],
  "sources": [
@@ -2477,7 +2590,7 @@
    "name": "Stolthaven Terminals / Stolt-Nielsen",
    "ok": true,
    "links": 13,
-   "added": 0
+   "added": 1
   },
   {
    "id": "SRC-007",
@@ -2538,14 +2651,14 @@
    "name": "Tanks and Terminals",
    "ok": true,
    "links": 11,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-016",
    "name": "Tanks and Terminals - Oil Storage",
    "ok": true,
    "links": 11,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-017",
@@ -2577,7 +2690,7 @@
    "name": "Port of Rotterdam Authority",
    "ok": true,
    "links": 10,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-022",
@@ -2656,7 +2769,7 @@
    "name": "Oil & Gas Journal",
    "ok": true,
    "links": 33,
-   "added": 3
+   "added": 0
   },
   {
    "id": "SRC-034",
@@ -2669,43 +2782,43 @@
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 35,
-   "added": 4
+   "links": 33,
+   "added": 0
   },
   {
    "id": "UPS-002",
    "name": "Upstream Online",
    "ok": true,
    "links": 18,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-003",
    "name": "Offshore Magazine",
    "ok": true,
    "links": 34,
-   "added": 4
+   "added": 0
   },
   {
    "id": "UPS-004",
    "name": "Offshore Magazine",
    "ok": true,
    "links": 87,
-   "added": 7
+   "added": 4
   },
   {
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
    "links": 84,
-   "added": 5
+   "added": 2
   },
   {
    "id": "UPS-006",
    "name": "Offshore Source",
    "ok": true,
    "links": 24,
-   "added": 8
+   "added": 0
   },
   {
    "id": "UPS-007",
@@ -2759,7 +2872,7 @@
    "name": "PETRONAS",
    "ok": true,
    "links": 17,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-015",
