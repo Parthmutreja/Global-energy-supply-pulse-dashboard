@@ -342,7 +342,7 @@ function newsTable(L){
   return `<p class="note">Click a headline to read a short summary, the original publisher headline and the source link. Headlines are rephrased for clarity; the original source remains authoritative.</p>
   <table><thead><tr><th style="width:130px">Date</th><th>Headline</th><th style="width:220px">Source</th></tr></thead><tbody>${L.map(f=>{const o=OPEN.has(f.id);return `
   <tr class="hd ${o?"o":""}" data-t="${f.id}"><td class="dt">${dfmt(f.pub)}</td><td class="h"><span class="car">${o?"▼":"▶"}</span> ${esc(f.title)} ${f.sigs[0]&&unv(f.sigs[0])&&!f.auto?pill("Unverified","unv"):""}${f.auto?pill("Auto-captured","auto"):""}</td><td class="sr">${esc(f.pubr)}</td></tr>
-  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum||(f.auto?""Summary not yet available; open the article for full details."":""))}</p>${f.auto?"":`<p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>`}
+  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum||(f.auto?"Summary not yet available; open the article for full details.":""))}</p>${f.auto?"":`<p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>`}
   <p><a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">Read at ${esc(f.pubr)} ↗</a>${f.rel.map(r=>` · <a href="${safe(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</p>
   <p class="tags"><span class="tg dm">${esc(f.dom)}</span><span class="tg">${esc(f.kind)}</span>${f.cos.slice(0,4).map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.geo.map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.tech.map(c=>`<span class="tg tc">${esc(c)}</span>`).join("")}</p></td></tr>`:""}`}).join("")||`<tr><td colspan="3" class="empty">No news matches these filters.</td></tr>`}</tbody></table>`;
 }
@@ -457,7 +457,7 @@ function hash(){const mm=decodeURIComponent(location.hash).match(/project=(.+)/)
 window.addEventListener("hashchange",hash);
 let SRCST={};function srcTable(){$("#srcList").innerHTML=`<table><thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Tier</th><th>Priority</th><th>Check</th><th>Last automatic check</th></tr></thead><tbody>${REGISTRY.map(r=>{const st=SRCST[r.id];return `<tr><td>${r.id}</td><td><a href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></td><td>${esc(r.type)}</td><td>${esc(r.tier)}</td><td>${r.pri}</td><td>${esc(r.freq)}</td><td>${!st?'<span class="mut">Not checked</span>':st.ok?`<span class="pill green">Reached</span> <span class="mut">${st.added} new</span>`:`<span class="pill red">Blocked / failed</span>`}</td></tr>`}).join("")}</tbody></table>`;}
 // ---------- Live news: loaded from data/live_news.json, which GitHub Actions refreshes every 30 minutes ----------
-const LIVE_URLS=["https://raw.githubusercontent.com/Parthmutreja/Global-energy-supply-pulse-dashboard/main/data/live_news.json","data/live_news.json"];
+const LIVE_URLS=["data/live_news.json","https://raw.githubusercontent.com/Parthmutreja/Global-energy-supply-pulse-dashboard/main/data/live_news.json"];
 let LIVE_UPD="";
 const KIMP={OUTAGE:"High","PIPELINE CONSTRAINT":"High",INCIDENT:"Medium",FID:"Medium","FIRST PRODUCTION":"Medium",COMMISSIONING:"Medium"};
 const MSK2={Announced:"ANNOUNCEMENT",Approval:"APPROVAL",FID:"FID",Discovery:"DISCOVERY","First production":"FIRST PRODUCTION",Commissioning:"COMMISSIONING",
