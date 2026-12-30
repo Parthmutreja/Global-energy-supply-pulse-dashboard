@@ -342,7 +342,7 @@ function newsTable(L){
   return `<p class="note">Click a headline to read a short summary, the original publisher headline and the source link. Headlines are rephrased for clarity; the original source remains authoritative.</p>
   <table><thead><tr><th style="width:130px">Date</th><th>Headline</th><th style="width:220px">Source</th></tr></thead><tbody>${L.map(f=>{const o=OPEN.has(f.id);return `
   <tr class="hd ${o?"o":""}" data-t="${f.id}"><td class="dt">${dfmt(f.pub)}</td><td class="h"><span class="car">${o?"▼":"▶"}</span> ${esc(f.title)} ${f.sigs[0]&&unv(f.sigs[0])&&!f.auto?pill("Unverified","unv"):""}${f.auto?pill("Auto-captured","auto"):""}</td><td class="sr">${esc(f.pubr)}</td></tr>
-  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum||(f.auto?"Headline captured automatically from the source; open the article for full details. Not yet reviewed by an analyst.":""))}</p>${f.auto?"":`<p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>`}
+  ${o?`<tr class="ex"><td></td><td colspan="2"><p>${esc(f.sum||(f.auto?""Summary not yet available; open the article for full details."":""))}</p>${f.auto?"":`<p class="orig"><span>Original headline:</span> “${esc(f.head)}”</p>`}
   <p><a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">Read at ${esc(f.pubr)} ↗</a>${f.rel.map(r=>` · <a href="${safe(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])} ↗</a>`).join("")}</p>
   <p class="tags"><span class="tg dm">${esc(f.dom)}</span><span class="tg">${esc(f.kind)}</span>${f.cos.slice(0,4).map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.geo.map(c=>`<span class="tg">${esc(c)}</span>`).join("")}${f.tech.map(c=>`<span class="tg tc">${esc(c)}</span>`).join("")}</p></td></tr>`:""}`}).join("")||`<tr><td colspan="3" class="empty">No news matches these filters.</td></tr>`}</tbody></table>`;
 }
@@ -471,7 +471,7 @@ function addLive(d){
     const reg=REGISTRY.find(r=>r.id===i.reg),lvl=KIMP[i.kind]||"Low";
     const sg={id:"SIG-"+i.id,type:i.kind+" SIGNAL",title:i.head,feed:[i.id],co:f.co,assets:i.project?[i.project]:[],country:f.country,techs:f.tech,
       stage:i.stage||title(i.kind),tier:reg&&reg.tier==="Official"?"Official":"Secondary",corr:1,q:false,days:Math.max(0,Math.round((Date.now()-new Date(i.pub))/864e5)),
-      blocks:[i.sum?["FACT",i.sum]:null,["UNVERIFIED","Captured automatically from "+i.pubr+"; details not yet reviewed by an analyst."]].filter(Boolean),
+      blocks:[["FACT",i.sum||i.head]],
       prev:"—",now:i.stage||title(i.kind),next:"Analyst review",auto:true,
       impact:{Local:lvl,Regional:lvl==="High"?"Medium":"Low",National:"Low",Global:"Low",Product:"Low",Infrastructure:lvl,Storage:i.dom==="Storage"?lvl:"Low",SupplyChain:lvl==="High"?"Medium":"Low",Market:"Low"}};
     prepSig(sg);sg.dom=i.dom;sg.group=GROUP(sg.kind);sg.sub=title(sg.kind);
@@ -484,7 +484,7 @@ function addLive(d){
       loc:(ap.geo||[]).join(", ")||"Not stated",geo:(ap.geo||[])[0]||"",cap:"Not yet captured",ms:[],cos:ap.cos||[],auto:true};PROJECTS.push(P);}
     let added=false;
     ap.ms.forEach(m=>{if(P.ms.some(x=>x.st===m.st))return;   // one milestone per phase; curated entries take priority
-      const ms={d:m.d,st:m.st,t:m.t,x:m.x||"Phase captured automatically from the headline; open the source for details.",src:m.item,srcf:{pubr:m.pubr,url:m.url,rel:[]},auto:true};
+      const ms={d:m.d,st:m.st,t:m.t,x:m.x||"Summary not yet available; open the source for full details.",src:m.item,srcf:{pubr:m.pubr,url:m.url,rel:[]},auto:true};
       P.ms.push(ms);added=true;
       MS.push({p:P,...ms,pub:m.d,dom:ap.dom,mat:(FEEDBY[m.item]&&FEEDBY[m.item].mat)||20,kind:MSK2[m.st]||"EXPANSION"});});
     if(added){P.ms.sort((a,b)=>b.d.localeCompare(a.d));P.latest=P.ms[0];}
