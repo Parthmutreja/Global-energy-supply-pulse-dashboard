@@ -2,7 +2,7 @@
 Global Energy Supply Pulse - automatic news refresh.
 Runs on GitHub Actions every 30 minutes. Uses only the Python standard library.
 Reads every source in the dashboard's source registry, keeps relevant upstream /
-storage stories, removes duplicates, opens each new article to build a short summary
+storage stories, removes duplicates, opens each article to build a ~90-word summary
 and writes data/live_news.json.
 """
 import json, re, os, html, hashlib, datetime as dt
@@ -15,7 +15,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "live_news.json")
 KEEP_DAYS = 45          # stories older than this are dropped
 MAX_ITEMS = 400         # cap on stored stories
-SUMMARY_PER_RUN = 40    # max articles opened per run to build summaries (older items are back-filled over later runs)
+SUMMARY_WORDS = 90      # target summary length
+SUMMARY_MIN = 60        # summaries shorter than this are rebuilt from the article
+SUMMARY_VERSION = 2     # bump to rebuild every stored summary with new rules
+SUMMARY_PER_RUN = 50    # max articles opened per run (the rest are back-filled on later runs)
 SUMMARY_TRIES = 3       # give up on an article after this many failed attempts
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
@@ -84,7 +87,8 @@ SOURCES = [
 
 # ---------- relevance and classification rules ----------
 def rx(words): return re.compile(r"\b(" + "|".join(words) + r")\b", re.I)
-UP = rx(["discovery","discovers","first oil","first gas","starts production","production start","fpso","(?:oil|gas) development","offshore field","oil ?field","gas ?field","drilling","spud(?:ded)?","well","appraisal","exploration",
+UP = rx(["discovery","discovers","first oil","first gas","starts production","production start","fpso","(?:oil|gas) development",
+  "offshore field","oil ?field","gas ?field","drilling","spud(?:ded)?","well","appraisal","exploration",
   "licen[cs]e round",r"block \d+","upstream","shut[- ]in","tie-?back","subsea","platform","reservoir","barrels? (?:per|a) day","b/d","boe"])
 # words that say "a project milestone" but not whether it is upstream or storage; the source decides in that case
 GENERIC = rx(["fid","final investment decision","sanction(?:s|ed)?","start[s-]?up","project","development"])
@@ -95,6 +99,8 @@ ENERGY = rx(["oil","crude","gas","lng","lpg","fuel","diesel","gasoline","jet","p
 EXCLUDE = rx(["webinar","podcast","careers?","vacanc(?:y|ies)","job","cookie","privacy","subscribe","newsletter sign",
   "award(?:s|ed)? for (?:best|excellence)","sponsorship","charity","volunteer","annual general meeting","agm","dividend",
   "share buy-?back","quarterly results","financial results","trading update","conference","exhibition","event"])
+TEN = r"tender|bidding|invites? bids|call for bids|bid round|request for proposals?|\brfp\b|expressions? of interest|\beoi\b|pre-?qualification"
+OPENS = r"\bopens\b(?! (?:bidding|tender|bids|talks|consultation|office|new office|call))"
 KINDS = [
   ("INCIDENT", r"fire|explosion|leak|spill|incident|blast|accident"),
   ("OUTAGE", r"outage|shut[- ]?(?:in|down)|halt|suspend|force majeure|offline|disrupt"),
@@ -102,8 +108,8 @@ KINDS = [
   ("FID", r"\bfid\b|final investment decision|sanction"),
   ("DISCOVERY", r"discover"),
   ("FIRST PRODUCTION", r"first (?:oil|gas|production|cargo)|start[s-]? ?up|starts production|begins production|production start"),
-  ("TENDER", r"tender|bidding|invites? bids|call for bids|bid round|request for proposals?|\brfp\b|expressions? of interest|\beoi\b|pre-?qualification"),
-  ("COMMISSIONING", r"commission|inaugurat|\bopens\b(?! (?:bidding|tender|bids|talks|consultation|office|new office|call))|completes|completion|operational"),
+  ("TENDER", TEN),
+  ("COMMISSIONING", r"commission|inaugurat|" + OPENS + r"|completes|completion|operational"),
   ("OWNERSHIP CHANGE", r"acqui|buy|sell|sale|stake|merger|takeover|divest"),
   ("APPROVAL", r"approv|permit|consent|licen[cs]e (?:granted|award)"),
   ("EXPANSION", r"expan|new tank|construction|build|contract|award|invest|capacity"),
@@ -112,8 +118,8 @@ KINDS = [
 
 # ---------- project phases (milestones) ----------
 STAGES = [("First production", r"first (?:oil|gas|production|cargo|lng)|starts? production|begins production|production (?:start|begins)|start[s-]? ?up|on ?stream"),
-  ("Tender", r"tender|bidding|invites? bids|call for bids|bid round|request for proposals?|\brfp\b|expressions? of interest|\beoi\b|pre-?qualification"),
-  ("Commissioning", r"commission|inaugurat|completes|completed|completion|now operational|enters? (?:commercial )?operation|\bopens\b(?! (?:bidding|tender|bids|talks|consultation|office|new office|call))"),
+  ("Tender", TEN),
+  ("Commissioning", r"commission|inaugurat|completes|completed|completion|now operational|enters? (?:commercial )?operation|" + OPENS),
   ("FID", r"\bfid\b|final investment decision|sanction"),
   ("Discovery", r"discover"),
   ("Construction", r"construction (?:start|begin|under ?way|work)|begins? construction|starts? construction|groundbreaking|breaks? ground|steel[- ]cut|keel|spud|drilling (?:start|begin)|(?:begins?|starts?) drilling|installation"),
@@ -131,21 +137,22 @@ TECHS = [("LNG", r"\blng\b|liquefied natural gas|regasification|fsru|flng"),
   ("Refined products", r"diesel|gasoline|petrol|jet fuel|kerosene|fuel oil|refined products|marine gas ?oil|bunker|aviation fuel|naphtha|\blpg\b"),
   ("Chemicals, ammonia & biofuels", r"ammonia|methanol|chemical|biofuel|\bsaf\b|\bhvo\b|ethanol|hydrogen|renewable fuel")]
 COUNTRIES = ["Algeria","Angola","Argentina","Australia","Azerbaijan","Bahrain","Bangladesh","Belgium","Brazil","Brunei","Canada","Chile",
- "China","Colombia","Croatia","Cyprus","Denmark","Ecuador","Egypt","Estonia","Finland","France","Gabon","Germany","Ghana","Greece",
+ "China","Colombia","Croatia","Cuba","Cyprus","Denmark","Ecuador","Egypt","Estonia","Finland","France","Gabon","Germany","Ghana","Greece",
  "Guyana","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Japan","Kazakhstan","Kenya","Kuwait","Libya",
  "Lithuania","Malaysia","Malta","Mexico","Morocco","Mozambique","Namibia","Netherlands","New Zealand","Nigeria","Norway","Oman",
- "Pakistan","Panama","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Saudi Arabia","Senegal","Singapore",
+ "Pakistan","Panama","Papua New Guinea","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Saudi Arabia","Senegal","Singapore",
  "South Africa","South Korea","Spain","Sri Lanka","Suriname","Sweden","Tanzania","Thailand","Trinidad and Tobago","Tunisia","Turkey",
  "Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Venezuela","Vietnam"]
 ALIASES = {"UAE":"United Arab Emirates","Fujairah":"United Arab Emirates","Abu Dhabi":"United Arab Emirates","UK":"United Kingdom",
  "North Sea":"United Kingdom","US":"United States","U.S.":"United States","USA":"United States","Gulf of Mexico":"United States",
  "Texas":"United States","Louisiana":"United States","Korea":"South Korea","Rotterdam":"Netherlands","Antwerp":"Belgium",
- "Hamburg":"Germany","Korea's":"South Korea","Vaca Muerta":"Argentina","Johor":"Malaysia","Bohai":"China"}
+ "Hamburg":"Germany","Korea's":"South Korea","Vaca Muerta":"Argentina","Johor":"Malaysia","Bohai":"China","Philippine":"Philippines",
+ "Papua":"Papua New Guinea","Buzios":"Brazil","Búzios":"Brazil","Canadian":"Canada","Dutch":"Netherlands"}
 COMPANIES = ["Vopak","VTTI","Advario","Exolum","Stolthaven","LBC Tank Terminals","Chane","HES International","DIALOG","Evos","Oiltanking",
  "Odfjell","Koole","Equinor","Shell","bp","BP","TotalEnergies","Chevron","ExxonMobil","Eni","PETRONAS","Petronas","ADNOC","Aramco",
  "Petrobras","CNOOC","Woodside","Aker BP","ConocoPhillips","Repsol","Galp","Santos","Inpex","QatarEnergy","Sinopec","PetroChina",
  "ONGC","Pemex","Ecopetrol","YPF","Harbour Energy","Var Energi","OMV","Wintershall Dea","Tullow","Kosmos","Hess","Occidental",
- "Enbridge","Kinder Morgan","Cheniere","Venture Global","Sempra","POSCO","Adani","Indian Oil","PTTEP","Valeura","Staatsolie"]
+ "Enbridge","Kinder Morgan","Cheniere","Venture Global","Sempra","POSCO","Adani","Indian Oil","PTTEP","Valeura","Staatsolie","AltaGas","PNOC"]
 STOP = {"New","The","Its","Major","First","Second","Final","Global","Offshore","Onshore","Oil","Gas","Crude","Energy","Storage","Expansion",
   "Equinor","Shell","BP","bp","TotalEnergies","Chevron","ExxonMobil","Exxonmobil","Eni","PETRONAS","Petronas","ADNOC","Aramco","Petrobras","CNOOC","Woodside","Vopak",
   "Takes","Approves","Starts","Begins","Signs","Awards","Completes","Commissions","Inaugurates","Announces","Reaches","Launches","Plans","Opens","Their","Former",
@@ -175,6 +182,7 @@ def norm_url(u):
     return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower().replace("www.",""), p.path.rstrip("/"), q, ""))
 def norm_title(t): return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
 def clean(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+def words(s): return len(re.findall(r"\S+", s or ""))
 
 def fetch(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -184,13 +192,14 @@ def fetch(url, timeout=25):
         cs = r.headers.get_content_charset() or "utf-8"
         return raw.decode(cs, "replace"), r.geturl()
 
+MON = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"]
 MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec"
 TEXT_DATE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(" + MONTHS + r")[a-z]*\.?,?\s+(20\d\d)\b|\b(" + MONTHS + r")[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d)\b", re.I)
 def text_date(s):
     m = TEXT_DATE.search(s or "")
     if not m: return None
     d, mo, y = (m[1], m[2], m[3]) if m[1] else (m[5], m[4], m[6])
-    try: return dt.date(int(y), ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].index(mo[:3].lower()) + 1, int(d))
+    try: return dt.date(int(y), MON.index(mo[:3].lower()) + 1, int(d))
     except ValueError: return None
 
 def parse_date(s):
@@ -227,10 +236,10 @@ def parse_feed(text):
                     if c.tag.split("}")[-1] == n: return c
             return None
         t = g("title"); l = g("link"); d = g("pubDate", "published", "updated", "date")
-        s = g("description", "summary", "content")
+        s = g("encoded", "content", "description", "summary")
         link = (l.get("href") or l.text) if l is not None else ""
         out.append({"title": clean(t.text if t is not None else ""), "url": (link or "").strip(),
-                    "date": parse_date(d.text if d is not None else ""), "summary": clean(s.text if s is not None else "")[:600]})
+                    "date": parse_date(d.text if d is not None else ""), "summary": clean(s.text if s is not None else "")[:3000]})
     return out
 
 class LinkParser(HTMLParser):
@@ -278,9 +287,9 @@ def parse_html(text, base):
         out.append({"title": title, "url": u, "date": (parse_date(dm[1]) if dm else None) or td or date_from_url(u), "summary": ""})
     return out, [urllib.parse.urljoin(base, f) for f in p.feeds]
 
-# ---------- article summary: open the article and take its description or opening paragraphs ----------
+# ---------- article summary (~90 words): article description + opening paragraphs, cut at a sentence end ----------
 class ArticleParser(HTMLParser):
-    SKIP = {"script", "style", "nav", "footer", "header", "aside", "form", "noscript", "figcaption", "button"}
+    SKIP = {"script", "style", "nav", "footer", "header", "aside", "form", "noscript", "figcaption", "button", "figure"}
     def __init__(self):
         super().__init__(); self.meta = {}; self.paras = []; self._p = None; self.skip = 0; self.ld = []; self._ld = None; self.times = []
     def handle_starttag(self, tag, a):
@@ -291,23 +300,37 @@ class ArticleParser(HTMLParser):
         if tag == "script" and (a.get("type") or "").lower() == "application/ld+json": self._ld = []
         if tag == "time" and a.get("datetime"): self.times.append(a["datetime"])
         if tag in self.SKIP: self.skip += 1
-        if tag == "p" and not self.skip: self._p = []
+        if tag in ("p", "li") and not self.skip and self._p is None: self._p = []
+        if tag == "br" and self._p is not None: self._p.append(" ")
     def handle_endtag(self, tag):
         if tag == "script" and self._ld is not None: self.ld.append("".join(self._ld)); self._ld = None
         if tag in self.SKIP and self.skip: self.skip -= 1
-        if tag == "p" and self._p is not None:
+        if tag in ("p", "li") and self._p is not None:
             t = clean(" ".join(self._p)); self._p = None
             if t: self.paras.append(t)
     def handle_data(self, d):
         if self._ld is not None: self._ld.append(d)
         if self._p is not None: self._p.append(d)
 
-BOILER = re.compile(r"cookie|javascript|subscribe|sign up|log ?in|register|all rights reserved|©|privacy|newsletter|share this|follow us|click here|image:|photo:|credit:", re.I)
-def trim(text, limit=480):
-    text = re.sub(r"\s+", " ", text).strip()
-    if len(text) <= limit: return text
-    cut = text[:limit]; end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
-    return (cut[:end + 1] if end > 120 else cut.rsplit(" ", 1)[0] + "…").strip()
+BOILER = re.compile(r"cookie|javascript|subscribe|sign up|log ?in\b|register|all rights reserved|©|privacy|newsletter|share this|follow us|"
+                    r"click here|image:|photo:|credit:|read more|related articles?|advertis|terms of use|download the|contact us|"
+                    r"you (?:have|need|must)|this article|premium|paywall|already a (?:member|subscriber)", re.I)
+SENT = re.compile(r"(?<=[.!?])[\"”’)]?\s+(?=[A-Z0-9“\"(])")
+
+def to_words(parts, target=SUMMARY_WORDS):
+    """Join text pieces sentence by sentence until ~target words; never cut mid-sentence unless one sentence is very long."""
+    out, n, seen = [], 0, set()
+    for part in parts:
+        for s in SENT.split(part):
+            s = s.strip(); key = norm_title(s)[:80]
+            if len(s) < 25 or key in seen or BOILER.search(s): continue
+            seen.add(key); w = words(s)
+            if n and n + w > target + 20: return " ".join(out)
+            out.append(s); n += w
+            if n >= target - 10: return " ".join(out)
+    text = " ".join(out)
+    if n > target + 30: text = " ".join(text.split()[:target]).rstrip(",;:") + "…"
+    return text
 
 def summarise(url, headline):
     text, _ = fetch(url, timeout=12)
@@ -318,14 +341,12 @@ def summarise(url, headline):
     for k in ("og:description", "description", "twitter:description"):
         v = clean(p.meta.get(k, ""))
         if len(v) >= 60 and norm_title(v) != norm_title(headline) and not BOILER.search(v[:60]): desc = v; break
-    paras = [x for x in p.paras if len(x) >= 70 and not BOILER.search(x) and norm_title(x) != norm_title(headline)]
-    body = ""
-    for x in paras:                              # opening paragraphs of the article
-        if desc and (x in desc or desc[:80] in x): continue
-        body = (body + " " + x).strip()
-        if len(body) >= 260: break
-    summary = trim(desc if len(desc) >= 160 or not body else (desc + " " + body if desc else body))
-    # publication date from the article page
+    body = [x for x in p.paras if words(x) >= 12 and not BOILER.search(x[:120]) and norm_title(x) != norm_title(headline)]
+    if not body:                                     # some sites keep the article text only in structured data
+        for block in p.ld:
+            m = re.search(r'"articleBody"\s*:\s*"((?:[^"\\]|\\.)+)"', block)
+            if m: body = [clean(m[1].encode().decode("unicode_escape", "ignore"))]; break
+    summary = to_words(body) if sum(words(x) for x in body) >= 70 else to_words(([desc] if desc else []) + body)
     pub = None
     for k in ("article:published_time", "datepublished", "date", "dc.date", "og:published_time", "publish-date", "pubdate"):
         pub = pub or parse_date(p.meta.get(k, ""))
@@ -381,16 +402,20 @@ def add_milestone(projects, it):
     p["ms"].sort(key=lambda m: m["d"])
 
 def enrich(items, projects, today):
-    """Open articles that have no summary yet; add the summary and, if the listing had no date, the article's own date."""
-    todo = [i for i in items.values() if len(i.get("sum", "")) < 80 and i.get("tries", 0) < SUMMARY_TRIES]
+    """Open articles whose summary is missing or too short; build a ~90-word summary and pick up the article's own date."""
+    for i in items.values():
+        if i.get("sv", 0) < SUMMARY_VERSION and words(i.get("sum", "")) < SUMMARY_MIN: i["tries"] = 0; i["sv"] = SUMMARY_VERSION
+        if "sv" not in i: i["sv"] = SUMMARY_VERSION
+    todo = [i for i in items.values() if words(i.get("sum", "")) < SUMMARY_MIN and i.get("tries", 0) < SUMMARY_TRIES]
     todo.sort(key=lambda i: i["pub"], reverse=True)
     done = 0
     for it in todo[:SUMMARY_PER_RUN]:
         try:
             s, pub = summarise(it["url"], it["head"])
-            if s and len(s) > len(it.get("sum", "")): it["sum"] = s; done += 1
+            if s and words(s) > words(it.get("sum", "")):
+                it["sum"] = s; done += 1
             if pub and not it.get("dated") and pub <= today: it["pub"] = pub.isoformat(); it["dated"] = True
-            it["tries"] = SUMMARY_TRIES if s else it.get("tries", 0) + 1
+            it["tries"] = SUMMARY_TRIES if words(it.get("sum", "")) >= SUMMARY_MIN else it.get("tries", 0) + 1
         except Exception:
             it["tries"] = it.get("tries", 0) + 1
         for p in projects.values():               # keep milestone text and dates in step with the article
@@ -427,9 +452,10 @@ def main():
                 key, nt = norm_url(c["url"]), norm_title(c["title"])
                 if key in items or nt in titles: continue
                 items[key] = {"id": "A" + hashlib.md5(key.encode()).hexdigest()[:10], "pub": d.isoformat(),
-                              "dated": bool(c["date"]), "head": c["title"], "sum": c["summary"], "url": c["url"],
-                              "pubr": c["pubr"], "reg": c["src"], "dom": c["dom"], "kind": c["kind"], "techs": c["techs"],
-                              "geo": c["geo"], "cos": c["cos"], "project": c["project"], "stage": c["stage"], "seen": now.isoformat(timespec="minutes")}
+                              "dated": bool(c["date"]), "head": c["title"], "sum": to_words([c["summary"]]) if c["summary"] else "",
+                              "url": c["url"], "pubr": c["pubr"], "reg": c["src"], "dom": c["dom"], "kind": c["kind"], "techs": c["techs"],
+                              "geo": c["geo"], "cos": c["cos"], "project": c["project"], "stage": c["stage"], "sv": SUMMARY_VERSION,
+                              "seen": now.isoformat(timespec="minutes")}
                 titles.add(nt); added += 1
                 if c["project"] and c["stage"]: add_milestone(projects, items[key])
             status.append({"id": src[0], "name": src[1], "ok": True, "links": len(raw), "added": added})
@@ -447,8 +473,9 @@ def main():
     json.dump({"updated": now.isoformat(timespec="minutes"), "items": keep[:MAX_ITEMS], "projects": plist, "sources": status},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ok = sum(s["ok"] for s in status)
+    short = sum(1 for i in keep if words(i.get("sum", "")) < SUMMARY_MIN)
     print(f"Sources reachable: {ok}/{len(status)} | new stories: {sum(s.get('added',0) for s in status)} | stored: {len(keep[:MAX_ITEMS])}")
-    print(f"Summaries added this run: {summ} (articles still without a summary before this run: {pending})")
+    print(f"Summaries built this run: {summ} | stories still without a full summary: {short} (queued before run: {pending})")
     for s in status:
         print(("OK  " if s["ok"] else "FAIL"), s["id"], s["name"], s.get("added", s.get("error", "")))
 
