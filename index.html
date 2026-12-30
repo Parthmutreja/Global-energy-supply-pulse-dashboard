@@ -9,7 +9,7 @@ a{color:#17324D}a:hover{color:#147D83}
 .srow{display:flex;gap:12px}.srch{flex:1;display:flex;align-items:center;gap:10px;background:#f1eff5;border:1px solid #e6e2ee;border-radius:10px;padding:0 16px}
 .srch input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;padding:14px 0;outline:none;color:#2b2540}
 .btn{background:#f1eff5;border:1px solid #e6e2ee;border-radius:10px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer;color:#2b2540}.btn:hover{background:#e8e4f0}
-.flt{display:grid;grid-template-columns:repeat(5,1fr) 1.7fr;gap:14px;margin-top:16px}
+.flt{display:grid;grid-template-columns:repeat(6,1fr) 1.7fr;gap:14px;margin-top:16px}
 .fl .lb{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;margin-bottom:6px}
 .rs{font-size:12px;color:#b7b0c4;cursor:pointer;font-weight:400}.rs.act{color:#d6105a}
 select,input[type=date]{width:100%;padding:11px 12px;border:1px solid #e2dee9;border-radius:8px;font:inherit;background:#fff;color:#2b2540}
@@ -84,6 +84,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
    <div class="fl"><div class="lb">Company <span class="rs" data-rs="co">✕ Reset</span></div><select id="co"></select></div>
    <div class="fl"><div class="lb">Signal Type <span class="rs" data-rs="stype">✕ Reset</span></div><select id="stype"></select></div>
    <div class="fl"><div class="lb">Asset <span class="rs" data-rs="asset">✕ Reset</span></div><select id="asset"></select></div>
+   <div class="fl"><div class="lb">Region <span class="rs" data-rs="reg">✕ Reset</span></div><select id="reg"></select></div>
    <div class="fl"><div class="lb">Geography <span class="rs" data-rs="geo">✕ Reset</span></div><select id="geo"></select></div>
    <div class="fl"><div class="lb">Commodities <span class="rs" data-rs="tech">✕ Reset</span></div><select id="tech"></select></div>
    <div class="fl"><div class="lb">News Publication Date <span class="rs" data-rs="date">✕ Reset</span></div><div class="dr"><span>From</span><input type="date" id="from"><span>To</span><input type="date" id="to"></div></div>
@@ -497,8 +498,8 @@ function addLive(d){
   opts("co",ALL.co,"All companies");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
   SRCST=Object.fromEntries((d.sources||[]).map(x=>[x.id,x]));srcTable();
 }
-const fmtUpd=iso=>new Date(iso).toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-async function loadLive(){
+const fmtUpd=iso=>new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" IST";
+ async function loadLive(){
   for(const u of LIVE_URLS){
     try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)continue;const d=await r.json();
       if(d.updated!==LIVE_UPD){LIVE_UPD=d.updated;addLive(d);render();}
@@ -507,6 +508,40 @@ async function loadLive(){
   if(!LIVE_UPD)$("#updt").textContent="Updated · 01 Dec 2026 (live feed not available yet)";
 }
 let NX=Date.now()+30*60e3;const tick=()=>{let l=NX-Date.now();if(l<=0){NX=Date.now()+30*60e3;l=30*60e3;loadLive()}$("#nr").textContent=Math.ceil(l/6e4)+" min"};tick();setInterval(tick,15000);
+srcTable();render();hash();loadLive();
+// ---------- Region filter: each country belongs to one region; multi-region or no-country stories are also tagged Global ----------
+const REGIONS={
+"ANZ":["Australia","New Zealand","Papua New Guinea"],
+"Canada":["Canada"],
+"Caribbean":["Aruba","Cuba","Curacao","Dominican Republic","Jamaica","Martinique","Nicaragua","Puerto Rico","Trinidad Tobago","US Virgin Islands"],
+"Central America":["Costa Rica","El Salvador","Guatemala","Mexico","Panama"],
+"China":["China"],
+"East Africa":["Djibouti","Ethiopia","Kenya","Madagascar","Mozambique","Somalia","South Sudan","Sudan","Uganda","Zambia","Zimbabwe","Tanzania"],
+"FSU":["Armenia","Azerbaijan","Kazakhstan","Kyrgyzstan","Tajikistan","Turkmenistan","Uzbekistan"],
+"India":["India"],
+"JKT":["Japan","South Korea","Taiwan"],
+"Med":["Albania","Algeria","Bosnia","Bulgaria","Croatia","Egypt","Georgia","Greece","Hungary","Israel","Italy","Lebanon","Libya","Macedonia","Morocco","Portugal","Romania","Serbia","Spain","Syria","Tunisia","Turkey","Ukraine","Cyprus","Malta"],
+"Middle East":["Bahrain","Iran","Iraq","Jordan","Kuwait","Oman","Qatar","Saudi Arabia","United Arab Emirates","Yemen"],
+"North East Asia":["Mongolia","North Korea"],
+"NWE":["Austria","Belarus","Belgium","Czech Republic","Denmark","Estonia","Finland","France","Germany","Ireland","Lithuania","Netherlands","Norway","Poland","Slovakia","Sweden","Switzerland","United Kingdom"],
+"Russia":["Russia"],
+"South America":["Argentina","Bolivia","Brazil","Chile","Colombia","Ecuador","Paraguay","Peru","Suriname","Uruguay","Venezuela","Guyana"],
+"South Asia":["Bangladesh","Pakistan","Sri Lanka"],
+"South East Asia":["Brunei","Cambodia","East Timor","Indonesia","Laos","Malaysia","Myanmar","Philippines","Singapore","Thailand","Vietnam"],
+"Southern Africa":["South Africa","Namibia"],
+"United States":["United States"],
+"West Africa":["Angola","Cameroon","Chad","Congo Brazzaville","Congo DRC","Gabon","Ghana","Guinea","Ivory Coast","Liberia","Mauritania","Niger","Nigeria","Senegal","Sierra Leone"]};
+const RALIAS={"Trinidad and Tobago":"Trinidad Tobago","Bosnia and Herzegovina":"Bosnia","North Macedonia":"Macedonia","Czechia":"Czech Republic","Republic of the Congo":"Congo Brazzaville",
+ "Democratic Republic of the Congo":"Congo DRC","DR Congo":"Congo DRC","Timor-Leste":"East Timor","Côte d'Ivoire":"Ivory Coast","Cote d'Ivoire":"Ivory Coast","Türkiye":"Turkey",
+ "UAE":"United Arab Emirates","UK":"United Kingdom","US":"United States","USA":"United States","Korea":"South Korea","Curaçao":"Curacao"};
+const C2R={};for(const r in REGIONS)for(const c of REGIONS[r])C2R[c]=r;
+const regionsOf=geo=>{const g=(geo||[]).map(x=>String(x||"").trim()).filter(Boolean);const rs=[...new Set(g.map(c=>C2R[RALIAS[c]||c]).filter(Boolean))];
+  if(!g.length||g.includes("Global")||rs.length>1)rs.push("Global");return rs;};
+const _match=match;
+match=function(cos,assets,geo,techs,date,text,dom,kind){if(F.reg&&!regionsOf(geo).includes(F.reg))return false;return _match(cos,assets,geo,techs,date,text,dom,kind);};
+opts("reg",["Global",...Object.keys(REGIONS)],"All regions");
+$("#reg").onchange=e=>{F.reg=e.target.value;render()};
+const _render=render;render=function(){_render();$("#reg").value=F.reg||"";};
 srcTable();render();hash();loadLive();
 </script>
 </body></html>
