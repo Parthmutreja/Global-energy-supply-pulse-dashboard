@@ -296,7 +296,7 @@ function prepSig(s){
   s.dom=DOM[s.id.charAt(4)];
 }
 SIGNALS.forEach(prepSig);
-const GROUP=k=>/OUTAGE|INCIDENT|CONSTRAINT/.test(k)?"Supply Disruptions":/FID|FIRST PRODUCTION|EXECUTION|DISCOVERY|ANNOUNCEMENT|APPROVAL/.test(k)?"Upstream Project Pipeline":/COMMISSIONING|EXPANSION/.test(k)?"Storage Build-Out":"Ownership & Market";
+const GROUP=k=>/OUTAGE|INCIDENT|CONSTRAINT/.test(k)?"Supply Disruptions":/FID|FIRST PRODUCTION|EXECUTION|DISCOVERY|ANNOUNCEMENT|APPROVAL|TENDER/.test(k)?"Upstream Project Pipeline":/COMMISSIONING|EXPANSION/.test(k)?"Storage Build-Out":"Ownership & Market";
 const GC={"Supply Disruptions":"g1","Upstream Project Pipeline":"g2","Storage Build-Out":"g3","Ownership & Market":"g4"};
 const title=t=>t.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace("Fid","FID");
 SIGNALS.forEach(s=>{s.group=GROUP(s.kind);s.sub=title(s.kind)});
