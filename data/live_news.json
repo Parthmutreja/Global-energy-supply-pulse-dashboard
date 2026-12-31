@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-31T03:17+00:00",
+ "updated": "2026-12-31T11:23+00:00",
  "items": [
+  {
+   "id": "Accba13bd96",
+   "pub": "2026-12-31",
+   "dated": true,
+   "head": "Jadestone delays FID for Vietnam offshore gas project",
+   "sum": "Jadestone Energy has pushed back its final investment decision (FID) target for the Nam Du & U Minh (NDUM) shallow-water gas project offshore Vietnam after securing high level political backing. NDUM lie in shallow waters of 50 to 60 metres in Vietnam's blocks 46/07 and 5, with the project's initial development phase aiming to exploit a best estimate resource of 180 billion cubic feet of gas. Production start-up from Nam Du was earlier planned for late 2028, with U Minh to follow in 2030.",
+   "url": "https://www.upstreamonline.com/field-development/jadestone-delays-fid-for-vietnam-offshore-gas-project/2-1-2094400",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Upstream",
+   "kind": "FID",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "Vietnam"
+   ],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2026-12-31T11:23+00:00",
+   "tries": 3
+  },
   {
    "id": "Ac1fc7ff4f3",
    "pub": "2026-12-30",
@@ -25,7 +49,7 @@
    "stage": null,
    "sv": 2,
    "seen": "2026-12-30T22:51+00:00",
-   "tries": 2
+   "tries": 3
   },
   {
    "id": "Aa372ea1e78",
@@ -2764,13 +2788,13 @@
    "id": "SRC-007",
    "name": "LBC Tank Terminals",
    "ok": false,
-   "error": "Remote end closed connection without response"
+   "error": "<urlopen error timed out>"
   },
   {
    "id": "SRC-008",
    "name": "Chane",
    "ok": false,
-   "error": "Remote end closed connection without response"
+   "error": "<urlopen error timed out>"
   },
   {
    "id": "SRC-009",
@@ -2950,8 +2974,8 @@
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 33,
-   "added": 0
+   "links": 30,
+   "added": 1
   },
   {
    "id": "UPS-002",
