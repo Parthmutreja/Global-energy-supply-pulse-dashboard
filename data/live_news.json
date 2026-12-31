@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-31T11:23+00:00",
+ "updated": "2026-12-31T18:55+00:00",
  "items": [
+  {
+   "id": "A89b203413e",
+   "pub": "2026-12-31",
+   "dated": true,
+   "head": "2 min read Wood selected for late-life services at Spirit Energy's Morecambe Hub Wood has been awarded a US$68 million contract by Spirit Energy to support the safe and reliable operation of its Morecambe Bay assets and the Barrow Gas Terminal, UK.",
+   "sum": "Wood has been awarded a US$68 million contract by Spirit Energy to support the safe and reliable operation of its Morecambe Bay assets and the Barrow Gas Terminal, UK. Over the next three years, Wood will provide operations and maintenance support, brownfield modifications, integrity management and delivery, as well as shutdown and turnaround services. The Morecambe Hub, one the largest gas fields in the UKCS, comprises three fields in the East Irish Sea - North Morecambe, South Morecambe and Rhyl - with produced gas processed at Barrow Gas Terminal.",
+   "url": "https://www.tanksterminals.com/terminals/31122026/wood-selected-for-late-life-services-at-spirit-energys-morecambe-hub/",
+   "pubr": "Tanks and Terminals",
+   "reg": "SRC-015",
+   "dom": "Cross-domain",
+   "kind": "OUTAGE",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United Kingdom",
+    "United States"
+   ],
+   "cos": [],
+   "project": "Spirit Energy's Morecambe hub",
+   "stage": "Contract award",
+   "sv": 2,
+   "seen": "2026-12-31T18:55+00:00",
+   "tries": 3
+  },
+  {
+   "id": "A7e3b3ec35b",
+   "pub": "2026-12-31",
+   "dated": true,
+   "head": "Subsea7 extends contract at gas field offshore Turkey",
+   "sum": "Subsea7 to continue providing subsea inspection, repair and maintenance services to Turkey's largest offshore gas development Norway’s Subsea7 has secured a one year contract extension for Turkey's flagship Sakarya development in the Black Sea. Sakarya holds 405 billion cubic metres of proven gas reserves and Turkey's largest-ever natural gas discovery. State run Turkish Petroleum (TPAO) holding a 100% stake in the block hosting the field, with Turkish Petroleum Offshore Technology Centre (TP-OTC) responsible for contract awards.",
+   "url": "https://www.upstreamonline.com/field-development/subsea7-extends-contract-at-gas-field-offshore-turkey/2-1-2094423",
+   "pubr": "Upstream Online",
+   "reg": "UPS-001",
+   "dom": "Cross-domain",
+   "kind": "DISCOVERY",
+   "techs": [
+    "Natural gas",
+    "Refined products"
+   ],
+   "geo": [
+    "Norway",
+    "Turkey"
+   ],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2026-12-31T18:55+00:00",
+   "tries": 3
+  },
   {
    "id": "Accba13bd96",
    "pub": "2026-12-31",
@@ -2485,6 +2536,30 @@
  ],
  "projects": [
   {
+   "id": "spirit-energy-s-morecambe-hub",
+   "name": "Spirit Energy's Morecambe hub",
+   "geo": [
+    "United Kingdom",
+    "United States"
+   ],
+   "cos": [],
+   "techs": [
+    "Natural gas"
+   ],
+   "dom": "Storage",
+   "ms": [
+    {
+     "d": "2026-12-31",
+     "st": "Contract award",
+     "t": "2 min read Wood selected for late-life services at Spirit Energy's Morecambe Hub Wood has been awarded a US$68 million contract by Spirit Energy to support the safe and reliable operation of its Morecambe Bay assets and the Barrow Gas Terminal, UK.",
+     "x": "Wood has been awarded a US$68 million contract by Spirit Energy to support the safe and reliable operation of its Morecambe Bay assets and the Barrow Gas Terminal, UK. Over the next three years, Wood will provide operations and maintenance support, brownfield modifications, integrity management and delivery, as well as shutdown and turnaround services. The Morecambe Hub, one the largest gas fields in the UKCS, comprises three fields in the East Irish Sea - North Morecambe, South Morecambe and Rhyl - with produced gas processed at Barrow Gas Terminal.",
+     "url": "https://www.tanksterminals.com/terminals/31122026/wood-selected-for-late-life-services-at-spirit-energys-morecambe-hub/",
+     "pubr": "Tanks and Terminals",
+     "item": "A89b203413e"
+    }
+   ]
+  },
+  {
    "id": "amigo-lng-project",
    "name": "Amigo LNG project",
    "geo": [
@@ -2788,13 +2863,13 @@
    "id": "SRC-007",
    "name": "LBC Tank Terminals",
    "ok": false,
-   "error": "<urlopen error timed out>"
+   "error": "Remote end closed connection without response"
   },
   {
    "id": "SRC-008",
    "name": "Chane",
    "ok": false,
-   "error": "<urlopen error timed out>"
+   "error": "Remote end closed connection without response"
   },
   {
    "id": "SRC-009",
@@ -2843,7 +2918,7 @@
    "name": "Tanks and Terminals",
    "ok": true,
    "links": 11,
-   "added": 0
+   "added": 1
   },
   {
    "id": "SRC-016",
@@ -2946,8 +3021,9 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": false,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-032",
@@ -2974,7 +3050,7 @@
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 30,
+   "links": 29,
    "added": 1
   },
   {
@@ -3002,7 +3078,7 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 84,
+   "links": 82,
    "added": 2
   },
   {
@@ -3070,7 +3146,7 @@
    "id": "UPS-015",
    "name": "ADNOC",
    "ok": true,
-   "links": 0,
+   "links": 3,
    "added": 0
   },
   {
@@ -3134,9 +3210,8 @@
   {
    "id": "UPS-025",
    "name": "India PIB - Petroleum",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)>"
   }
  ]
 }
