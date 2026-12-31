@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:51+00:00",
+ "updated": "2026-12-31T03:17+00:00",
  "items": [
   {
    "id": "Ac1fc7ff4f3",
@@ -25,7 +25,7 @@
    "stage": null,
    "sv": 2,
    "seen": "2026-12-30T22:51+00:00",
-   "tries": 1
+   "tries": 2
   },
   {
    "id": "Aa372ea1e78",
@@ -2922,9 +2922,8 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
   },
   {
    "id": "SRC-032",
@@ -2952,7 +2951,7 @@
    "name": "Upstream Online",
    "ok": true,
    "links": 33,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-002",
@@ -3047,7 +3046,7 @@
    "id": "UPS-015",
    "name": "ADNOC",
    "ok": true,
-   "links": 3,
+   "links": 0,
    "added": 0
   },
   {
