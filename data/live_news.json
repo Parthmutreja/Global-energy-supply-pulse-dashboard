@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:55+00:00",
+ "updated": "2026-12-31T23:57+00:00",
  "items": [
   {
    "id": "A89b203413e",
@@ -2918,7 +2918,7 @@
    "name": "Tanks and Terminals",
    "ok": true,
    "links": 11,
-   "added": 1
+   "added": 0
   },
   {
    "id": "SRC-016",
@@ -3021,9 +3021,8 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
   },
   {
    "id": "SRC-032",
@@ -3051,7 +3050,7 @@
    "name": "Upstream Online",
    "ok": true,
    "links": 29,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-002",
@@ -3078,7 +3077,7 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 82,
+   "links": 84,
    "added": 2
   },
   {
@@ -3210,8 +3209,9 @@
   {
    "id": "UPS-025",
    "name": "India PIB - Petroleum",
-   "ok": false,
-   "error": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)>"
+   "ok": true,
+   "links": 0,
+   "added": 0
   }
  ]
 }
