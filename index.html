@@ -545,7 +545,7 @@ const _render=render;render=function(){_render();$("#reg").value=F.reg||"";};
 // ---------- Focus: crude oil and refined products only ----------
 const FOCUS=["Crude oil","Refined products"];
 const OIL_RX=/\b(crude|petroleum|diesel|gasoline|petrol|gasoil|jet fuel|kerosene|fuel oil|bunker fuel|naphtha|lpg|refiner(?:y|ies)|refining|refined products?|barrels?|b\/d|bpd|fpso|oil ?field|oil (?:storage|terminal|tanks?|products?|pipeline|production|output|exports?|imports?|cargo|spill|leak|discovery|well|reserves|stocks|inventor(?:y|ies)))\b/i;
-const isOil=(techs,text)=>(techs||[]).some(t=>FOCUS.includes(t))||OIL_RX.test(text||"");
+const isOil=(techs,text)=>{const s=String(text||"").replace(/crude oil|refined products?|natural gas|chemicals, ammonia & biofuels/gi," ");return OIL_RX.test(s)&&!/\b(navy|naval|submarine|warship|defen[cs]e|military)\b/i.test(s);};
 const _matchOil=match;
 match=function(cos,assets,geo,techs,date,text,dom,kind){return isOil(techs,text)&&_matchOil(cos,assets,geo,techs,date,text,dom,kind);};
 srcTable();render();hash();loadLive();
