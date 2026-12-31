@@ -85,7 +85,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
    <div class="fl"><div class="lb">Signal Type <span class="rs" data-rs="stype">✕ Reset</span></div><select id="stype"></select></div>
    <div class="fl"><div class="lb">Asset <span class="rs" data-rs="asset">✕ Reset</span></div><select id="asset"></select></div>
    <div class="fl"><div class="lb">Region <span class="rs" data-rs="reg">✕ Reset</span></div><select id="reg"></select></div>
-   <div class="fl"><div class="lb">Geography <span class="rs" data-rs="geo">✕ Reset</span></div><select id="geo"></select></div>
+   <div class="fl"><div class="lb">Country <span class="rs" data-rs="geo">✕ Reset</span></div><select id="geo"></select></div>
    <div class="fl"><div class="lb">Commodities <span class="rs" data-rs="tech">✕ Reset</span></div><select id="tech"></select></div>
    <div class="fl"><div class="lb">News Publication Date <span class="rs" data-rs="date">✕ Reset</span></div><div class="dr"><span>From</span><input type="date" id="from"><span>To</span><input type="date" id="to"></div></div>
   </div>
@@ -417,7 +417,7 @@ function render(){
   for(const k of ["co","stype","asset","geo","tech","kind","sort"])$("#"+k).value=F[k];$("#from").value=F.from;$("#to").value=F.to;
   document.querySelectorAll("[data-rs]").forEach(r=>{const k=r.dataset.rs;r.classList.toggle("act",k==="date"?(F.from!==DEF.from||F.to!==DEF.to):!!F[k])});
 }
-opts("co",ALL.co,"All companies");opts("stype",[...new Set(SIGNALS.map(s=>s.group))],"All signal types");opts("asset",ALL.asset,"All assets");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
+opts("co",ALL.co,"All companies");opts("stype",[...new Set(SIGNALS.map(s=>s.group))],"All signal types");opts("asset",ALL.asset,"All assets");opts("geo",ALL.geo,"All Countries");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
 for(const k of ["co","stype","asset","geo","tech","from","to","kind","sort"])$("#"+k).onchange=e=>{F[k]=e.target.value;render()};
 document.addEventListener("input",e=>{if(e.target.id==="pmFind"){PM.find=e.target.value;const p=e.target.selectionStart;render();const el=$("#pmFind");el.focus();el.setSelectionRange(p,p)}});
 $("#q").oninput=e=>{F.q=e.target.value.trim();render()};
@@ -495,7 +495,7 @@ function addLive(d){
   ALL.geo=[...new Set(ALL.geo.concat(FEED.flatMap(f=>f.geo)))].filter(g=>g&&g!=="Global").sort();
   ALL.tech=TECHS.filter(t=>SIGNALS.some(s=>s.techs.includes(t))||FEED.some(f=>f.tech.includes(t)));
   ALL.kind=[...new Set(ALL.kind.concat(FEED.map(f=>f.kind).filter(Boolean),MS.map(m=>m.kind)))].sort();
-  opts("co",ALL.co,"All companies");opts("geo",ALL.geo,"All geographies");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
+  opts("co",ALL.co,"All companies");opts("geo",ALL.geo,"All Countries");opts("tech",ALL.tech,"All commodities");opts("kind",ALL.kind,"All event types");
   SRCST=Object.fromEntries((d.sources||[]).map(x=>[x.id,x]));srcTable();
 }
 const fmtUpd=iso=>new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" IST";
