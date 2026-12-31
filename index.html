@@ -164,7 +164,7 @@ body.srcopen #srcShade,body.srcopen #srcModal{display:block}.smh2{display:flex;j
 ["UPS-025","India Press Information Bureau - Petroleum and Natural Gas","Government press service","Official","India","https://pib.gov.in/PressReleasePage.aspx?PRID=2216841&reg=6&lang=1","Every 60 min","B"]
 ].map(r=>({id:r[0],name:r[1],type:r[2],tier:r[3],region:r[4],url:r[5],freq:r[6],pri:r[7],domain:r[0].startsWith("UPS")?"Upstream":"Storage"}));
 // Commodity taxonomy used by every filter
-const TECHS=["Crude oil","Refined products","Natural gas","LNG","Chemicals, ammonia & biofuels"];
+const TECHS=["Crude oil","Refined products"];
 const FEED = [
 {id:"F01",pub:"2026-11-25",head:"Equinor updates 2026 production guidance following temporary shut-ins",pubr:"Equinor",url:"https://www.equinor.com/news/20261125-equinor-updates-2026-production-guidance",reg:"UPS-007",co:"Equinor",country:"Brazil / Norway",ev:"Outage / Guidance revision",rel:[["World Oil","https://www.worldoil.com/news/2026/11/26/equinor-cuts-2026-growth-guidance-to-3-after-bacalhau-visund-shut-ins/"],["OilPrice.com","https://oilprice.com/Company-News/Brazils-220000-Bpd-Bacalhau-Oil-Field-Hit-by-Major-Production-Outage.html"],["Yahoo Finance / Offshore Technology","https://finance.yahoo.com/news/equinor-cuts-2026-production-guidance-090217745.html"]]},
 {id:"F02",pub:"2026-11-26",head:"PETRONAS and Staatsolie Reach FID for Suriname’s First Offshore Gas Development",pubr:"PETRONAS",url:"https://www.petronas.com/media/media-releases/petronas-and-staatsolie-reach-fid-surinames-first-offshore-gas-development",reg:"UPS-014",co:"PETRONAS; Staatsolie",country:"Suriname",ev:"FID",rel:[["Rigzone","https://www.rigzone.com/news/petronas_greenlights_surinames_1st_offshore_gas_project-27-nov-2026-185181-article/"],["Yahoo Finance / Offshore Technology","https://finance.yahoo.com/energy/articles/petronas-staatsolie-approve-1-6bn-104549685.html"]]},
@@ -542,6 +542,12 @@ match=function(cos,assets,geo,techs,date,text,dom,kind){if(F.reg&&!regionsOf(geo
 opts("reg",["Global",...Object.keys(REGIONS)],"All regions");
 $("#reg").onchange=e=>{F.reg=e.target.value;render()};
 const _render=render;render=function(){_render();$("#reg").value=F.reg||"";};
+// ---------- Focus: crude oil and refined products only ----------
+const FOCUS=["Crude oil","Refined products"];
+const OIL_RX=/\b(crude|petroleum|diesel|gasoline|petrol|gasoil|jet fuel|kerosene|fuel oil|bunker fuel|naphtha|lpg|refiner(?:y|ies)|refining|refined products?|barrels?|b\/d|bpd|fpso|oil ?field|oil (?:storage|terminal|tanks?|products?|pipeline|production|output|exports?|imports?|cargo|spill|leak|discovery|well|reserves|stocks|inventor(?:y|ies)))\b/i;
+const isOil=(techs,text)=>(techs||[]).some(t=>FOCUS.includes(t))||OIL_RX.test(text||"");
+const _matchOil=match;
+match=function(cos,assets,geo,techs,date,text,dom,kind){return isOil(techs,text)&&_matchOil(cos,assets,geo,techs,date,text,dom,kind);};
 srcTable();render();hash();loadLive();
 </script>
 </body></html>
