@@ -1,6 +1,30 @@
 {
- "updated": "2027-01-01T05:33+00:00",
+ "updated": "2027-01-01T14:17+00:00",
  "items": [
+  {
+   "id": "A5d497bd5f8",
+   "pub": "2027-01-01",
+   "dated": true,
+   "head": "From the Wellhead to the Server Rack: How Upstream Oil and Gas Is Powering the Data Center Boom",
+   "sum": "Data centers appear to be popping up everywhere. Currently, data center tracking site DataCenterMap.com shows more than 5,000 of the centers across the US. This boom has made some in the public uneasy because these data centers are hungry—and thirsty. To feed these centers, power demand in 2025 was 31 GW, according to Goldman Sachs Commodities Research.The financial and research firm forecast that demand to swell to 66 GW in 2027. That’s more than five times the peak electricity demand of New York City.",
+   "url": "https://jpt.spe.org/from-the-wellhead-to-the-server-rack-how-upstream-oil-and-gas-is-powering-the-data-center-boom-restricted",
+   "pubr": "Journal of Petroleum Technology",
+   "reg": "UPS-005",
+   "dom": "Upstream",
+   "kind": "MARKET",
+   "techs": [
+    "Natural gas"
+   ],
+   "geo": [
+    "United States"
+   ],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2027-01-01T14:17+00:00",
+   "tries": 3
+  },
   {
    "id": "A89b203413e",
    "pub": "2026-12-31",
@@ -3077,7 +3101,7 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 84,
+   "links": 93,
    "added": 2
   },
   {
