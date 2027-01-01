@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:17+00:00",
+ "updated": "2027-01-01T21:25+00:00",
  "items": [
   {
    "id": "A5d497bd5f8",
@@ -2844,16 +2844,14 @@
   {
    "id": "SRC-001",
    "name": "Royal Vopak",
-   "ok": true,
-   "links": 12,
-   "added": 0
+   "ok": false,
+   "error": "<urlopen error timed out>"
   },
   {
    "id": "SRC-002",
    "name": "VTTI",
-   "ok": true,
-   "links": 6,
-   "added": 1
+   "ok": false,
+   "error": "<urlopen error [Errno 111] Connection refused>"
   },
   {
    "id": "SRC-003",
@@ -2886,14 +2884,16 @@
   {
    "id": "SRC-007",
    "name": "LBC Tank Terminals",
-   "ok": false,
-   "error": "Remote end closed connection without response"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-008",
    "name": "Chane",
-   "ok": false,
-   "error": "Remote end closed connection without response"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-009",
@@ -3045,8 +3045,9 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": false,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-032",
@@ -3066,7 +3067,7 @@
    "id": "SRC-034",
    "name": "ICIS News",
    "ok": true,
-   "links": 8,
+   "links": 0,
    "added": 0
   },
   {
@@ -3102,7 +3103,7 @@
    "name": "Journal of Petroleum Technology",
    "ok": true,
    "links": 93,
-   "added": 2
+   "added": 1
   },
   {
    "id": "UPS-006",
@@ -3154,9 +3155,8 @@
   {
    "id": "UPS-013",
    "name": "Eni",
-   "ok": true,
-   "links": 1,
-   "added": 0
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
   },
   {
    "id": "UPS-014",
@@ -3221,8 +3221,9 @@
   {
    "id": "UPS-023",
    "name": "C-NLOER",
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "UPS-024",
