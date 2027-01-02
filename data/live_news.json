@@ -1,6 +1,33 @@
 {
- "updated": "2027-01-01T21:25+00:00",
+ "updated": "2027-01-02T02:06+00:00",
  "items": [
+  {
+   "id": "A6ae10f0c2a",
+   "pub": "2027-01-02",
+   "dated": true,
+   "head": "Race starts for new FPSO offshore Indonesia field development 02.01.2027 Exclusive",
+   "sum": "Indonesia’s upstream regulator, SKK Migas in 2025, approved a $1.54 billion plan of development (POD) for the Anambas gas field in the Natuna Sea Kuwait Foreign Petroleum Exploration Company (Kufpec) has launched the process to secure secure a floating production, storage and offloading vessel for its Anambas gas field development offshore Indonesia. Kufpec is planning a phased development to exploit the field's gas and condensate potential, with start-up envisaged in 2028 at an estimated production rate of 55 million cubic feet per day of gas.",
+   "url": "https://www.upstreamonline.com/field-development/race-starts-for-new-fpso-offshore-indonesia/2-1-2094111",
+   "pubr": "Upstream Online",
+   "reg": "UPS-002",
+   "dom": "Cross-domain",
+   "kind": "FIRST PRODUCTION",
+   "techs": [
+    "Natural gas",
+    "Crude oil",
+    "Refined products"
+   ],
+   "geo": [
+    "Indonesia",
+    "Kuwait"
+   ],
+   "cos": [],
+   "project": null,
+   "stage": null,
+   "sv": 2,
+   "seen": "2027-01-02T02:06+00:00",
+   "tries": 3
+  },
   {
    "id": "A5d497bd5f8",
    "pub": "2027-01-01",
@@ -2509,53 +2536,6 @@
    "seen": "2026-12-29T13:58+00:00",
    "tries": 3,
    "sv": 2
-  },
-  {
-   "id": "A8593641b69",
-   "pub": "2026-11-17",
-   "dated": true,
-   "head": "Delfin LNG seeks sixth FERC extension, pushing deadline to 2030",
-   "sum": "Delfin LNG has asked the Federal Energy Regulatory Commission (FERC) for another 3 years to complete its onshore gas infrastructure in Cameron Parish, La., pushing the deadline to Sept. Delfin Midstream Inc. is developing a floating LNG export plant about 40 miles offshore, with planned capacity of 13.2 million tonnes/year (tpy) from three floating liquefaction vessels. The company reached a $5 billion final investment decision in June 2026 for its first 4.4-million tpy vessel, backed by investors including Global Infrastructure Partners/BlackRock, Mitsui OSK Lines, and Vitol .",
-   "url": "https://www.ogj.com/general-interest/government/news/55419522/delfin-lng-seeks-sixth-ferc-extension-pushing-deadline-to-2030",
-   "pubr": "Oil & Gas Journal",
-   "reg": "SRC-033",
-   "dom": "Storage",
-   "kind": "FID",
-   "techs": [
-    "LNG",
-    "Natural gas"
-   ],
-   "geo": [],
-   "cos": [],
-   "project": "Delfin LNG",
-   "stage": "Approval",
-   "sv": 2,
-   "seen": "2026-12-30T09:40+00:00",
-   "tries": 3
-  },
-  {
-   "id": "Afe27e094c6",
-   "pub": "2026-11-17",
-   "dated": true,
-   "head": "ExxonMobil’s Uaru Project Reaches First Oil",
-   "sum": "ExxonMobil has brought its Uaru project offshore Guyana online, less than a week after reaching final investment decision (FID) on the Longtail development in the same block. The supermajor announced on 16 November production had begun flowing from the Uaru field in its Stabroek Block offshore Guyana to the Errea Wittu floating production, storage, and offloading (FPSO) vessel. Uaru is ExxonMobil’s fifth development to begin production offshore Guyana and brings the operator’s installed production capacity there to 1.1 million BOPD.",
-   "url": "https://jpt.spe.org/exxonmobils-uaru-project-reaches-first-oil",
-   "pubr": "Journal of Petroleum Technology",
-   "reg": "UPS-005",
-   "dom": "Cross-domain",
-   "kind": "FID",
-   "techs": [
-    "Crude oil"
-   ],
-   "geo": [
-    "Guyana"
-   ],
-   "cos": [
-    "ExxonMobil"
-   ],
-   "seen": "2026-12-29T13:58+00:00",
-   "tries": 3,
-   "sv": 2
   }
  ],
  "projects": [
@@ -2844,14 +2824,16 @@
   {
    "id": "SRC-001",
    "name": "Royal Vopak",
-   "ok": false,
-   "error": "<urlopen error timed out>"
+   "ok": true,
+   "links": 12,
+   "added": 0
   },
   {
    "id": "SRC-002",
    "name": "VTTI",
-   "ok": false,
-   "error": "<urlopen error [Errno 111] Connection refused>"
+   "ok": true,
+   "links": 6,
+   "added": 1
   },
   {
    "id": "SRC-003",
@@ -2884,16 +2866,14 @@
   {
    "id": "SRC-007",
    "name": "LBC Tank Terminals",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "Remote end closed connection without response"
   },
   {
    "id": "SRC-008",
    "name": "Chane",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "Remote end closed connection without response"
   },
   {
    "id": "SRC-009",
@@ -3045,9 +3025,8 @@
   {
    "id": "SRC-031",
    "name": "Bursa Malaysia",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
   },
   {
    "id": "SRC-032",
@@ -3067,7 +3046,7 @@
    "id": "SRC-034",
    "name": "ICIS News",
    "ok": true,
-   "links": 0,
+   "links": 8,
    "added": 0
   },
   {
@@ -3082,7 +3061,7 @@
    "name": "Upstream Online",
    "ok": true,
    "links": 18,
-   "added": 0
+   "added": 1
   },
   {
    "id": "UPS-003",
@@ -3102,8 +3081,8 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 93,
-   "added": 1
+   "links": 82,
+   "added": 0
   },
   {
    "id": "UPS-006",
@@ -3155,8 +3134,9 @@
   {
    "id": "UPS-013",
    "name": "Eni",
-   "ok": false,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "links": 1,
+   "added": 0
   },
   {
    "id": "UPS-014",
@@ -3221,9 +3201,8 @@
   {
    "id": "UPS-023",
    "name": "C-NLOER",
-   "ok": true,
-   "links": 0,
-   "added": 0
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
   },
   {
    "id": "UPS-024",
