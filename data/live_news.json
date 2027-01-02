@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:06+00:00",
+ "updated": "2027-01-02T09:26+00:00",
  "items": [
   {
    "id": "A6ae10f0c2a",
@@ -2824,9 +2824,8 @@
   {
    "id": "SRC-001",
    "name": "Royal Vopak",
-   "ok": true,
-   "links": 12,
-   "added": 0
+   "ok": false,
+   "error": "<urlopen error timed out>"
   },
   {
    "id": "SRC-002",
@@ -2866,14 +2865,16 @@
   {
    "id": "SRC-007",
    "name": "LBC Tank Terminals",
-   "ok": false,
-   "error": "Remote end closed connection without response"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-008",
    "name": "Chane",
-   "ok": false,
-   "error": "Remote end closed connection without response"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "SRC-009",
@@ -3046,14 +3047,14 @@
    "id": "SRC-034",
    "name": "ICIS News",
    "ok": true,
-   "links": 8,
+   "links": 0,
    "added": 0
   },
   {
    "id": "UPS-001",
    "name": "Upstream Online",
    "ok": true,
-   "links": 29,
+   "links": 31,
    "added": 0
   },
   {
@@ -3061,7 +3062,7 @@
    "name": "Upstream Online",
    "ok": true,
    "links": 18,
-   "added": 1
+   "added": 0
   },
   {
    "id": "UPS-003",
@@ -3081,7 +3082,7 @@
    "id": "UPS-005",
    "name": "Journal of Petroleum Technology",
    "ok": true,
-   "links": 82,
+   "links": 81,
    "added": 0
   },
   {
@@ -3134,9 +3135,8 @@
   {
    "id": "UPS-013",
    "name": "Eni",
-   "ok": true,
-   "links": 1,
-   "added": 0
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
   },
   {
    "id": "UPS-014",
@@ -3201,8 +3201,9 @@
   {
    "id": "UPS-023",
    "name": "C-NLOER",
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "links": 0,
+   "added": 0
   },
   {
    "id": "UPS-024",
